@@ -12,11 +12,12 @@ Rexster is a "graph-based":http://en.wikipedia.org/wiki/Graph_%28mathematics%29 
 ** [[Mapping a URI to JSON]]
 ** [[Cached Results]]
 ** [[Using Gremlin]]
-** [[Abstract Traversals]]
-  **** [[Example Traversals]]
-** Recommendation Traversals
-  **** Collaborative Filtering Recommendation
-  **** Content-Based Recommendation
+** Traversals
+  **** [[Abstract Traversals]]
+  ****** [[Example Traversals]]
+  **** Recommendation Traversals
+  ****** Collaborative Filtering Recommendation
+  ****** Content-Based Recommendation
 # Conclusion
 ** [[Release Notes]]
 ** [[Acknowledgments]]
