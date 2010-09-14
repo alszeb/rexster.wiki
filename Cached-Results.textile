@@ -23,3 +23,7 @@ h2(#avoid). Avoiding the Cache
 In many situations, its desirable to recompute a result instead of retrieving a previously cached result. Reasons to avoid recomputing a result may be because a the backend graph was recently updated (e.g. a vertex or edge was added). Thus, in such situations, the previously computing result of a traversal may be stale. In order to ignore a cached result simply add the query parameter and value @allow_cached=false@. The result of this request is use as the new cached value (overriding any previously computing result for the analogous URI).
 
 h2(#tuning). Tuning the Cache
+
+The @rexster.properties@ file provides the following tunable parameters.
+
+# @rexster.cache.maxsize@: The number of stored results allowed in the cache. When the cache reaches its capacity, older results are cleared.
