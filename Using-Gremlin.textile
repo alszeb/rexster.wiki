@@ -39,15 +39,7 @@ bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27DARK%20STAR%27%29
 A clipped version of the result of this evaluation is provided below.
 
 bc. {
-  results : [
-    "EYES OF THE WORLD",
-    "TRUCKING",
-    "SING ME BACK HOME",
-    "MORNING DEW",
-    "HES GONE",
-    "CHINA DOLL",
-    ...
-  ],
+  results : ["EYES OF THE WORLD", "TRUCKING", "SING ME BACK HOME", "MORNING DEW", "HES GONE", "CHINA DOLL",...],
   query_time : 6,
   success : true
 }
