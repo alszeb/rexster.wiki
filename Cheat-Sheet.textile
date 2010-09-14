@@ -1,20 +1,20 @@
 !http://github.com/tinkerpop/rexster/raw/master/doc/images/dog-reading.png!
 
-This cheat sheet provides a review of the RESTful API for Rexster. Note that beyond the query parameters provided in the table below, the standard Rexster paging parameters @offset.start@ and @offset.end@ as well as @return_keys@ also work in cases where it makes sense. Finally @base@ is the base of the URI and, when running locally, is generally @localhost:8182@.
+This cheat sheet provides a review of the RESTful API for Rexster. Note that beyond the query parameters provided in the table below, the standard Rexster paging parameters @offset.start@ and @offset.end@ as well as @return_keys@ also work in cases where it makes sense. The @graphname@ is the unique name of a graph configured within Rexster. Finally @base@ is the base of the URI and, when running locally, is generally @localhost:8182@.
 
 |_. verb |_. returns |_. uri |_. description |
-{background:#ddd}.  | @GET@ | vertices | @http://base/vertices@ | get all vertices |
-| @GET@ | vertex |@http://base/vertices/1@ | get vertex with id @1@ |
-{background:#ddd}.  | @GET@ | edges |@http://base/edges@ | get all edges |
-| @GET@ | edge |@http://base/edges/1@ | get edge with id @1@ |
-{background:#ddd}.  | @GET@ | vertices | @http://base/vertices?song_type=original@ | get all vertices with @song_type@ property equal to "original" |
-| @GET@ | edges | @http://base/vertices/1/outE@ | get the out edges of vertex @1@ |
-{background:#ddd}.  | @GET@ | edges | @http://base/vertices/1/inE@ | get the in edges of vertex @1@ |
-| @GET@ | edges | @http://base/vertices/1/bothE@ | get the both in and out edges of vertex @1@ |
-{background:#ddd}.  | @GET@ | edges | @http://base/vertices/1/xxxE?_label=written_by@ | get the edges of vertex @1@ with edge label equal to "written_by" |
-| @POST@ | vertex | @http://base/vertices/1@ | create a vertex with  id @1@ |
-{background:#ddd}.  | @POST@ | vertex | @http://base/vertices/1?k1=v1&k2=v2@ | create a vertex with  id @1@ and the provided properties (or update vertex properties if vertex already exists). |
-| @POST@ | edge | @http://base/edges/3?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with id @3@ from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
-{background:#ddd}.  | @POST@ | edge | @http://base/edges/3?k1=k2@ | update the properties of the edge with id @3@ |
-| @DELETE@ | null | @http://base/vertices/1@ | remove vertex @1@ |
-{background:#ddd}. | @DELETE@ | null | @http://base/edges/3@ | remove the edge with id @3@ |
+{background:#ddd}.  | @GET@ | vertices | @http://base/graphname/vertices@ | get all vertices |
+| @GET@ | vertex |@http://base/graphname/vertices/1@ | get vertex with id @1@ |
+{background:#ddd}.  | @GET@ | edges |@http://base/graphname/edges@ | get all edges |
+| @GET@ | edge |@http://base/graphname/edges/1@ | get edge with id @1@ |
+{background:#ddd}.  | @GET@ | vertices | @http://base/graphname/vertices?song_type=original@ | get all vertices with @song_type@ property equal to "original" |
+| @GET@ | edges | @http://base/graphname/vertices/1/outE@ | get the out edges of vertex @1@ |
+{background:#ddd}.  | @GET@ | edges | @http://base/graphname/vertices/1/inE@ | get the in edges of vertex @1@ |
+| @GET@ | edges | @http://base/graphname/vertices/1/bothE@ | get the both in and out edges of vertex @1@ |
+{background:#ddd}.  | @GET@ | edges | @http://base/graphname/vertices/1/xxxE?_label=written_by@ | get the edges of vertex @1@ with edge label equal to "written_by" |
+| @POST@ | vertex | @http://base/graphname/vertices/1@ | create a vertex with  id @1@ |
+{background:#ddd}.  | @POST@ | vertex | @http://base/graphname/vertices/1?k1=v1&k2=v2@ | create a vertex with  id @1@ and the provided properties (or update vertex properties if vertex already exists). |
+| @POST@ | edge | @http://base/graphname/edges/3?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with id @3@ from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
+{background:#ddd}.  | @POST@ | edge | @http://base/graphname/edges/3?k1=k2@ | update the properties of the edge with id @3@ |
+| @DELETE@ | null | @http://base/graphname/vertices/1@ | remove vertex @1@ |
+{background:#ddd}. | @DELETE@ | null | @http://base/graphname/edges/3@ | remove the edge with id @3@ |
