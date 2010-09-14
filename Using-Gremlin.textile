@@ -39,8 +39,7 @@ bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27DARK%20STAR%27%29
 A clipped version of the result of this evaluation is provided below.
 
 bc. {
-  query_time : 6,
-  return : [
+  results : [
     "EYES OF THE WORLD",
     "TRUCKING",
     "SING ME BACK HOME",
@@ -49,6 +48,7 @@ bc. {
     "CHINA DOLL",
     ...
   ],
+  query_time : 6,
   success : true
 }
 
@@ -88,8 +88,8 @@ bc. http://localhost:8182/gremlin?root.type=song&script=count%28.%29
 The result of this script is provided below.
 
 bc. {
+  results : [584.0],
   query_time : 18,
-  return : [584.0],
   success : true
 }
 
