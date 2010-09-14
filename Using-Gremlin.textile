@@ -95,6 +95,7 @@ bc. {
       "parameters":{
          "root.<key>":"the elements to set $_ to, where <key> is the element property key",
          "allow_cached":"allow a previously cached result to be provided (default is true)",
+         "return_keys":"the element property keys to return (default is to return all element properties)",
          "script":"the Gremlin script to be evaluated"
       }
    },
@@ -117,11 +118,60 @@ The result of this script is provided below.
 
 bc. {
    "results":[
-      "584.0"
+      584
    ],
    "query_time":26,
    "success":true
 }
+
+Finally, @return_keys@ allows one to specify how to construct a JSON object representation of a returned @Element@ (i.e. @Vertex@ or @Edge@). All elements are returned as JSON objects with the properties identified by the @return_keys@ array being what is included in the JSON representation. The wildcard @*@ denotes to return all properties of the element.
+
+bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[1]
+
+bc. {
+  results: [
+    {
+      "_id":"92"
+      "name":"STANDING ON THE MOON",
+      "song_type":"original",
+      "performances":75,
+      "type":"song",
+    }
+  ]
+  "query_time":3
+  "success":true
+}
+
+
+bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[1]
+
+bc. {
+  "results":[
+    {
+      "_id":"92"
+      "name":"STANDING ON THE MOON",
+      "song_type":"original",
+      "performances":75,
+      "type":"song",
+    }
+  ]
+  "query_time":2
+  "success":true
+}
+
+bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[1]&return_keys=[name,performances]
+
+bc. {
+  "results":[
+    {
+      "name":"STANDING ON THE MOON",
+      "performances":75,
+    }
+  ]
+  "query_time":1
+  "success":true
+}
+
 
 h2(#multiline). Using Multi-Line Scripts 
 
