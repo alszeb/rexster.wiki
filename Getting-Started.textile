@@ -1,5 +1,3 @@
-Rexster is a "web service":http://en.wikipedia.org/wiki/Web_service that is interacted with over "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol and returns "JSON":http://en.wikipedia.org/wiki/JSON responses. 
-
 The Rexster distribution comes with a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals. The raw data is located "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers create to write custom traversers for their custom domain models. The examples presented in this section are with respect to the Grateful Dead dataset and traversals.
 
 # "Starting the Rexster Web Server":#webserver
