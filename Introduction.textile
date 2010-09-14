@@ -2,8 +2,4 @@ Rexster is a "web service":http://en.wikipedia.org/wiki/Web_service that is quer
 
 !http://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-system-arch.png!
 
-Rexster is constrained to a core set of functionality. The following list helps to identify what Rexster is and what Rexster is not.
-
-* [+] A special-purpose web service for ranking and scoring elements (i.e. vertices and edges) in a graph database.
-* [+] A simple web front-end to allow users to trigger stored traversals and retrieve JSON formatted results.
-* [-] A general-purpose web service front-end for graph databases.
+Rexster is constrained to a core set of functionality. Rexster is designed specifically to allow multiple applications in a deployment environment to trigger stored graph traversals and retrieve JSON formatted results. Moreover, Rexster has classes to support score- and rank-based graph traversals.
