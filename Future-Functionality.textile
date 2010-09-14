@@ -1,1 +1,5 @@
-# Support multiple graphs exposed through the same instance --- @http://{domain}/{graph}/{package}/{traversal}@
+# Support multiple graphs exposed through the same instance 
+** For example, @http://{domain}/{graph}/{package}/{traversal}@
+# Support state in the GremlinTraversal
+** Currently a new GremlinScriptEngine is created for each call to GremlinTraversal
+** Provide a token that can be used to access the same state
