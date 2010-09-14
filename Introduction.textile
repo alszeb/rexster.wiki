@@ -1,4 +1,4 @@
-Rexster is a "graph-based":http://en.wikipedia.org/wiki/Graph_%28mathematics%29 query engine with applications in "ranking":http://en.wikipedia.org/wiki/Ranking, scoring, and more specifically, "recommendation":http://en.wikipedia.org/wiki/Recommender_system. Rexster is communicated with over "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. Requests trigger stored traversals that are identified by "URIs":http://en.wikipedia.org/wiki/Uniform_Resource_Identifier and are parametrized by the "query parameter component":http://en.wikipedia.org/wiki/URI_scheme of the URI. Rexster responds to requests with results represented as "JSON":http://en.wikipedia.org/wiki/JSON documents.  Rexster can work as a standalone "web server":http://en.wikipedia.org/wiki/Web_server or as a "servlet":http://en.wikipedia.org/wiki/Java_Servlet through "Tomcat":http://en.wikipedia.org/wiki/Apache_Tomcat. The general system architecture is diagrammed below.
+Rexster is a RESTful graph shell with direct support for searching, "ranking":http://en.wikipedia.org/wiki/Ranking, scoring, and more specifically, "recommendation":http://en.wikipedia.org/wiki/Recommender_system. Rexster is communicated with over "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. Requests trigger stored traversals that are identified by "URIs":http://en.wikipedia.org/wiki/Uniform_Resource_Identifier and are parametrized by the "query parameter component":http://en.wikipedia.org/wiki/URI_scheme of the URI. Rexster responds to requests with results represented as "JSON":http://en.wikipedia.org/wiki/JSON documents.  Rexster can work as a standalone "web server":http://en.wikipedia.org/wiki/Web_server or as a "servlet":http://en.wikipedia.org/wiki/Java_Servlet through "Tomcat":http://en.wikipedia.org/wiki/Apache_Tomcat. The general system architecture is diagrammed below.
 
 !http://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-system-arch.png!
 
@@ -6,8 +6,6 @@ Rexster makes extensive use of "Blueprints":http://blueprints.tinkerpop.com. Blu
 
   * "Gremlin":http://gremlin.tinkerpop.com is a general-purpose, graph-based programming language
   * "Pipes":http://pipes.tinkerpop.com is a data processing framework that has support for processing Blueprints-based graphs. 
-
-In general, Gremlin is used for general-purpose queries and Pipes is used for optimized, high-performance specialized graph traversals. In Rexster, the results of both Gremlin and Pipes evaluations are returned to the requester in the form of JSON documents.
 
 ==<hr/>==
 
