@@ -70,16 +70,16 @@ bc. http://localhost:8182/grateful/co-follows-rank?song.name=DARK%20STAR&return_
 
 bc. {
   ranks : {
-    PLAYING IN THE BAND:27.0,
-    THE OTHER ONE:23.0,
-    SUGAR MAGNOLIA:21.0,
-    NOT FADE AWAY:21.0,
-    LET IT GROW:21.0,
-    DRUMS:21.0,
-    UNCLE JOHNS BAND:20.0,
-    PROMISED LAND:20.0,
-    I KNOW YOU RIDER:20.0,
-    WHARF RAT:19.0
+    PLAYING IN THE BAND : 27.0,
+    THE OTHER ONE : 23.0,
+    SUGAR MAGNOLIA : 21.0,
+    NOT FADE AWAY : 21.0,
+    LET IT GROW : 21.0,
+    DRUMS : 21.0,
+    UNCLE JOHNS BAND : 20.0,
+    PROMISED LAND : 20.0,
+    I KNOW YOU RIDER : 20.0,
+    WHARF RAT : 19.0
   },
   query_time : 1,
   success : true,
