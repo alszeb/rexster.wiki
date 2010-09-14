@@ -10,9 +10,9 @@ h2(#analogous). Analogous Requests
 
 Assume the two following request URIs.
 
-bc. http://localhost:8182/test?key1=value1&key2=value2
+bc. http://localhost:8182/graphname/test?key1=value1&key2=value2
 
-bc. http://localhost:8182/test?key2=value2&key1=value1
+bc. http://localhost:8182/graphname/test?key2=value2&key1=value1
 
 To the Rexster cache system, these two URIs are considered identical. Even though the string match of these two URIs is different, they yield the same parameters to the @test@ traversal. Thus, if the first URI was referenced and then the second, the second request would return the cached results from the first request.
 
