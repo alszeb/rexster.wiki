@@ -1,6 +1,6 @@
 -*Support for arrays in URI to JSON mapping*-
 
--*h3. Support multiple graphs exposed through the same instance*- 
+-*Support multiple graphs exposed through the same instance*- 
 -*For example, @http://{domain}/{graph}/{package}/{traversal}@*-
 
 h3. Support state in the @GremlinTraversal@
