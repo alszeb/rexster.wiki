@@ -1,0 +1,33 @@
+!http://github.com/tinkerpop/rexster/raw/master/doc/images/dog-running.png!
+
+Rexster is developed to solve a particular problem in a lightweight manner---namely, score and rank elements in a graph. While it is possible to extend the core Rexster functionality, Rexster comes prepacked to handle these two types of problems. In fact, there are two abstract classes that serve this purpose: @AbstractScoreTraversal@ and @AbstractRankTraversal@. This section of the documentation will discuss each.
+
+* Abstract Traversals
+## "Score Traversals":#score
+## "Rank Traversals":#rank
+
+Before discussing these particular traversals, it is important to be familiar with @AbstractTraversal@. This abstract class implements the @Traversal@ interface. It has the following important fields:
+
+* @Graph graph@: the "Blueprints":http://blueprints.tinkerpop.com graph to execute the traversal on.
+* @JSONObject requestObject@: the query parameters of the requested URI represented as a JSON document (see [[Mapping a URI to JSON]]).
+* @JSONObject resultObject@: the result of the traversal.
+* @boolean success@: whether the traversal was successful or not.
+* @String message@: an optional message to be added to the @resultObject@.
+
+h2(#score). Score Traversals
+
+A score traversal is the simplest type of traversal. It provides a score for a particular element (i.e. vertex or edge). To create a score traversal, simply extend @AbstractScoreTraversal@ and, at minimum, implement the following methods:
+
+* @Traversal.getResourceName()@: returns the name of the traversal for the URI component.
+* @Traversal.traverse()@: the main body of code that execute a traversal and populates the result object.
+
+The @Traversal.traverse()@ method must, at some point, provide a floating-point value to the protected @AbstractScoreTraversal.score@ field. When @Traversal.traverse()@ returns, that score is added to the @resultObject@. If the code in @Traversal.traverse()@ evaluates correctly, then set the @AbstractTraversal.success@ field to @true@. If an error has occurred, set @AbstractTraversal.success@ field to @false@.
+
+h2(#rank). Rank Traversals
+
+A rank traversal is more complicated than a score traversal. It provides a ranking (@LinkedHashMap@) for elements. The keys of a ranking are determined by the user provided @return_key@ parameter of the query and the values of the ranking are floating-point values determined by @Traverse.traverse()@. To create a rank traversal, simply extend @AbstractRankTraversal@ and, at minimum, implement the following methods:
+
+* @Traversal.getResourceName()@: returns the name of the traversal for the URI component.
+* @Traversal.traverse()@: the main body of code that execute a traversal and populates the result object.
+
+The @Traversal.traverse()@ method must, at some point, update the protected @Map<Object,Float>@ @AbstractRankTraversal.ranks@ field. When @Traversal.traverse()@ returns, that ranks are added to the @resultObject@. If the code in @Traversal.traverse()@ evaluates correctly, then set the @AbstractTraversal.success@ field to @true@. If an error has occurred, set @AbstractTraversal.success@ field to @false@. Please review the methods provided by @AbstractRankTraversal@ as there are many that help to automatically populate @AbstractRankTraversal.ranks@.
