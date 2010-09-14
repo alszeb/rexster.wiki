@@ -1,15 +1,15 @@
 This cheat sheet provides a review of the RESTful API for Rexster. Note that beyond the query parameters provided in the table below, the standard Rexster paging parameters @offset.start@ and @offset.end@ as well as @return_keys@ also work in cases where it makes sense. Finally @base@ is the base of the URI and, when running locally, is generally @localhost:8182@.
 
-|_. verb |_. uri |_. description |
-{background:#ddd}. | @GET@ | @http://base/vertices@ | get all vertices |
-| @GET@ | @http://base/edges@ | get all edges |
-{background:#ddd}. | @GET@ | @http://base/vertices?song_type=original@ | get all vertices with @song_type@ property equal to "original" |
-{background:#ddd}. | @GET@ | @http://base/vertices/1@ | get vertex with id @1@ |
-| @GET@ | @http://base/vertices/1/outE@ | get the out edges of vertex @1@ |
-{background:#ddd}. | @GET@ | @http://base/vertices/1/inE@ | get the in edges of vertex @1@ |
-| @GET@ | @http://base/vertices/1/bothE@ | get the both in and out edges of vertex @1@ |
-{background:#ddd}. | @GET@ | @http://base/vertices/1/xxxE?_label=written_by@ | get the edges of vertex @1@ with edge label equal to "written_by" |
-| @POST@ | @http://base/vertices/1@ | create a vertex with  id @1@ |
-{background:#ddd}. | @POST@ | @http://base/vertices/1?k1=v1&k2=v2@ | create a vertex with  id @1@ and the provided properties (or update vertex properties if vertex already exists) |
-| @POST@ | @http://base/vertices/1/outE?_label=friend&_target=2&k1=k2@ | create an out edge from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
-{background:#ddd}. | @POST@ | @http://base/vertices/1/outE/2?k1=k2@ | update the properties of the edge with id @2@ in the outgoing edge set of vertex @1@ |
+|_. verb |_. returns |_. uri |_. description |
+{background:#ddd}. | @GET@ | vertices | @http://base/vertices@ | get all vertices |
+| @GET@ | edges |@http://base/edges@ | get all edges |
+{background:#ddd}. | @GET@ | vertices | @http://base/vertices?song_type=original@ | get all vertices with @song_type@ property equal to "original" |
+{background:#ddd}. | @GET@ | vertex |@http://base/vertices/1@ | get vertex with id @1@ |
+| @GET@ | edges | @http://base/vertices/1/outE@ | get the out edges of vertex @1@ |
+{background:#ddd}. | @GET@ | edges | @http://base/vertices/1/inE@ | get the in edges of vertex @1@ |
+| @GET@ | edges | @http://base/vertices/1/bothE@ | get the both in and out edges of vertex @1@ |
+{background:#ddd}. | @GET@ | edges | @http://base/vertices/1/xxxE?_label=written_by@ | get the edges of vertex @1@ with edge label equal to "written_by" |
+| @POST@ | vertex | @http://base/vertices/1@ | create a vertex with  id @1@ |
+{background:#ddd}. | @POST@ | vertex | @http://base/vertices/1?k1=v1&k2=v2@ | create a vertex with  id @1@ and the provided properties (or update vertex properties if vertex already exists) |
+| @POST@ | edge | @http://base/vertices/1/outE?_label=friend&_target=2&k1=k2@ | create an out edge from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
+{background:#ddd}. | @POST@ | edge | @http://base/vertices/1/outE/2?k1=k2@ | update the properties of the edge with id @2@ in the outgoing edge set of vertex @1@ |
