@@ -1,7 +1,6 @@
-
 |_. name |_. type |_. description |
 {background:#ddd}. | @sort@ | string | none, regular, or reverse sort the results (defaults to none) |
-| offset.end | integer | @sort_key@ | string | the key to sort the results on (defaults to the rank)
+@sort_key@ | string | the key to sort the results on (defaults to the rank)
 {background:#ddd}. | @offset.start@ | integer | the start index of the return array  (defaults to -1) |
 | offset.end | integer | the end index of the return array (defaults to -1) |
 {background:#ddd}. | @return_keys@ | array | the set of keys to return for the elements ranked (defaults to [*]) |
