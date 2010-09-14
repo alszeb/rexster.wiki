@@ -13,4 +13,38 @@ bc. [INFO] WebServer - .:Welcome to the Rexster:.
 [INFO] RexsterApplication - loading traversal: /grateful/co-follows-rank [com.tinkerpop.rexster.traversals.grateful.CoFollowsRank]
 [INFO] WebServer - Hit <enter> to shutdown Rexster
 
-When the Rexster web server loads, it makes use of the "ServiceLoader":http://java.sun.com/developer/technicalArticles/javase/extensible/ pattern and loads all classes that implement the @Traversal@ interface and are specified in the file @META-INF/services/com.tinkerpop.rexster.traversals.Traversal@. One these @Traversal@ services are loaded, they can be interacted with through "HTTP"http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. Its possible, at any time when the web server is loaded, to see all the currently loaded @Traversal@ services. "http://localhost:8182/":http://localhost:8182/.
+When the Rexster web server loads, it makes use of the "ServiceLoader":http://java.sun.com/developer/technicalArticles/javase/extensible/ pattern and loads all classes that implement the @Traversal@ interface and are specified in the file @META-INF/services/com.tinkerpop.rexster.traversals.Traversal@. One these @Traversal@ services are loaded, they can be interacted with through "HTTP"http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. Its possible, at any time when the web server is loaded, to see all the currently loaded @Traversal@ services. "http://localhost:8182/":http://localhost:8182/. The result of GETing this base-URI should look as follows:
+
+bc. { 
+  query_time: 7
+  name: "Rexster: A Graph-Based Ranking Engine"
+  traversals: {
+    grateful/co-follows-rank: "com.tinkerpop.rexster.traversals.grateful.CoFollowsRank"
+    gremlin: "com.tinkerpop.rexster.traversals.GremlinTraversal"
+  }
+}
+
+h2(#traverals). Triggering Traverals
+
+The @Traverals@ loaded through the service loader can be interacted with by dereferencing their URI and providing query parameters where appropriate. For example, given the Grateful Dead data set and the @CoFollowsRank@ traversal, the following URI will return all songs that co-follow the song Dark Star, reverse sort the results, and provide only the top 15 songs.
+
+bc. http://localhost:8080/grateful/co-follows-rank?song.name=DARK%20STAR&return_key=name&sort=reverse&offset.end=15
+
+bc. {
+  ranks : {
+    PLAYING IN THE BAND:27.0,
+    THE OTHER ONE:23.0,
+    SUGAR MAGNOLIA:21.0,
+    NOT FADE AWAY:21.0,
+    LET IT GROW:21.0,
+    DRUMS:21.0,
+    UNCLE JOHNS BAND:20.0,
+    PROMISED LAND:20.0,
+    I KNOW YOU RIDER:20.0,
+    WHARF RAT:19.0
+  },
+  query_time:1,
+  success:true,
+  size:15,
+  total_rank:1670.0
+}
