@@ -2,7 +2,7 @@ The Rexster distribution comes with a "Grateful Dead dataset":http://wiki.github
 
 # "Starting the Rexster Web Server":#starting
 # "Triggering Example Traversals":#traversals
-# "Stopping the Rexster Web Server':#stopping
+# "Stopping the Rexster Web Server":#stopping
 
 h2(#starting). Starting the Rexster Web Server
 
