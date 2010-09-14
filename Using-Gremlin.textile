@@ -1,0 +1,32 @@
+!http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-logo.png!
+
+"Gremlin":http://gremlin.tinkerpop.com is a "Turing complete":http://en.wikipedia.org/wiki/Turing_completeness, graph-based programming language developed for "property graphs":http://wiki.github.com/tinkerpop/gremlin/defining-a-property-graph. The "Turing complete" aspect of Gremlin means that it can be used to perform any arbitrary computation on a graph. As such, in combination with Rexster, Gremlin allows users to execute ad-hoc computations on the graph backend. For example, through Gremlin, its possible to, amongst other things:
+
+* Add/delete vertices and edges from the graph.
+* Manipulate the graph indices.
+* Search for elements of a graph.
+* Load graph data from file or form URIs
+
+Here is a simple ad-hoc query as an example. Determine the names of all the songs that follow Dark Star. In non-URI converted syntax, the Gremlin code looks as such.
+
+bc. http://localhost:8182/gremlin?script=g:key('name','DARK STAR')[1]/outE[@label='followed_by']/inV/@name
+
+Once formatted to be compliant as a URI, the Gremlin code looks as follows.
+
+bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27DARK%20STAR%27%29[1]/outE[@label=%27followed_by%27]/inV/@name
+
+A clipped version of the result of this evaluation is provided below.
+
+bc. {
+  query_time : 12,
+  return : [
+    "EYES OF THE WORLD",
+    "TRUCKING",
+    "SING ME BACK HOME",
+    "MORNING DEW",
+    "HES GONE",
+    "CHINA DOLL",
+    ...
+  ],
+  success : true
+}
