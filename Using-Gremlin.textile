@@ -5,7 +5,7 @@
 # "Gremlin Use-Cases":#usecases
 # "Example Gremlin Script in URI":#example
 # "Gremlin Traversal API":#api
-# "Using CURL and Gremlin Traversal":#curl
+# "Using Multi-Line Scripts":#multiline
 
 h2(#usecases). Gremlin Use-Cases
 
@@ -83,11 +83,15 @@ bc. {
   success : true
 }
 
-h2(#curl). Using CURL and Gremlin Traversal
+h2(#multiline). Using Multi-Line Scripts 
 
-For multi-line constructs, its possible to use tools like "cURL":http://en.wikipedia.org/wiki/CURL to post JSON to traversal instead of relying on the conversion of the URI query parameters to be mapped to JSON (see [[Mapping a URI to JSON]]). Thus, assume the following Gremlin code.
+For multi-line constructs, its possible to use tools like "cURL":http://en.wikipedia.org/wiki/CURL to post JSON to the traversal service instead of relying on the conversion of the URI query parameters to be mapped to JSON (see [[Mapping a URI to JSON]]). However, you can also use newline characters in your URI. For example, suppose the following script.
 
 bc. path singer-writer
   ./inE[@label='sung_by']/outV/outE[@label='written_by']/inV
 end
-./singer-writer/@name
+g:dedup(./singer-writer/@name)
+
+To find all the writers of songs that are sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia, use the following URI.
+
+bc. http://localhost:8182/gremlin?root.name=Garcia&script=path%20singer-writer%0D%0A./inE[@label=%27sung_by%27]/outV/outE[@label=%27written_by%27]/inV%0D%0Aend%0D%0Ag:dedup%28./singer-writer/@name%29
