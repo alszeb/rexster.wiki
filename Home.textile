@@ -7,8 +7,7 @@ Rexster is a "graph-based":http://en.wikipedia.org/wiki/Graph_%28mathematics%29 
 # [[Introduction]]
 ** [[Getting Started]]
 ** Using Rexster through Tomcat
-** [[Typical Use Pattern]] 
-# Components
+# [[Components]]
 ** [[Mapping a URI to JSON]]
 ** [[Cached Results]]
 ** [[Using Gremlin]]
