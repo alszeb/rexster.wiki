@@ -12,4 +12,4 @@ Rexster is a graph-based ranking engine written in Java 1.6+.[1] This engine is 
 
 ==<hr/>==
 
-fn1. Rexster documentation is up to date with the current Rexster "codebase":http://github.com/tinkerpop/rexster/tree/master, not with the latest Rexster "release":http://github.com/tinkerpop/pipes/downloads.
+fn1. Rexster documentation is up to date with the current Rexster "codebase":http://github.com/tinkerpop/rexster/tree/master, not with the latest Rexster "release":http://github.com/tinkerpop/rexster/downloads.
