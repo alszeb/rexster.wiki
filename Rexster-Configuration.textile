@@ -25,9 +25,9 @@ The exact contents of the @<graph>@ element is dependent upon the type of graph 
 
 The following sections define the common settings for each available graph type:
 
-h3. Tinkergraph
+h3. TinkerGraph
 
-A "Tinkergraph":http://wiki.github.com/tinkerpop/gremlin/tinkergraph would be configured as follows:
+A "TinkerGraph":http://wiki.github.com/tinkerpop/gremlin/tinkergraph would be configured as follows:
 
 bc. <graph>
   <graph-name>gratefulgraph</graph-name>
