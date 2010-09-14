@@ -1,0 +1,9 @@
+Rexster is a "web service":http://en.wikipedia.org/wiki/Web_service that is queried using "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol and returns "JSON":http://en.wikipedia.org/wiki/JSON formatted responses. Stored traversals in a Rexster deployment are identified by URIs and are parametrized by the "query parameter component":http://en.wikipedia.org/wiki/URI_scheme of the URI. Rexster can work as a standalone web server or as a servlet through "Tomcat":http://en.wikipedia.org/wiki/Apache_Tomcat. The general system architecture is as described in the diagram below.
+
+!http://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-system-arch.png!
+
+Rexster is constrained to a core set of functionality. The following list helps to identify what Rexster is and what Rexster is not.
+
+* [+] A special-purpose web service for ranking and scoring elements (i.e. vertices and edges) in a graph database.
+* [+] A simple web front-end to allow users to trigger stored traversals and retrieve JSON formatted results.
+* [-] A general-purpose web service front-end for graph databases.
