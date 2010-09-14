@@ -26,9 +26,15 @@ bc. {
 
 h2(#traverals). Triggering Traverals
 
-The @Traverals@ loaded through the service loader can be interacted with by dereferencing their URI and providing query parameters where appropriate. For example, given the Grateful Dead data set and the @CoFollowsRank@ traversal, the following URI will return all songs that co-follow the song Dark Star, reverse sort the results, and provide only the top 15 songs.
+The @Traveral@s loaded through the service loader can be interacted with by dereferencing their URI with appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are as follows.
 
-bc. http://localhost:8080/grateful/co-follows-rank?song.name=DARK%20STAR&return_key=name&sort=reverse&offset.end=15
+bc. http://localhost:8182/{package}/{traversal}?key1=value1&key2=value2
+
+The package is usually a hieachical branch in order to allow users to better organized their traversal algorithms (e.g. @grateful/@). The traversal component is the name of the traversal (which directly references a @Traversal@ class --- e.g. @co-follows-rank@). The query parameters are provided after the @?@ component of the URI and are a set of key/value pairs. Rexster comes with a collection of key/value pairs that are useful in controlling how results are returned. Moreover, each @Traversal@ (by design) will have a set of key/value pairs that are important for evaluating the @Traversal@.
+
+For example, given the Grateful Dead data set and the @CoFollowsRank@ traversal, the following URI will return all songs that co-follow the song Dark Star, reverse sort the results, and provide only the top 15 songs.
+
+bc. http://localhost:8182/grateful/co-follows-rank?song.name=DARK%20STAR&return_key=name&sort=reverse&offset.end=15
 
 bc. {
   ranks : {
