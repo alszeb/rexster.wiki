@@ -1,7 +1,7 @@
-The Rexster distribution comes with a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals. The raw data is located "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers create to write custom traversers for their custom domain models. The examples presented in this section are with respect to the Grateful Dead dataset and traversals.
+The Rexster distribution comes with a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals. The raw data is located "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers create custom traversers for their custom domain models. This section will describe the basics of loading up the Rexster web server and trigger the demo Grateful Dead traversals.
 
 # "Starting the Rexster Web Server":#webserver
-# "Triggering Traversals":#traversals
+# "Triggering Example Traversals":#traversals
 
 h2(#webserver). Starting the Rexster Web Server
 
@@ -35,7 +35,7 @@ bc. {
   }
 }
 
-h2(#traverals). Triggering Traversals
+h2(#traverals). Triggering Example Traversals
 
 The @Traversal@ services loaded can be interacted with by dereferencing their URI with appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are as follows.
 
