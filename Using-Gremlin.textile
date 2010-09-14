@@ -9,7 +9,7 @@
 
 h2(#usecases). Gremlin Use-Cases
 
-For example, through Gremlin, its possible to, amongst other things:
+Through Gremlin, its possible, amongst other things, to perform the following tasks:
 
 * Add/delete vertices and edges from the graph (see "Handling Vertices and Edges":http://wiki.github.com/tinkerpop/gremlin/handling-vertices-and-edges)
 * Manipulate the graph indices (see "Handling Graph Indices":http://wiki.github.com/tinkerpop/gremlin/handling-graph-indices)
@@ -20,13 +20,19 @@ For example, through Gremlin, its possible to, amongst other things:
 * Make use of the Gremlin function library (see "Gremlin Function Library":http://wiki.github.com/tinkerpop/gremlin/gremlin-function-library)
 * and much, much more.
 
+In general, using the @GremlinTraversal@ service provided with Rexster, various graph management tasks can be accomplished.
+
 h2(#example). Example Gremlin Script in URI
 
-Here is a simple ad-hoc query as an example. Determine the names of all the songs that follow "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29. In non-URI converted syntax, the Gremlin code in Rexster looks as such.
+Here is a simple ad-hoc query as an example of how Gremlin can be a useful Rexster service. The following script will determine the names of all the songs that follow "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29. In non-URI converted syntax, the Gremlin code in Rexster looks as such.
 
 bc. http://localhost:8182/gremlin?script=g:key('name','DARK STAR')[1]/outE[@label='followed_by']/inV/@name
 
-Once formatted to be compliant as a URI, the Gremlin code looks as follows.
+The Gremlin specific code is defined by as the value of the @script@ query parameter. In isolation:
+
+bc. g:key('name','DARK STAR')[1]/outE[@label='followed_by']/inV/@name
+
+Once formatted to be compliant as a URI, the call to the @GremlinTraversal@ service looks as follows.
 
 bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27DARK%20STAR%27%29[1]/outE[@label=%27followed_by%27]/inV/@name
 
@@ -48,7 +54,11 @@ bc. {
 
 h2(#api). Gremlin Traversal API
 
-Note that the @GremlinTraversal@ has the following API.
+To see the full API of the @GremlinTraversal@ service, simply call the service without any query parameters.
+
+bc. http://localhost:8182/gremlin
+
+The returned JSON is provided below.
 
 bc. {
   message : "no script provided",
@@ -63,13 +73,13 @@ bc. {
   success : false
 }
 
-As such, the previous Dark Star script can be represented as follows:
+The parameter @root@ can be used to identify which elements in the graph to set the reserved Gremlin variable @$_@ to. By specifying an extension to @root@ (e.g. @name@), the roots with the specified value for the key @name@ are retrieved from the graph index. As such, the previous Dark Star script can be represented as follows:
 
 bc. http://localhost:8182/gremlin?root.name=DARK STAR&script=./outE[@label='followed_by']/inV/@name
 
 bc. http://localhost:8182/gremlin?root.name=DARK%20STAR&script=./outE[@label=%27followed_by%27]/inV/@name
 
-The parameter @root@ can be used to identify which elements in the graph to set the reserved Gremlin variable @$_@ to. By specifying an extension to @root@ (e.g. @name@), the roots whose value for the key @name@ are retrieved from the graph index. Another example is provided to help elucidate this point. The following query counts the number of songs in the graph.
+Another example is provided to help elucidate this point. The following query counts the number of songs in the graph.
 
 bc. http://localhost:8182/gremlin?root.type=song&script=count(.)
 
@@ -89,7 +99,7 @@ For multi-line constructs, its possible to use tools like "cURL":http://en.wikip
 
 bc. path singer-writer
   ./inE[@label='sung_by']/outV/outE[@label='written_by']/inV
-end
+  end
 g:dedup(./singer-writer/@name)
 
 To find all the writers of songs that are sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia, use the following URI.
