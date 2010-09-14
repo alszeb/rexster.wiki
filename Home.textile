@@ -7,6 +7,7 @@ Rexster is a "RESTful":http://en.wikipedia.org/wiki/Representational_State_Trans
 # [[Introduction]]
 ** [[Getting Started]]
 ** Using Rexster through Tomcat
+** [[Rexster Configuration]]
 # [[Components]]
 ** [[Mapping a URI to JSON]]
 ** [[Cached Results]]
