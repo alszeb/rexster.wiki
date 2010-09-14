@@ -24,6 +24,19 @@ Thus, those items in the collection that share the same content/metadata/propert
 
 h2(#collaborative). Collaborative Filtering Recommendations
 
+From a graph perspective, there is little difference between a content-based recommender system and a collaborative filtering recommender system. In short, the "content" of content-based recommendation is the "likes" of collaborative filtering. Given our song-based example, in collaborative filtering, a user is able to specify a collection of songs (which can be only one) that they like. Moreover, other users in the system have also specified other songs in the system that they like. Given these edges, its possible to recommend to the first user songs other songs based upon overlapping likes with other users. For example, if user A likes 95% of the songs that user B likes, then simply recommend the other 5% to user A as they seem to have shared interests. Here is a breakdown of a collaborative filtering traversal algorithm:
+
+# Traverse from the user to the songs that they like. 
+** @./outE[@@@label='likes']/inV@
+# Traverse from the songs to the users that like those songs (excluding the first user) 
+** @./inE[@@@label='likes']/outV[g:except($_)]@
+# Traverse from these users to all the songs that they like
+** @./outE[@@@label='likes']/inV@
+# Exclude those songs that the user already likes.
+** @.[g:except(./outE[@@@label='likes']/inV)]@
+
+The more songs that a the first user (user A) likes in common with another user (user B), the greater the rank the other songs that that user B likes will receive.
+
 ==<hr/>==
 
 fn1. Rodriguez, M.A., Neubauer, P., "The Graph Traversal Pattern":http://arxiv.org/abs/1004.1001, AT&Ti and NeoTechnology Technical Report, April 2010.
