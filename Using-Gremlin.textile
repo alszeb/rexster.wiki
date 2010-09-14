@@ -66,6 +66,7 @@ bc. {
   api : {
     description : "evaluate an ad-hoc Gremlin script",
     parameters : {
+      allow_cached: "allow a previously cached result to be provided (default is true)",
       root : "the elements to set $_ to",
       script : "the Gremlin script to be evaluated"
     }
