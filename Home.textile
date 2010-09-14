@@ -17,7 +17,7 @@ Rexster is a "graph-based":http://en.wikipedia.org/wiki/Graph_%28mathematics%29 
 # Conclusion
 ** [[Release Notes]]
 ** [[Acknowledgments]]
-** Future Functionality
+** [[Future Functionality]]
 
 ==<hr/>==
 
