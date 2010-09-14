@@ -1,7 +1,9 @@
-|_. parameter name |_. parameter type |_. description |
-{background:#ddd}. | @sort@ | string | none, regular, or reverse sort the results (defaults to none) |
-| @sort_key@ | string | the key to sort the results on (defaults to the rank) |
-{background:#ddd}. | @offset.start@ | integer | the start index of the return array  (defaults to -1) |
-| @offset.end@ | integer | the end index of the return array (defaults to -1) |
-{background:#ddd}. | @return_keys@ | array | the set of keys to return for the elements ranked (defaults to [*]) |
-| @allow_cached@ | boolean | allow a cached result to be returned if it exists (defaults to true) |
+This cheat sheet provides a review of the standard parameters allowed by the different types of @Traversal@ services. Note that each @Traversal@ service will more than likely have other require parameters. In general, resolve the URI of the @Traversal@ to retrieve the specifics of its API.
+
+|_. name |_. traversal |_.  datatype |_. description |
+| @allow_cached@ | all | boolean | allow a cached result to be returned if it exists (defaults to true) |
+{background:#ddd}. | @sort@ | rank | string | none, regular, or reverse sort the results (defaults to none) |
+| @sort_key@ | rank | string | the key to sort the results on (defaults to the rank) |
+{background:#ddd}. | @offset.start@ | rank | integer | the start index of the return array  (defaults to -1) |
+| @offset.end@ | rank | integer | the end index of the return array (defaults to -1) |
+{background:#ddd}. | @return_keys@ | rank | array | the set of keys to return for the elements ranked (defaults to [*]) |
