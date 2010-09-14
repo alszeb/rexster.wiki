@@ -7,8 +7,9 @@ Rexster is a graph-based ranking engine written in Java 1.6+.[1] This engine is 
 # Introduction
 ** [[Getting Started]]
 ** Using Rexster through Tomcat
-# Implementing Traversals
+# Traversals
 ** [[Abstract Traversals]]
+** Example Traversals
 # Conclusion
 ** [[Release Notes]]
 ** Future Functionality
