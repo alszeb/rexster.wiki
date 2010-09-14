@@ -1,4 +1,4 @@
-http://github.com/tinkerpop/rexster/raw/master/doc/images/json-logo.png
+!http://github.com/tinkerpop/rexster/raw/master/doc/images/json-logo.png!
 
 Up to this point, it has been assumed that a parametrized URI is the input to a traversal. While this is true, the URI is actually converted into a JSON object and that serves as the primary object by which the traversal code can retrieve its parameters from. The mapping between a URI and JSON is described using an example.
 
