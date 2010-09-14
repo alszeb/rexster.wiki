@@ -1,0 +1,10 @@
+!http://github.com/tinkerpop/rexster/raw/master/doc/images/burying-bone.png!
+
+Rexster caches previously computing results. When an analogous request is made, the default behavior is for the cached result to be returned instead of recomputing the result. This section discusses the Rexster cache system and its variables.
+
+# "Analogous Requests":#analogous
+# "Avoiding the Cache":#avoid
+
+h2(#analogous). Analogous Requests
+
+h2(#avoid). Avoiding the Cache
