@@ -1,11 +1,11 @@
-The Rexster distribution comes with a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals. The raw data is located "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers create custom traversers for their custom domain models. This section will describe the basics of loading up the Rexster web server and trigger the demo Grateful Dead traversals.
+The Rexster distribution comes with a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals. The raw data is located "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers create custom traversers for their custom domain models. This section will describe the basics of loading up the Rexster web server and triggering the provided demo Grateful Dead traversals.
 
 # "Starting the Rexster Web Server":#webserver
 # "Triggering Example Traversals":#traversals
 
 h2(#webserver). Starting the Rexster Web Server
 
-There is a shell script called @rexster-webserver.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware of the @rexster.properties@ file that is provided with Rexster. It is possible to make use of different properties by calling 
+There is a shell script called @rexster-webserver.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware of the @rexster.properties@ file that is provided with Rexster (see "rexster.properties":http://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.properties). It is possible to make use of different properties by calling 
 
 bc. rexster-webserver.sh other.properties
 
@@ -18,7 +18,7 @@ bc. [INFO] WebServer - .:Welcome to Rexster:.
 [INFO] RexsterApplication - loading traversal: /grateful/singer-writer-rank [com.tinkerpop.rexster.traversals.grateful.SingerWriterRank]
 [INFO] WebServer - Hit <enter> to shutdown Rexster
 
-When the Rexster web server starts up, it makes use of the "ServiceLoader":http://java.sun.com/developer/technicalArticles/javase/extensible/ pattern and loads all classes that implement the @Traversal@ interface and are specified in the file 
+When the Rexster web server starts up, it makes use of the "ServiceLoader":http://java.sun.com/developer/technicalArticles/javase/extensible/ pattern and loads all classes that implement the @Traversal@ interface and are specified in the file (see "com.tinkerpop.rexster.traversals.Traversal":http://github.com/tinkerpop/rexster/blob/master/src/main/resources/META-INF/services/com.tinkerpop.rexster.traversals.Traversal)
 
 bc. META-INF/services/com.tinkerpop.rexster.traversals.Traversal 
 
@@ -37,13 +37,13 @@ bc. {
 
 h2(#traverals). Triggering Example Traversals
 
-The @Traversal@ services loaded can be interacted with by dereferencing their URI with appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are as follows.
+The @Traversal@ services loaded can be interacted with by dereferencing their URI and providing appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are below.
 
 bc. http://localhost:8182/{package}/{traversal}?key1=value1&key2=value2
 
-The package component is usually a hierarchical branch that allows users to better organized their traversal algorithms (e.g. @grateful/@). The traversal component is the name of the traversal (which directly references a @Traversal@ class --- e.g. @co-follows-rank@). The query parameters are provided after the @?@ component of the URI and are a set of key/value pairs. Rexster comes with a collection of key/value pairs that are useful in controlling how results are returned. Moreover, each @Traversal@ (by design) will have a set of key/value pairs that are important for evaluating the @Traversal@.
+The package component is usually a hierarchical branch that allows users to better organized their traversal algorithms (e.g. @grateful/@). The traversal component is the name of the traversal (which directly references a @Traversal@ class --- e.g. @co-follows-rank@). The query parameters are provided after the @?@ component of the URI and are a set of key/value pairs called parameters. Each @Traversal@ (by design) will have a set of key/value pairs that are used to parametrize the evaluated traversal.
 
-It is good practice to include the traversal API in when an unsuccessful call is made. For example, given the Grateful Dead data set and the @CoFollowsRank@ traversal, the following URI will return the API.
+Now that the basic structure of a URI is understood, the remainder of this section will demonstrate the evaluation of a provided Grateful Dead traversals. The @CoFollowsRank@ traversal ranks all songs relative to source song. The more songs that a song co-follows in common with the source song, the higher the ranking. Before evaluating the traversal for a particular song, lets view its API. To view the API of a traversal, simple deference the URI without an query parameters.
 
 bc. http://localhost:8182/grateful/co-follows-rank
 
@@ -64,7 +64,7 @@ bc. {
   success : false
 }
 
-Using the information in the provided API, it is possible to co-follows rank all songs relative to the song Dark Star, then reverse sort the results, and provide only the top 10 songs.
+Using the information in the provided API, it is possible to co-follows rank all songs relative to the song "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29, then reverse sort the results, and return only the top 10 songs.
 
 bc. http://localhost:8182/grateful/co-follows-rank?song.name=DARK%20STAR&return_key=name&sort=reverse&offset.end=10
 
