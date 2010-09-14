@@ -1,0 +1,16 @@
+Rexster comes with a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals. Out of the box, Rexster comes with a collection of traversers that are specific to this dataset. The purpose of this is to provide some examples so that its easier to understand how to write custom traversers for custom domain models.
+
+# "Starting the Rexster Web Server":#webserver
+# "Triggering Traversals":#traversals
+
+h2(#webserver). Starting the Rexster Web Server
+
+There is a shell script called @rexster-webserver.sh@. When that script is evaluated at the command line, it starts up the Rexster web server.
+
+bc. [INFO] WebServer - .:Welcome to the Rexster:.
+[INFO] GraphHolder - Graph tinkergraph[vertices:809] loaded
+[INFO] RexsterApplication - loading traversal: /gremlin [com.tinkerpop.rexster.traversals.GremlinTraversal]
+[INFO] RexsterApplication - loading traversal: /grateful/co-follows-rank [com.tinkerpop.rexster.traversals.grateful.CoFollowsRank]
+[INFO] WebServer - Hit <enter> to shutdown Rexster
+
+When the Rexster web server loads, it makes use of the "ServiceLoader":http://java.sun.com/developer/technicalArticles/javase/extensible/ pattern and loads all classes that implement the @Traversal@ interface and are specified in the file @META-INF/services/com.tinkerpop.rexster.traversals.Traversal@. One these @Traversal@ services are loaded, they can be interacted with through "HTTP"http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. Its possible, at any time when the web server is loaded, to see all the currently loaded @Traversal@ services. "http://localhost:8182/":http://localhost:8182/.
