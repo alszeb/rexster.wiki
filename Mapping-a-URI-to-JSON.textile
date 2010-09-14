@@ -15,4 +15,6 @@ bc. {
   }
 }
 
-The @AbstractTraversal.requestObject@ is generated from the query parameter component of the URI request.
+The @AbstractTraversal.requestObject@ is generated from the query parameter component of the URI request. In general, there is a JSON @requestObject@ (input) and a JSON @responseObject@ (output). These serve as the input and output to Rexster. The URI parameter is converted into a @requestObject@. A @Traversal@ creates a @responseObject@. Rexster provides support for parsing and constructing the @requestObject@ and @responseObject@, respectively.
+
+!http://github.com/tinkerpop/rexster/raw/master/doc/images/json-in-out.png!
