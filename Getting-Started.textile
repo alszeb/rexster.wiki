@@ -1,4 +1,4 @@
-Rexster comes with a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals. Out of the box, Rexster comes with a collection of traversers that are specific to this dataset. The purpose of this is to provide some examples so that its easier to understand how to write custom traversers for custom domain models.
+Out of the box, Rexster comes with a collection of traversers that are specific to a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals that is provided with the distribution. The purpose of this is to provide some examples so that its easier to understand how to write custom traversers for custom domain models.
 
 # "Starting the Rexster Web Server":#webserver
 # "Triggering Traversals":#traversals
@@ -7,32 +7,58 @@ h2(#webserver). Starting the Rexster Web Server
 
 There is a shell script called @rexster-webserver.sh@. When that script is evaluated at the command line, it starts up the Rexster web server.
 
-bc. [INFO] WebServer - .:Welcome to the Rexster:.
-[INFO] GraphHolder - Graph tinkergraph[vertices:809] loaded
+bc. [INFO] WebServer - .:Welcome to Rexster:.
+[INFO] RexsterApplication - Graph tinkergraph[vertices:809] loaded
+[INFO] ResultObjectCache - Cache constructed with a maximum size of 1000
 [INFO] RexsterApplication - loading traversal: /gremlin [com.tinkerpop.rexster.traversals.GremlinTraversal]
 [INFO] RexsterApplication - loading traversal: /grateful/co-follows-rank [com.tinkerpop.rexster.traversals.grateful.CoFollowsRank]
+[INFO] RexsterApplication - loading traversal: /grateful/artist-rank [com.tinkerpop.rexster.traversals.grateful.ArtistRank]
+[INFO] RexsterApplication - loading traversal: /grateful/singer-writer-rank [com.tinkerpop.rexster.traversals.grateful.SingerWriterRank]
 [INFO] WebServer - Hit <enter> to shutdown Rexster
 
-When the Rexster web server loads, it makes use of the "ServiceLoader":http://java.sun.com/developer/technicalArticles/javase/extensible/ pattern and loads all classes that implement the @Traversal@ interface and are specified in the file @META-INF/services/com.tinkerpop.rexster.traversals.Traversal@. One these @Traversal@ services are loaded, they can be interacted with through "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. Its possible, at any time when the web server is loaded, to see all the currently loaded @Traversal@ services. "http://localhost:8182/":http://localhost:8182/. The result of GETing this base-URI should look as follows:
+When the Rexster web server starts up, it makes use of the "ServiceLoader":http://java.sun.com/developer/technicalArticles/javase/extensible/ pattern and loads all classes that implement the @Traversal@ interface and are specified in the file @META-INF/services/com.tinkerpop.rexster.traversals.Traversal@. Once these @Traversal@ services are loaded, they can be interacted with through "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. Its possible, at any time when the web server is loaded, to see all the currently loaded @Traversal@ services by dereferencing the base-URI "http://localhost:8182/":http://localhost:8182/. The result of GETing this base-URI should look as follows:
 
 bc. { 
-  query_time: 7
-  name: "Rexster: A Graph-Based Ranking Engine"
+  query_time: 3,
+  name: "Rexster: A Graph-Based Ranking Engine",
   traversals: {
-    grateful/co-follows-rank: "com.tinkerpop.rexster.traversals.grateful.CoFollowsRank"
+    grateful/co-follows-rank: "com.tinkerpop.rexster.traversals.grateful.CoFollowsRank",
+    grateful/singer-writer-rank: "com.tinkerpop.rexster.traversals.grateful.SingerWriterRank",
+    grateful/artist-rank: "com.tinkerpop.rexster.traversals.grateful.ArtistRank",
     gremlin: "com.tinkerpop.rexster.traversals.GremlinTraversal"
   }
 }
 
-h2(#traverals). Triggering Traverals
+h2(#traverals). Triggering Traversals
 
-The @Traveral@s loaded through the service loader can be interacted with by dereferencing their URI with appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are as follows.
+The @Traversal@s loaded through the service loader can be interacted with by dereferencing their URI with appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are as follows.
 
 bc. http://localhost:8182/{package}/{traversal}?key1=value1&key2=value2
 
-The package is usually a hierarchical branch in order to allow users to better organized their traversal algorithms (e.g. @grateful/@). The traversal component is the name of the traversal (which directly references a @Traversal@ class --- e.g. @co-follows-rank@). The query parameters are provided after the @?@ component of the URI and are a set of key/value pairs. Rexster comes with a collection of key/value pairs that are useful in controlling how results are returned. Moreover, each @Traversal@ (by design) will have a set of key/value pairs that are important for evaluating the @Traversal@.
+The package component is usually a hierarchical branch that allows users to better organized their traversal algorithms (e.g. @grateful/@). The traversal component is the name of the traversal (which directly references a @Traversal@ class --- e.g. @co-follows-rank@). The query parameters are provided after the @?@ component of the URI and are a set of key/value pairs. Rexster comes with a collection of key/value pairs that are useful in controlling how results are returned. Moreover, each @Traversal@ (by design) will have a set of key/value pairs that are important for evaluating the @Traversal@.
 
-For example, given the Grateful Dead data set and the @CoFollowsRank@ traversal, the following URI will return all songs that co-follow the song Dark Star, reverse sort the results, and provide only the top 15 songs.
+It is good practice to include the traversal API in when an unsuccessful call is made. For example, given the Grateful Dead data set and the @CoFollowsRank@ traversal, the following URI will return the API.
+
+bc. http://localhost:8182/grateful/co-follows-rank
+
+bc. {
+  message : "song not found",
+  query_time : 11,
+  api: {
+    description : "rank all songs relative to the source song by the number of times they co-follow the source song",
+    parameters : {
+      sort : "regular, reverse, or none sort the ranked results (default is none)",
+      allow_cached : "allow a previously cached result to be provided (default is true)",
+      return_key : "the element property key to return (default is id)",
+      song.<key> : "the source song, where <key> is the song vertex property key",
+      offset.end : "the end integer of a page of results (default is infinity)",
+      offset.start : "the start integer of a page of results (default is 0)"
+    }
+  },
+  success : false
+}
+
+will return all songs that co-follow the song Dark Star, reverse sort the results, and provide only the top 15 songs.
 
 bc. http://localhost:8182/grateful/co-follows-rank?song.name=DARK%20STAR&return_key=name&sort=reverse&offset.end=15
 
