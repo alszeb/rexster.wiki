@@ -102,6 +102,8 @@ bc. {
    "success":false
 }
 
+h3. The Root Parameter
+
 The parameter @root@ can be used to identify which elements in the graph to set the reserved Gremlin variable @$_@ to. By specifying an extension to @root@ (e.g. @name@), the roots with the specified value for the key @name@ are retrieved from the graph index. As such, the previous Dark Star script can be represented as follows:
 
 bc. http://localhost:8182/gremlin?root.name=DARK STAR&script=./outE[@label='followed_by']/inV/@name
@@ -123,6 +125,8 @@ bc. {
    "query_time":26,
    "success":true
 }
+
+h3. The Return Keys Parameter
 
 Finally, @return_keys@ allows one to specify how to construct a JSON object representation of a returned @Element@ (i.e. @Vertex@ or @Edge@). All elements are returned as JSON objects with the properties identified by the @return_keys@ array being what is included in the JSON representation. The wildcard @*@ denotes to return all properties of the element.
 
