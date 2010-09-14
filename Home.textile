@@ -15,6 +15,7 @@ Rexster is a "graph-based":http://en.wikipedia.org/wiki/Graph_%28mathematics%29 
   **** [[Grateful Dead Traversals]]
   **** [[Recommendation Traversals]]
 # Conclusion
+** [[Cheat Sheet]]
 ** [[Release Notes]]
 ** [[Acknowledgments]]
 ** [[Future Functionality]]
