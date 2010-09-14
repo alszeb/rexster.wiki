@@ -25,13 +25,13 @@ bc. META-INF/services/com.tinkerpop.rexster.traversals.Traversal
 Once these @Traversal@ services are loaded, they can be interacted with through "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. Its possible, at any time when the web server is loaded, to see all the currently loaded @Traversal@ services by dereferencing the base-URI "http://localhost:8182/":http://localhost:8182/. The result of GETing this base-URI should look as follows:
 
 bc. { 
-  query_time: 3,
-  name: "Rexster: A Graph-Based Ranking Engine",
-  traversals: {
-    grateful/co-follows-rank: "com.tinkerpop.rexster.traversals.grateful.CoFollowsRank",
-    grateful/singer-writer-rank: "com.tinkerpop.rexster.traversals.grateful.SingerWriterRank",
-    grateful/artist-rank: "com.tinkerpop.rexster.traversals.grateful.ArtistRank",
-    gremlin: "com.tinkerpop.rexster.traversals.GremlinTraversal"
+  query_time : 3,
+  name : "Rexster: A Graph-Based Ranking Engine",
+  traversals : {
+    grateful/co-follows-rank : "com.tinkerpop.rexster.traversals.grateful.CoFollowsRank",
+    grateful/singer-writer-rank : "com.tinkerpop.rexster.traversals.grateful.SingerWriterRank",
+    grateful/artist-rank : "com.tinkerpop.rexster.traversals.grateful.ArtistRank",
+    gremlin : "com.tinkerpop.rexster.traversals.GremlinTraversal"
   }
 }
 
@@ -81,8 +81,8 @@ bc. {
     I KNOW YOU RIDER:20.0,
     WHARF RAT:19.0
   },
-  query_time:1,
-  success:true,
-  size:15,
-  total_rank:1670.0
+  query_time : 1,
+  success : true,
+  size : 15,
+  total_rank : 1670.0
 }
