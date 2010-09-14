@@ -163,6 +163,7 @@ bc. {
    "size":10,
    "total_rank":1670
 }
+
 h2(#stopping). Stopping the Rexster Web Server
 
 To shutdown the web server, simply hit @<enter>@. This will properly shutdown the graph and exit.  
