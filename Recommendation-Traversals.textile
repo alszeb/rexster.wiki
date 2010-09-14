@@ -1,10 +1,10 @@
 !http://github.com/tinkerpop/rexster/raw/master/doc/images/dog-firehydrant.png!
 
-A recommender system will recommend a user an item based upon some characteristic(s) of both the user and the item.
+A "recommender system":http://en.wikipedia.org/wiki/Recommendation_system will recommend a user an item based upon some characteristic(s) of both the user and the item.
 
 bq. "Recommender systems":http://en.wikipedia.org/wiki/Recommendation_system or recommendation engines form or work from a specific type of information filtering system technique that attempts to recommend information items (films, television, video on demand, music, books, news, images, web pages, etc) that are likely to be of interest to the user. Typically, a recommender system compares a user profile to some reference characteristics, and seeks to predict the 'rating' that a user would give to an item they had not yet considered. These characteristics may be from the information item (the content-based approach) or the user's social environment (the "collaborative filtering":http://en.wikipedia.org/wiki/Collaborative_filtering approach). -- Wikipedia
 
-There are numerous variations to the general recommender system theme. This section will present both a simple content-based and collaborative filtering recommender system that can be added to Rexster.[1] In both these examples, there are two types of objects 1.) users and 2.) items. 
+There are numerous variations to the general recommender system theme. This section will present both a simple content-based and collaborative filtering recommender system that can be added to Rexster.[1] In both these examples, there are two types of objects 1.) users and 2.) items, where the items are songs.
 
 # "Content-Based Recommendations":#content
 # "Collaborative Filtering Recommendations":#collaborative
@@ -47,3 +47,7 @@ The more songs that a the first user (user A) likes in common with another user 
 ==<hr/>==
 
 fn1. Rodriguez, M.A., Neubauer, P., "The Graph Traversal Pattern":http://arxiv.org/abs/1004.1001, AT&Ti and NeoTechnology Technical Report, April 2010.
+
+Rodriguez, M.A., Watkins, J., "Faith in the Algorithm, Part 2: Computational Eudaemonics":http://arxiv.org/abs/0904.0027, Proceedings of the International Conference on Knowledge-Based and Intelligent Information & Engineering Systems, Lecture Notes in Artificial Intelligence, volume 5712, pages 813-820, doi:10.1007/978-3-642-04592-9_101, Springer-Verlag, April 2009.
+
+Watkins, J.H., M.A. Rodriguez, "A Survey of Web-based Collective Decision Making Systems":http://escholarship.org/uc/item/04h3h1cr, Studies in Computational Intelligence: Evolution of the Web in Artificial Intelligence Environments, Springer-Verlag, doi:10.1007/978-3-540-79140-9_11, pages 245-279, 2008. 
