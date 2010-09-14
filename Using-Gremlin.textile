@@ -39,9 +39,44 @@ bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27DARK%20STAR%27%29
 A clipped version of the result of this evaluation is provided below.
 
 bc. {
-  results : ["EYES OF THE WORLD", "TRUCKING", "SING ME BACK HOME", "MORNING DEW", "HES GONE", "CHINA DOLL",...],
-  query_time : 6,
-  success : true
+   "results":[
+      "EYES OF THE WORLD",
+      "TRUCKING",
+      "SING ME BACK HOME",
+      "MORNING DEW",
+      "HES GONE",
+      "CHINA DOLL",
+      "SPANISH JAM",
+      "THE OTHER ONE",
+      "WHARF RAT",
+      "MIND LEFT BODY JAM",
+      "CUMBERLAND BLUES",
+      "BROKEDOWN PALACE",
+      "TERRAPIN STATION",
+      "EL PASO",
+      "I NEED A MIRACLE",
+      "DEAL",
+      "ATTICS OF MY LIFE",
+      "DRUMS",
+      "THROWING STONES",
+      "COMES A TIME",
+      "SAINT OF CIRCUMSTANCE",
+      "SUGAR MAGNOLIA",
+      "ALL ALONG THE WATCHTOWER",
+      "ME AND MY UNCLE",
+      "THE WHEEL",
+      "STELLA BLUE",
+      "THIS COULD BE THE LAST TIME",
+      "NOT FADE AWAY",
+      "JACK STRAW",
+      "PLAYING IN THE BAND",
+      "BERTHA",
+      "ME AND BOBBY MCGEE",
+      "WEATHER REPORT SUITE",
+      "PROMISED LAND"
+   ],
+   "query_time":3,
+   "success":true
 }
 
 h2(#api). Gremlin Traversal API
@@ -53,17 +88,17 @@ bc. http://localhost:8182/gremlin
 The returned JSON is provided below.
 
 bc. {
-  message : "no script provided",
-  query_time : 38,
-  api : {
-    description : "evaluate an ad-hoc Gremlin script",
-    parameters : {
-      allow_cached: "allow a previously cached result to be provided (default is true)",
-      root.<key> : "the elements to set $_ to, where <key> is the element property key",
-      script : "the Gremlin script to be evaluated"
-    }
-  },
-  success : false
+   "message":"no script provided",
+   "query_time":3,
+   "api":{
+      "description":"evaluate an ad-hoc Gremlin script",
+      "parameters":{
+         "root.<key>":"the elements to set $_ to, where <key> is the element property key",
+         "allow_cached":"allow a previously cached result to be provided (default is true)",
+         "script":"the Gremlin script to be evaluated"
+      }
+   },
+   "success":false
 }
 
 The parameter @root@ can be used to identify which elements in the graph to set the reserved Gremlin variable @$_@ to. By specifying an extension to @root@ (e.g. @name@), the roots with the specified value for the key @name@ are retrieved from the graph index. As such, the previous Dark Star script can be represented as follows:
@@ -81,9 +116,11 @@ bc. http://localhost:8182/gremlin?root.type=song&script=count%28.%29
 The result of this script is provided below.
 
 bc. {
-  results : [584.0],
-  query_time : 18,
-  success : true
+   "results":[
+      "584.0"
+   ],
+   "query_time":26,
+   "success":true
 }
 
 h2(#multiline). Using Multi-Line Scripts 
