@@ -11,8 +11,16 @@ h2(#content). Content-Based Recommendations
 
 Suppose a collection of items and each item has some properties (content) associated with it. For example, suppose the items are songs and with each song is the following properties are singer, writer, etc. Now, lets say a user likes a collection of songs (which can be a single song). The content-based recommender system should be able to find other songs that are related to the songs that the user likes. The solution to this problem can be represented as a graph traversal. Here is a breakdown of the traversal algorithm:
 
-# Traverse from the user to the songs that they like. (@./outE[@@@label='likes']/inV@)
-# Traverse from songs to the singer and writer properties that those songs have. (@./outE[@@@label='sung_by' or @@@label='written_by']/inV@
+# Traverse from the user to the songs that they like. 
+** @./outE[@@@label='likes']/inV@
+# Traverse from songs to the singer and writer properties that those songs have. 
+** @./outE[@@@label='sung_by' or @@@label='written_by']/inV@
+# Traverse from those properties to all the songs that have those properties.
+** @./outE[@@@label='sung_by' or @@@label='written_by']/inV@
+# Exclude those songs that the user already likes.
+** @.[g:except(./outE[@@@label='likes']/inV)]@
+
+Thus, those items in the collection that share the same content/metadata/properties as the source collection of items will be traversed to. The more content they share in common, the higher their rank.
 
 h2(#collaborative). Collaborative Filtering Recommendations
 
