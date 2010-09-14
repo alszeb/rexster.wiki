@@ -1,9 +1,10 @@
 The Rexster distribution comes with a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals. The raw data is located "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers create custom traversers for their custom domain models. This section will describe the basics of loading up the Rexster web server and triggering the provided demo Grateful Dead traversals.
 
-# "Starting the Rexster Web Server":#webserver
+# "Starting the Rexster Web Server":#starting
 # "Triggering Example Traversals":#traversals
+# "Stopping the Rexster Web Server':#stopping
 
-h2(#webserver). Starting the Rexster Web Server
+h2(#starting). Starting the Rexster Web Server
 
 There is a shell script called @rexster-webserver.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware of the @rexster.properties@ file that is provided with Rexster (see "rexster.properties":http://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.properties). It is possible to make use of different properties by calling 
 
@@ -86,3 +87,11 @@ bc. {
   size : 15,
   total_rank : 1670.0
 }
+
+h2(#stopping). Stopping the Rexster Web Server
+
+To shutdown the web server, simply hit @<enter>@. This will properly shutdown the graph and exit.  
+
+bc. [INFO] WebServer - Hit <enter> to shutdown Rexster
+[INFO] WebServer - Shutting down Rexster
+[INFO] RexsterApplication - Shutting down tinkergraph[vertices:809]
