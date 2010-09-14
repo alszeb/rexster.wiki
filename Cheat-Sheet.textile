@@ -1,0 +1,7 @@
+...
+
+|_. object |_. property |_. description |_. example |
+{background:#ddd}. | graph | @V@ | the vertex iterator of the graph | @$g/V@ |
+| graph | @E@ | the edge iterator of the graph | @$g/E@ |
+{background:#ddd}. | vertex/edge | @@id@ | the identifier of the element | @$v/@@@id@ |
+| vertex | @outE@ | the outgoing edges of the vertex | @$v/outE@ |
