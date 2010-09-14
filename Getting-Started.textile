@@ -7,7 +7,9 @@ The Rexster distribution comes with a "Grateful Dead dataset":http://wiki.github
 
 h2(#webserver). Starting the Rexster Web Server
 
-There is a shell script called @rexster-webserver.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware of the @rexster.properties@ file that is provided with Rexster. It is possible to make use of different properties by calling @rexster-webserver.sh other.properties@
+There is a shell script called @rexster-webserver.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware of the @rexster.properties@ file that is provided with Rexster. It is possible to make use of different properties by calling 
+
+bc. rexster-webserver.sh other.properties
 
 bc. [INFO] WebServer - .:Welcome to Rexster:.
 [INFO] RexsterApplication - Graph tinkergraph[vertices:809] loaded
