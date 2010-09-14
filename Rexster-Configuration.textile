@@ -38,9 +38,9 @@ bc. <graph>
 
 The @<graph-file>@ element contains the path to a GraphML file.
 
-h3. neo4j
+h3. Neo4j
 
-A "neo4j":http://neo4j.org/ graph would be configured as follows:
+A "Neo4j":http://neo4j.org/ graph would be configured as follows:
 
 bc. <graph>
   <graph-name>neo4jsample</graph-name>
