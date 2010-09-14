@@ -12,3 +12,4 @@ This cheat sheet provides a review of the RESTful API for Rexster. Note that bey
 | @POST@ | @http://base/vertices/1@ | create a vertex with  id @1@ |
 {background:#ddd}. | @POST@ | @http://base/vertices/1?k1=v1&k2=v2@ | create a vertex with  id @1@ and the provided properties (or update vertex properties if vertex already exists) |
 | @POST@ | @http://base/vertices/1/outE?_label=friend&_target=2&k1=k2@ | create an out edge from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
+{background:#ddd}. | @POST@ | @http://base/vertices/1/outE/2?k1=k2@ | update the properties of the edge with id @2@ in the outgoing edge set of vertex @1@ |
