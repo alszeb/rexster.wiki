@@ -1,6 +1,15 @@
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-logo.png!
 
-"Gremlin":http://gremlin.tinkerpop.com is a "Turing complete":http://en.wikipedia.org/wiki/Turing_completeness, graph-based programming language developed for "property graphs":http://wiki.github.com/tinkerpop/gremlin/defining-a-property-graph. The "Turing complete" aspect of Gremlin means that it can be used to perform any arbitrary computation on a graph. As such, in combination with Rexster, Gremlin allows users to execute ad-hoc computations on the graph backend. For example, through Gremlin, its possible to, amongst other things:
+"Gremlin":http://gremlin.tinkerpop.com is a "Turing complete":http://en.wikipedia.org/wiki/Turing_completeness, graph-based programming language developed for "property graphs":http://wiki.github.com/tinkerpop/gremlin/defining-a-property-graph. The "Turing complete" aspect of Gremlin means that it can be used to perform any arbitrary computation on a graph. As such, in combination with Rexster, Gremlin allows users to execute ad-hoc computations on the graph backend. 
+
+# "Gremlin Use-Cases":#usecases
+# "Example Gremlin Script in URI":#example
+# "Gremlin Traversal API":#api
+# "Using CURL and Gremlin Traversal":#curl
+
+h2(#usecases). Gremlin Use-Cases
+
+For example, through Gremlin, its possible to, amongst other things:
 
 * Add/delete vertices and edges from the graph (see "Handling Vertices and Edges":http://wiki.github.com/tinkerpop/gremlin/handling-vertices-and-edges)
 * Manipulate the graph indices (see "Handling Graph Indices":http://wiki.github.com/tinkerpop/gremlin/handling-graph-indices)
@@ -10,6 +19,8 @@
 * Make use of "SPARQL":http://www.w3.org/TR/rdf-sparql-query/ queries over OpenRDF-based graphs (see "Sesame SAIL Quad Store":http://wiki.github.com/tinkerpop/gremlin/sesame-sail-quad-store)
 * Make use of the Gremlin function library (see "Gremlin Function Library":http://wiki.github.com/tinkerpop/gremlin/gremlin-function-library)
 * and much, much more.
+
+h2(#example). Example Gremlin Script in URI
 
 Here is a simple ad-hoc query as an example. Determine the names of all the songs that follow "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29. In non-URI converted syntax, the Gremlin code in Rexster looks as such.
 
@@ -34,3 +45,31 @@ bc. {
   ],
   success : true
 }
+
+h2(#api). Gremlin Traversal API
+
+Note that the @GremlinTraversal@ has the following API.
+
+bc. {
+  message : "no script provided",
+  query_time : 38,
+  api : {
+    description : "evaluate an ad-hoc Gremlin script",
+    parameters : {
+      roots : "the elements to set $_ to",
+      script : "the Gremlin script to be evaluated"
+    }
+  },
+  success : false
+}
+
+http://localhost:8182/gremlin?root.name=DARK%20STAR&script=./outE[@label=%27followed_by%27]/inV/@name
+
+h2(#curl). Using CURL and Gremlin Traversal
+
+For multi-line constructs, its possible to use tools like "cURL":http://en.wikipedia.org/wiki/CURL to post JSON to traversal instead of relying on the conversion of the URI query parameters to be mapped to JSON (see [[Mapping a URI to JSON]]). Thus, assume the following Gremlin code.
+
+bc. path singer-writer
+  ./inE[@label='sung_by']/outV/outE[@label='written_by']/inV
+end
+./singer-writer/@name
