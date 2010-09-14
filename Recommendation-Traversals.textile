@@ -35,7 +35,12 @@ From a graph perspective, there is little difference between a content-based rec
 # Exclude those songs that the user already likes.
 ** @.[g:except(./outE[@@@label='likes']/inV)]@
 
-The more songs that a the first user (user A) likes in common with another user (user B), the greater the rank the other songs that that user B likes will receive.
+The more songs that a the first user (user A) likes in common with another user (user B), the greater the rank the other songs that that user B likes will receive. There are numerous variations to this theme. Itemized are some extensions that are possible:
+
+# Include only songs of the free-jazz genera.
+# Make use of edges weights --- e.g. the user 1-5 likes a song.
+# Normalize by the number of songs that someone likes (if someone likes every song, then they are not that good of an item recommender as their entropy is to high.)
+
 
 ==<hr/>==
 
