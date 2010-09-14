@@ -146,23 +146,6 @@ bc. {
   "success":true
 }
 
-
-bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[1]
-
-bc. {
-  "results":[
-    {
-      "_id":"92"
-      "name":"STANDING ON THE MOON",
-      "song_type":"original",
-      "performances":75,
-      "type":"song",
-    }
-  ]
-  "query_time":2
-  "success":true
-}
-
 bc. http://localhost:8182/gremlin?script=g:key%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[1]&return_keys=[name,performances]
 
 bc. {
