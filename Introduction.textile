@@ -5,3 +5,11 @@ Rexster is a "graph-based":http://en.wikipedia.org/wiki/Graph_%28mathematics%29 
 Rexster makes extensive use of "Blueprints":http://blueprints.tinkerpop.com. Blueprints, amongst other things, is a collection of graph-based interfaces (e.g. graph, vertex, edge, etc.) and implementations (e.g. "Neo4j":http://www.neo4j.org, "OpenRDF":http://www.openrdf.org, etc.). The benefit is that Rexster can be used with various graph backends---providing 'plug and play' support. Two "TinkerPop":http://www.tinkerpop.com developed packages that make use of Blueprints are "Gremlin":http://gremlin.tinkerpop.com and "Pipes":http://pipes.tinkerpop.com. Gremlin is a general-purpose, graph-based programming language and, in Rexster, serves as a general-purpose interface for working with the graph backend being exposed. On the other hand, Pipes is a data processing framework that has support for Blueprints-based graphs. In general, Gremlin is used for general-purpose queries and Pipes is used for optimized, high-performance specialized graph traversals. In Rexster, the results of both Gremlin and Pipes evaluations are returned to the requester in the form of JSON documents. 
 
 While the Gremlin interface to Rexster allows a user to perform any graph-based operation (e.g. add/delete vertices and edges, manipulate the indices of the graph, perform ad-hoc traversals, etc. --- see [[Using Gremlin]]), Rexster was designed to allow multiple applications in a deployment environment to trigger stored graph traversals and retrieve JSON formatted results. More specifically, Rexster has extended functionality to support score- and rank-based graph traversals.
+
+==<hr/>==
+
+Rodriguez, M.A., Neubauer, P., "The Graph Traversal Pattern":http://arxiv.org/abs/1004.1001, AT&Ti and NeoTechnology Technical Report, April 2010.
+
+Rodriguez, M.A., Allen, D.W., Shinavier, J., Ebersole, G., "A Recommender System to Support the Scholarly Communication Process":http://arxiv.org/abs/0905.1594, KRS-2009-02, April 2009.
+
+Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, volume 4, number 1, pages 29-41, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, December 2009.
