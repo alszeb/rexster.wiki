@@ -1,1 +1,15 @@
-Welcome to the rexster wiki!
+!http://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-logo.png!
+
+Rexster is a graph-based ranking engine written in Java 1.6+.[1] This engine is primarily a RESTful shell to domain specific traversers that are defined through Java's 1.6+'s "ServiceLoader":http://java.sun.com/developer/technicalArticles/javase/extensible/ pattern. While any graph traversal can be evaluated through Rexster, the engine provides extensive support for rank and score-based algorithms. If a rank and score traversal algorithms are used, then very little code is required by the developer to deploy and use.
+
+==<hr/>==
+
+# Introduction
+** Getting Started
+# Conclusion
+** Release Notes
+** Future Functionality
+
+==<hr/>==
+
+fn1. Rexster documentation is up to date with the current Rexster "codebase":http://github.com/tinkerpop/rexster/tree/master, not with the latest Rexster "release":http://github.com/tinkerpop/pipes/downloads.
