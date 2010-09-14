@@ -67,7 +67,7 @@ bc. {
     description : "evaluate an ad-hoc Gremlin script",
     parameters : {
       allow_cached: "allow a previously cached result to be provided (default is true)",
-      root : "the elements to set $_ to",
+      root.<key> : "the elements to set $_ to, where <key> is the element property key",
       script : "the Gremlin script to be evaluated"
     }
   },
