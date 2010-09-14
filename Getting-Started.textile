@@ -36,7 +36,7 @@ bc. {
   }
 }
 
-h2(#traverals). Triggering Example Traversals
+h2(#traversals). Triggering Example Traversals
 
 The @Traversal@ services loaded can be interacted with by dereferencing their URI and providing appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are below.
 
