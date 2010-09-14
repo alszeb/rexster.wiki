@@ -2,11 +2,20 @@ A recommender system will recommend a user an item based upon some characteristi
 
 bq. "Recommender systems":http://en.wikipedia.org/wiki/Recommendation_system or recommendation engines form or work from a specific type of information filtering system technique that attempts to recommend information items (films, television, video on demand, music, books, news, images, web pages, etc) that are likely to be of interest to the user. Typically, a recommender system compares a user profile to some reference characteristics, and seeks to predict the 'rating' that a user would give to an item they had not yet considered. These characteristics may be from the information item (the content-based approach) or the user's social environment (the "collaborative filtering":http://en.wikipedia.org/wiki/Collaborative_filtering approach). -- Wikipedia
 
-There are numerous variations to the general recommender system theme. This section will present both a simple content-based and collaborative filtering recommender system that can be added to Rexster.
+There are numerous variations to the general recommender system theme. This section will present both a simple content-based and collaborative filtering recommender system that can be added to Rexster.[1] In both these examples, there are two types of objects 1.) users and 2.) items. 
 
 # "Content-Based Recommendations":#content
 # "Collaborative Filtering Recommendations":#collaborative
 
 h2(#content). Content-Based Recommendations
 
+Suppose a collection of items and each item has some properties (content) associated with it. For example, suppose the items are songs and with each song is the following properties are singer, writer, etc. Now, lets say a user likes a collection of songs (which can be a single song). The content-based recommender system should be able to find other songs that are related to the songs that the user likes. The solution to this problem can be represented as a graph traversal. Here is a breakdown of the traversal algorithm:
+
+# Traverse from the user to the songs that they like. (@./outE[@@@label='likes']/inV@)
+# Traverse from songs to the singer and writer properties that those songs have. (@./outE[@@@label='sung_by' or @@@label='written_by']/inV@
+
 h2(#collaborative). Collaborative Filtering Recommendations
+
+==<hr/>==
+
+fn1. Rodriguez, M.A., Neubauer, P., "The Graph Traversal Pattern":http://arxiv.org/abs/1004.1001, AT&Ti and NeoTechnology Technical Report, April 2010.
