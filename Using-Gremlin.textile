@@ -56,14 +56,32 @@ bc. {
   api : {
     description : "evaluate an ad-hoc Gremlin script",
     parameters : {
-      roots : "the elements to set $_ to",
+      root : "the elements to set $_ to",
       script : "the Gremlin script to be evaluated"
     }
   },
   success : false
 }
 
-http://localhost:8182/gremlin?root.name=DARK%20STAR&script=./outE[@label=%27followed_by%27]/inV/@name
+As such, the previous Dark Star script can be represented as follows:
+
+bc. http://localhost:8182/gremlin?root.name=DARK STAR&script=./outE[@label='followed_by']/inV/@name
+
+bc. http://localhost:8182/gremlin?root.name=DARK%20STAR&script=./outE[@label=%27followed_by%27]/inV/@name
+
+The parameter @root@ can be used to identify which elements in the graph to set the reserved Gremlin variable @$_@ to. By specifying an extension to @root@ (e.g. @name@), the roots whose value for the key @name@ are retrieved from the graph index. Another example is provided to help elucidate this point. The following query counts the number of songs in the graph.
+
+bc. http://localhost:8182/gremlin?root.type=song&script=count(.)
+
+bc. http://localhost:8182/gremlin?root.type=song&script=count%28.%29
+
+The result of this script is provided below.
+
+bc. {
+  query_time : 18,
+  return : [584.0],
+  success : true
+}
 
 h2(#curl). Using CURL and Gremlin Traversal
 
