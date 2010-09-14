@@ -28,7 +28,7 @@ Here is a simple ad-hoc query as an example of how Gremlin can be a useful Rexst
 
 bc. http://localhost:8182/gremlin?script=g:key('name','DARK STAR')[1]/outE[@label='followed_by']/inV/@name
 
-The Gremlin specific code is defined by as the value of the @script@ query parameter. In isolation:
+The Gremlin specific code is defined by the value of the @script@ query parameter. In isolation:
 
 bc. g:key('name','DARK STAR')[1]/outE[@label='followed_by']/inV/@name
 
