@@ -24,60 +24,37 @@ In general, using the @GremlinTraversal@ service provided with Rexster, various 
 
 h2(#example). Example Gremlin Script in URI
 
-Here is a simple ad-hoc query as an example of how Gremlin can be a useful Rexster service. The following script will determine the names of all the songs that follow "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29. In non-URI converted syntax, the Gremlin code in Rexster looks as such.
+Here is a simple ad-hoc query as an example of how Gremlin can be a useful Rexster service. Get the the vertex with @name@ Dark Star.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key('name','DARK STAR')[1]/outE[@label='followed_by']/inV/@name
+bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27DARK%20STAR%27%29[0]
+
+```javascript
+{
+  "results": [{
+    "_type":"vertex",
+    "_id":"89",
+    "name":"DARK STAR",
+    "song_type":"original",
+    "performances":219,
+    "type":"song"}
+  ],
+  "query_time":6.753024,
+  "success":true,
+  "version":"0.1-SNAPSHOT"
+}
+```
+
+The following script will determine the names of all the songs that follow "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29. In non-URI converted syntax, the Gremlin code in Rexster looks as such.
+
+bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v('name','DARK STAR')[0]/outE[@label='followed_by']/inV/@name
 
 The Gremlin specific code is defined by the value of the @script@ query parameter. In isolation:
 
-bc. g:key('name','DARK STAR')[1]/outE[@label='followed_by']/inV/@name
+bc. g:key-v('name','DARK STAR')[0]/outE[@label='followed_by']/inV/@name
 
 Once formatted to be compliant as a URI, the call to the @GremlinTraversal@ service looks as follows.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key%28%27name%27,%27DARK%20STAR%27%29[1]/outE[@label=%27followed_by%27]/inV/@name
-
-A clipped version of the result of this evaluation is provided below.
-
-bc. {
-   "results":[
-      "EYES OF THE WORLD",
-      "TRUCKING",
-      "SING ME BACK HOME",
-      "MORNING DEW",
-      "HES GONE",
-      "CHINA DOLL",
-      "SPANISH JAM",
-      "THE OTHER ONE",
-      "WHARF RAT",
-      "MIND LEFT BODY JAM",
-      "CUMBERLAND BLUES",
-      "BROKEDOWN PALACE",
-      "TERRAPIN STATION",
-      "EL PASO",
-      "I NEED A MIRACLE",
-      "DEAL",
-      "ATTICS OF MY LIFE",
-      "DRUMS",
-      "THROWING STONES",
-      "COMES A TIME",
-      "SAINT OF CIRCUMSTANCE",
-      "SUGAR MAGNOLIA",
-      "ALL ALONG THE WATCHTOWER",
-      "ME AND MY UNCLE",
-      "THE WHEEL",
-      "STELLA BLUE",
-      "THIS COULD BE THE LAST TIME",
-      "NOT FADE AWAY",
-      "JACK STRAW",
-      "PLAYING IN THE BAND",
-      "BERTHA",
-      "ME AND BOBBY MCGEE",
-      "WEATHER REPORT SUITE",
-      "PROMISED LAND"
-   ],
-   "query_time":3,
-   "success":true
-}
+bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27DARK%20STAR%27%29[0]/outE[@label=%27followed_by%27]/inV/@name
 
 h2(#api). Gremlin Traversal API
 
@@ -87,7 +64,8 @@ bc. http://localhost:8182/gratefulgraph/gremlin
 
 The returned JSON is provided below.
 
-bc. {
+```javascript
+{
    "message":"no script provided",
    "query_time":3,
    "api":{
@@ -101,6 +79,7 @@ bc. {
    },
    "success":false
 }
+```
 
 h3. The Root Parameter
 
@@ -112,53 +91,58 @@ bc. http://localhost:8182/gratefulgraph/gremlin?root.name=DARK%20STAR&script=./o
 
 Another example is provided to help elucidate this point. The following query counts the number of songs in the graph.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?root.type=song&script=count(.)
+bc. http://localhost:8182/gratefulgraph/gremlin?root.type=song&script=g:count(.)
 
-bc. http://localhost:8182/gratefulgraph/gremlin?root.type=song&script=count%28.%29
+bc. http://localhost:8182/gratefulgraph/gremlin?root.type=song&script=g:count%28.%29
 
 The result of this script is provided below.
 
-bc. {
+```javascript
+{
    "results":[
       584
    ],
-   "query_time":26,
+   "query_time":12.68992,
    "success":true
 }
+```
 
 h3. The Return Keys Parameter
 
 Finally, @return_keys@ allows one to specify how to construct a JSON object representation of a returned @Element@ (i.e. @Vertex@ or @Edge@). All elements are returned as JSON objects with the properties identified by the @return_keys@ array being what is included in the JSON representation. The wildcard @*@ denotes to return all properties of the element.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[1]
+bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[0]
 
-bc. {
-  results: [
-    {
-      "_id":"92"
-      "name":"STANDING ON THE MOON",
-      "song_type":"original",
-      "performances":75,
-      "type":"song",
-    }
-  ]
-  "query_time":3
-  "success":true
+```javascript
+{
+  "results":[{
+    "_type":"vertex",
+    "_id":"92",
+    "name":"STANDING ON THE MOON",
+    "song_type":"original",
+    "performances":75,
+    "type":"song"}
+  ],
+  "query_time":16.916992,
+  "success":true,
+  "version":"0.1-SNAPSHOT"
 }
+```
 
-bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[1]&return_keys=[name,performances]
+bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[0]&return_keys=[name,performances]
 
-bc. {
-  "results":[
-    {
-      "name":"STANDING ON THE MOON",
-      "performances":75,
-    }
-  ]
-  "query_time":1
-  "success":true
+```javascript
+{
+  "results":[{
+    "_type":"vertex",
+    "name":"STANDING ON THE MOON",
+    "performances":75}
+  ],
+  "query_time":20.205824,
+  "success":true,
+  "version":"0.1-SNAPSHOT"
 }
-
+```
 
 h2(#multiline). Using Multi-Line Scripts 
 
