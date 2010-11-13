@@ -26,7 +26,7 @@ h2(#example). Example Gremlin Script in URI
 
 Here is a simple ad-hoc query as an example of how Gremlin can be a useful Rexster service. Get the the vertex with @name@ Dark Star.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27DARK%20STAR%27%29[0]
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?script=g:key-v%28%27name%27,%27DARK%20STAR%27%29[0]
 
 ```javascript
 {
@@ -46,7 +46,7 @@ bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27D
 
 The following script will determine the names of all the songs that follow "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29. In non-URI converted syntax, the Gremlin code in Rexster looks as such.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v('name','DARK STAR')[0]/outE[@label='followed_by']/inV/@name
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?script=g:key-v('name','DARK STAR')[0]/outE[@label='followed_by']/inV/@name
 
 The Gremlin specific code is defined by the value of the @script@ query parameter. In isolation:
 
@@ -54,13 +54,13 @@ bc. g:key-v('name','DARK STAR')[0]/outE[@label='followed_by']/inV/@name
 
 Once formatted to be compliant as a URI, the call to the @GremlinTraversal@ service looks as follows.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27DARK%20STAR%27%29[0]/outE[@label=%27followed_by%27]/inV/@name
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?script=g:key-v%28%27name%27,%27DARK%20STAR%27%29[0]/outE[@label=%27followed_by%27]/inV/@name
 
 h2(#api). Gremlin Traversal API
 
 To see the full API of the @GremlinTraversal@ service, simply call the service without any query parameters.
 
-bc. http://localhost:8182/gratefulgraph/gremlin
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin
 
 The returned JSON is provided below.
 
@@ -85,15 +85,15 @@ h3. The Root Parameter
 
 The parameter @root@ can be used to identify which elements in the graph to set the reserved Gremlin variable @$_@ to. By specifying an extension to @root@ (e.g. @name@), the roots with the specified value for the key @name@ are retrieved from the graph index. As such, the previous Dark Star script can be represented as follows:
 
-bc. http://localhost:8182/gratefulgraph/gremlin?root.name=DARK STAR&script=./outE[@label='followed_by']/inV/@name
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.name=DARK STAR&script=./outE[@label='followed_by']/inV/@name
 
-bc. http://localhost:8182/gratefulgraph/gremlin?root.name=DARK%20STAR&script=./outE[@label=%27followed_by%27]/inV/@name
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.name=DARK%20STAR&script=./outE[@label=%27followed_by%27]/inV/@name
 
 Another example is provided to help elucidate this point. The following query counts the number of songs in the graph.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?root.type=song&script=g:count(.)
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.type=song&script=g:count(.)
 
-bc. http://localhost:8182/gratefulgraph/gremlin?root.type=song&script=g:count%28.%29
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.type=song&script=g:count%28.%29
 
 The result of this script is provided below.
 
@@ -111,7 +111,7 @@ h3. The Return Keys Parameter
 
 Finally, @return_keys@ allows one to specify how to construct a JSON object representation of a returned @Element@ (i.e. @Vertex@ or @Edge@). All elements are returned as JSON objects with the properties identified by the @return_keys@ array being what is included in the JSON representation. The wildcard @*@ denotes to return all properties of the element.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[0]
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?script=g:key-v%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[0]
 
 ```javascript
 {
@@ -129,7 +129,7 @@ bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27S
 }
 ```
 
-bc. http://localhost:8182/gratefulgraph/gremlin?script=g:key-v%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[0]&return_keys=[name,performances]
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?script=g:key-v%28%27name%27,%27STANDING%20ON%20THE%20MOON%27%29[0]&return_keys=[name,performances]
 
 ```javascript
 {
@@ -155,4 +155,4 @@ g:dedup(./singer-writer/@name)
 
 To find all the writers of songs that are sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia, use the following URI.
 
-bc. http://localhost:8182/gratefulgraph/gremlin?root.name=Garcia&script=path%20singer-writer%0D%0A./inE[@label=%27sung_by%27]/outV/outE[@label=%27written_by%27]/inV%0D%0Aend%0D%0Ag:dedup%28./singer-writer/@name%29
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.name=Garcia&script=path%20singer-writer%0D%0A./inE[@label=%27sung_by%27]/outV/outE[@label=%27written_by%27]/inV%0D%0Aend%0D%0Ag:dedup%28./singer-writer/@name%29
