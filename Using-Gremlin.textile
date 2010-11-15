@@ -160,7 +160,8 @@ bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.name=Garcia&scrip
 ```javascript
 {
   "version":"0.1-SNAPSHOT",
-  "results [true,
+  "results [
+    true,
     "Elizabeth_Cotten",
     "Bernette_Vorzon",
     "Jones_Shade",
