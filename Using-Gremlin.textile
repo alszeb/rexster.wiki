@@ -159,8 +159,7 @@ bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.name=Garcia&scrip
 
 ```javascript
 {
-  "version":"0.1-SNAPSHOT",
-  "results [
+  "results":[
     true,
     "Elizabeth_Cotten",
     "Bernette_Vorzon",
@@ -174,6 +173,7 @@ bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.name=Garcia&scrip
     "Garcia",
   ... ],
   "success":true,
-  "query_time":31.269888
+  "query_time":31.269888,
+  "version":"0.1-SNAPSHOT"
 }
 ```
