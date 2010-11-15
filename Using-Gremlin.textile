@@ -148,11 +148,31 @@ h2(#multiline). Using Multi-Line Scripts
 
 For multi-line constructs, its possible to use tools like "cURL":http://en.wikipedia.org/wiki/CURL to post JSON to the traversal service instead of relying on the conversion of the URI query parameters to be mapped to JSON (see [[Mapping a URI to JSON]]). However, you can also use newline characters in your URI. For example, suppose the following script.
 
-bc. path singer-writer
+bc. step singer-writer
   ./inE[@label='sung_by']/outV/outE[@label='written_by']/inV
   end
 g:dedup(./singer-writer/@name)
 
 To find all the writers of songs that are sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia, use the following URI.
 
-bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.name=Garcia&script=path%20singer-writer%0D%0A./inE[@label=%27sung_by%27]/outV/outE[@label=%27written_by%27]/inV%0D%0Aend%0D%0Ag:dedup%28./singer-writer/@name%29
+bc. http://localhost:8182/gratefulgraph/traversal/gremlin?root.name=Garcia&script=step%20singer-writer%0D%0A./inE[@label=%27sung_by%27]/outV/outE[@label=%27written_by%27]/inV%0D%0Aend%0D%0Ag:dedup%28./singer-writer/@name%29
+
+```javascript
+{
+  "version":"0.1-SNAPSHOT",
+  "results [true,
+    "Elizabeth_Cotten",
+    "Bernette_Vorzon",
+    "Jones_Shade",
+    "Lennon_McCartney",
+    "Unknown",
+    "Robinson_Cleveland",
+    "J_Babcock",
+    "Valler_Meaux",
+    "Grateful_Dead",
+    "Garcia",
+  ... ],
+  "success":true,
+  "query_time":31.269888
+}
+```
