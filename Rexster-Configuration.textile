@@ -2,8 +2,12 @@ Rexster is configured through an "XML configuration file":http://github.com/tink
 
 bc. <?xml version="1.0" encoding="UTF-8"?>
 <rexster>
-    <cache-maxsize>1000</cache-maxsize>
+    <base-uri>http://localhost</base-uri>
     <webserver-port>8182</webserver-port>
+    <cache-maxsize>1000</cache-maxsize>
+    <web-server-configuration>
+        <com.sun.jersey.config.property.packages>com.tinkerpop.rexster</com.sun.jersey.config.property.packages>
+    </web-server-configuration>
     <graphs>
       <graph>
         <graph-name>gratefulgraph</graph-name>
@@ -15,9 +19,9 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
     </graphs>
 </rexster>
 
-The @<cache-maxsize>@ element configures the size of the object cache as described here in [[Cached Results]].  The @<webserver-port>@ allows configuration of the port on which Rexster will serve.  The @<graphs>@ element will contain any number of @<graph>@ configurations.  Each @<graph>@ element will equate to one graph being configured within Rexster.  
+The @<cache-maxsize>@ element configures the size of the object cache as described here in [[Cached Results]].  The @<webserver-port>@ allows configuration of the port on which Rexster will serve.  The @<web-server-configuration>@ element contains a collection of properties passed to the Jersey runtime on initialization.  The key element in this set is the @<com.sun.jersey.config.property.packages>@ element which should contain a semi-colon separated list of packages which inform Jersey where to search for resource classes.
 
-The exact contents of the @<graph>@ element is dependent upon the type of graph implementation ("OrientDB":http://www.orientechnologies.com/, "neo4j":http://neo4j.org/, etc.) utilized.  However, some key general rules exist for all graph configurations
+The @<graphs>@ element will contain any number of @<graph>@ configurations.  Each @<graph>@ element will equate to one graph being configured within Rexster.  The exact contents of the @<graph>@ element is dependent upon the type of graph implementation ("OrientDB":http://www.orientechnologies.com/, "neo4j":http://neo4j.org/, etc.) utilized.  However, some key general rules exist for all graph configurations
 
 * The @<graph-name>@ element must be unique within the list of configured graphs.  
 * The @<graph-enabled>@ element may be applied to any @<graph>@.  Setting its contents to "false" will prevent that graph from loading to Rexster.  If the element is not present at all (or set explicitly to true) the graph will be loaded.
