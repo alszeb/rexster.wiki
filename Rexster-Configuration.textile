@@ -22,7 +22,12 @@ The exact contents of the @<graph>@ element is dependent upon the type of graph 
 * The @<graph-name>@ element must be unique within the list of configured graphs.  
 * The @<graph-enabled>@ element may be applied to any @<graph>@.  Setting its contents to "false" will prevent that graph from loading to Rexster.  If the element is not present at all (or set explicitly to true) the graph will be loaded.
 * The @<graph-type>@ element may be one of three options: "tinkergraph", "orientdb", "neo4j".  Please read the configuration options for each of these defined below for more information on the configuration options expected for each type.
-* The @<packages-allowed>@ element refers to the traversal suites that are exposed. They must be separated by a semi-colon. These are dynamically loaded using the ServiceLoader model allowing drop in of a new @Traversal@ to Rexster without having to edit the code base.  The @Traversal@ implementation just needs to be in the class path.
+* The @<packages-allowed>@ element refers to the traversal suites that are exposed. They must be separated by a semi-colon. These are dynamically loaded using the ServiceLoader model allowing drop in of a new @Traversal@ to Rexster without having to edit the code base.  The @Traversal@ implementation just needs to be in the class path. 
+
+Packages must be explicitly defined for traversals to be exposed with several basic options for configuration:
+* If this property is left blank, no traversals will be configured. 
+* If this property is given the assignment of a single semi-colon, it will be configured with root traversal services (ie. gremlin).  
+* If this property is configured with other named packages, a blank package should be established (ie. <packages-allowed>;grateful</packages-allowed) to expose root traversal services.
 
 The following sections define the common settings for each available graph type:
 
