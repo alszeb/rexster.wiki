@@ -28,7 +28,7 @@ h3(#cofollows). Co-Follows Rank
 
 Given this graph dataset, its possible to rank song vertices relative to other song vertices if they tend to co-follow the same songs frequently. To perform this ranking, the @CoFollowsRank@ class was created. The source code for @CoFollowsRank@ is "located here":http://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/traversals/grateful/CoFollowsRank.java. The following request ranks songs relative to "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station is they co-follow many of the same songs in common as Terrapin Station.
 
-bc. http://localhost:8182/gratefulgraph/traversal/grateful/co-follows-rank?song.name=TERRAPIN%20STATION&sort=reverse&return_key=name&offset.end=10
+bc. http://localhost:8182/gratefulgraph/traversal/grateful/co-follows-rank?song.name=TERRAPIN%20STATION&sort=reverse&return_keys=name&offset.end=10
 
 bc. {
   ranks : {
@@ -53,7 +53,7 @@ h3(#singerwriter). Singer Writer Rank
 
 Rarely did the singers in the Grateful Dead (e.g. "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia, "Bob Weir":http://en.wikipedia.org/wiki/Bob_Weir, etc.) write the lyrics to the songs. There were two primary song writers for the Grateful Dead: "Robert Hunter":http://en.wikipedia.org/wiki/Robert_Hunter_%28lyricist%29 and "John Barlow":http://en.wikipedia.org/wiki/John_Perry_Barlow. Moreover, the singers tended to sing the songs of a particular song writer. Jerry Garcia tended to sing Robert Hunter songs and Bob Weir tended to sing John Barlow songs. This knowledge is made explicit when using @SingerWriterRank@ which is "located here":http://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/traversals/grateful/SingerWriterRank.java.
 
-bc. http://localhost:8182/gratefulgraph/traversal/grateful/singer-writer-rank?singer.name=Garcia&return_key=name&sort=reverse&offset.end=3
+bc. http://localhost:8182/gratefulgraph/traversal/grateful/singer-writer-rank?singer.name=Garcia&return_keys=name&sort=reverse&offset.end=3
 
 bc. {
   ranks : {
@@ -67,7 +67,7 @@ bc. {
   total_rank : 147.0
 }
 
-bc. http://localhost:8182/gratefulgraph/traversal/grateful/singer-writer-rank?singer.name=Weir&return_key=name&sort=reverse&offset.end=3
+bc. http://localhost:8182/gratefulgraph/traversal/grateful/singer-writer-rank?singer.name=Weir&return_keys=name&sort=reverse&offset.end=3
 
 bc. {
   ranks : {
