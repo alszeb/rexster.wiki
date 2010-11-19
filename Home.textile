@@ -19,7 +19,6 @@ Rexster is a "RESTful":http://en.wikipedia.org/wiki/Representational_State_Trans
 ** [[Cheat Sheet]]
 ** [[Release Notes]]
 ** [[Acknowledgments]]
-** [[Future Functionality]]
 
 ==<hr/>==
 
