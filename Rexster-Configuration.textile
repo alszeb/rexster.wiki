@@ -13,8 +13,8 @@ Rexster is configured through an "XML configuration file":http://github.com/tink
       <graph>
         <graph-name>gratefulgraph</graph-name>
 	<graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>
-        <graph-file>data/grateful/grateful-concerts.xml</graph-file>
-        <packages-allowed>;grateful</packages-allowed>
+        <graph-file>data/graph-example-2.xml</graph-file>
+        <packages-allowed>gremlin;grateful</packages-allowed>
       </graph>
       ...
     </graphs>
@@ -44,11 +44,11 @@ A "TinkerGraph":http://wiki.github.com/tinkerpop/gremlin/tinkergraph would be co
 <graph>
   <graph-name>gratefulgraph</graph-name>
   <graph-type>tinkergraph</graph-type>
-  <graph-file>data/grateful/grateful-concerts.xml</graph-file>
-  <packages-allowed>;grateful</packages-allowed>
+  <graph-file>data/graph-example-2.xml</graph-file>
+  <packages-allowed>gremlin;grateful</packages-allowed>
 </graph>
 ```
-
+The @<graph-type>@ could also be explicitly specified as @<graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>@.
 The @<graph-file>@ element contains the path to a GraphML file.
 
 h3. Neo4j
@@ -75,6 +75,7 @@ A "Neo4j":http://neo4j.org/ graph would be configured as follows:
     </properties>
 </graph>
 ```
+The @<graph-type>@ could also be explicitly specified as @<graph-type>com.tinkerpop.rexster.config.Neo4jGraphConfiguration</graph-type>@.
 
 The @<properties>@ element contains neo4j specific configuration values.  Any entries placed here will be converted to name/value pairs to be passed into neo4j for its configuration.  Set any properties here as would have been done in a neo4j.properties file.
 
@@ -94,5 +95,6 @@ An "OrientDB":http://www.orientechnologies.com/ graph would be configured as fol
   </properties>
 </graph>
 ```
+The @<graph-type>@ could also be explicitly specified as @<graph-type>com.tinkerpop.rexster.config.OrientGraphConfiguration</graph-type>@.
 
 The @<graph-file>@ element is the URL to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
