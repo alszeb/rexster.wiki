@@ -28,9 +28,7 @@ h3(#cofollows). Co-Follows Rank
 
 Given this graph dataset, its possible to rank song vertices relative to other song vertices if they tend to co-follow the same songs frequently. To perform this ranking, the @CoFollowsRank@ class was created. The source code for @CoFollowsRank@ is "located here":http://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/traversals/grateful/CoFollowsRank.java. The following request ranks songs relative to "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station is they co-follow many of the same songs in common as Terrapin Station.
 
-```
-http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank?song.name=TERRAPIN%20STATION&sort=reverse&return_keys=name&offset.end=10
-```
+@http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank?song.name=TERRAPIN%20STATION&sort=reverse&return_keys=name&offset.end=10@
 
 ```js
 {
