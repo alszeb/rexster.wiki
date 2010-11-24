@@ -28,58 +28,67 @@ h3(#cofollows). Co-Follows Rank
 
 Given this graph dataset, its possible to rank song vertices relative to other song vertices if they tend to co-follow the same songs frequently. To perform this ranking, the @CoFollowsRank@ class was created. The source code for @CoFollowsRank@ is "located here":http://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/traversals/grateful/CoFollowsRank.java. The following request ranks songs relative to "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station is they co-follow many of the same songs in common as Terrapin Station.
 
-bc. http://localhost:8182/gratefulgraph/traversal/grateful/co-follows-rank?song.name=TERRAPIN%20STATION&sort=reverse&return_keys=name&offset.end=10
+@http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank?song.name=TERRAPIN%20STATION&sort=reverse&return_keys=name&offset.end=10@
 
-bc. {
-  ranks : {
-    UNCLE JOHNS BAND : 23.0,
-    PLAYING IN THE BAND : 22.0,
-    EYES OF THE WORLD : 22.0,
-    I KNOW YOU RIDER : 19.0,
-    FRANKLINS TOWER : 19.0,
-    SUGAR MAGNOLIA : 18.0,
-    PROMISED LAND : 17.0,
-    IKO IKO : 17.0,
-    SHIP OF FOOLS : 16.0,
-    NOT FADE AWAY : 16.0
-  },
-  query_time : 10,
-  success : true,
-  size : 10,
-  total_rank : 1567.0
+```js
+{
+  "version":"0.1-SNAPSHOT",
+  "total_rank":1567,
+  "ranks":[
+    {"_type":"vertex","name":"UNCLE JOHNS BAND","grateful\/co-follows-rank":23},
+    {"_type":"vertex","name":"PLAYING IN THE BAND","grateful\/co-follows-rank":22},
+    {"_type":"vertex","name":"EYES OF THE WORLD","grateful\/co-follows-rank":22},
+    {"_type":"vertex","name":"FRANKLINS TOWER","grateful\/co-follows-rank":19},
+    {"_type":"vertex","name":"I KNOW YOU RIDER","grateful\/co-follows-rank":19},
+    {"_type":"vertex","name":"SUGAR MAGNOLIA","grateful\/co-follows-rank":18},
+    {"_type":"vertex","name":"PROMISED LAND","grateful\/co-follows-rank":17},
+    {"_type":"vertex","name":"IKO IKO","grateful\/co-follows-rank":17},
+    {"_type":"vertex","name":"AROUND AND AROUND","grateful\/co-follows-rank":16},
+    {"_type":"vertex","name":"NOT FADE AWAY","grateful\/co-follows-rank":16}
+  ],
+  "size":10,
+  "success":true,
+  "query_time":37.657579
 }
+```
 
 h3(#singerwriter). Singer Writer Rank
 
 Rarely did the singers in the Grateful Dead (e.g. "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia, "Bob Weir":http://en.wikipedia.org/wiki/Bob_Weir, etc.) write the lyrics to the songs. There were two primary song writers for the Grateful Dead: "Robert Hunter":http://en.wikipedia.org/wiki/Robert_Hunter_%28lyricist%29 and "John Barlow":http://en.wikipedia.org/wiki/John_Perry_Barlow. Moreover, the singers tended to sing the songs of a particular song writer. Jerry Garcia tended to sing Robert Hunter songs and Bob Weir tended to sing John Barlow songs. This knowledge is made explicit when using @SingerWriterRank@ which is "located here":http://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/traversals/grateful/SingerWriterRank.java.
 
-bc. http://localhost:8182/gratefulgraph/traversal/grateful/singer-writer-rank?singer.name=Garcia&return_keys=name&sort=reverse&offset.end=3
+@http://localhost:8182/gratefulgraph/traversals/grateful/singer-writer-rank?singer.name=Garcia&return_keys=name&sort=reverse&offset.end=3@
 
-bc. {
-  ranks : {
-    Hunter : 69.0,
-    Traditional : 21.0,
-    Bob_Dylan : 6.0,
-  },
-  query_time : 5,
-  success : true,
-  size : 3,
-  total_rank : 147.0
+```js
+{
+  "version":"0.1-SNAPSHOT",
+  "total_rank":147,
+  "ranks":[
+    {"_type":"vertex","name":"Hunter","grateful\/singer-writer-rank":69},
+    {"_type":"vertex","name":"Traditional","grateful\/singer-writer-rank":21},
+    {"_type":"vertex","name":"Bob_Dylan","grateful\/singer-writer-rank":6}
+  ],
+  "size":3,
+  "success":true,
+  "query_time":25.735952
 }
+```
 
-bc. http://localhost:8182/gratefulgraph/traversal/grateful/singer-writer-rank?singer.name=Weir&return_keys=name&sort=reverse&offset.end=3
+@http://localhost:8182/gratefulgraph/traversals/grateful/singer-writer-rank?singer.name=Weir&return_keys=name&sort=reverse&offset.end=3@
 
-bc. {
-  ranks : {
-    Barlow : 20.0,
-    Bob_Dylan : 6.0,
-    Traditional : 5.0
-  },
-  query_time : 2,
-  success : true,
-  size : 3,
-  total_rank : 99.0
+```js
+{
+  "version":"0.1-SNAPSHOT",
+  "total_rank":99,
+  "ranks":[
+    {"_type":"vertex","name":"Barlow","grateful\/singer-writer-rank":20},
+    {"_type":"vertex","name":"Bob_Dylan","grateful\/singer-writer-rank":6},
+    {"_type":"vertex","name":"Traditional","grateful\/singer-writer-rank":5}
+  ],
+  "size":3,
+  "success":true,
+  "query_time":14.621412
 }
+```
 
 h3(#artist). Artist Rank
 
