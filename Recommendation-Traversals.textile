@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/rexster/raw/master/doc/images/dog-firehydrant.png!
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/dog-firehydrant.png!
 
 A "recommender system":http://en.wikipedia.org/wiki/Recommendation_system will recommend a user an item based upon some characteristic(s) of both the user and the item.[1]
 
