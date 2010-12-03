@@ -23,4 +23,4 @@ There are two JSON documents used during a Rexster query:
 
 Rexster provides support for parsing and constructing the @requestObject@ and @responseObject@, respectively.
 
-!http://github.com/tinkerpop/rexster/raw/master/doc/images/json-in-out.png!
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/json-in-out.png!
