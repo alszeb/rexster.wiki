@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/grateful-dead-concert.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/grateful-dead-concert.jpg!
 
 Rexster comes with a collection of example traversals to help developers learn how to create their own for their particular domain models. The example traversals are for a "Grateful Dead graph":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals which includes songs, artists, and their various relationships to each other (e.g. artists sing songs, artists write songs, songs follow other songs in concert, etc.). The raw data set can be found "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. The examples provided with Rexster can be found "at this location":http://github.com/tinkerpop/rexster/tree/master/src/main/java/com/tinkerpop/rexster/traversals/grateful/. The remainder of the section will discuss each of these traversals.
 
@@ -20,7 +20,7 @@ TERRAPIN STATION
 
 Thus, "Scarlet Begonias":http://en.wikipedia.org/wiki/Scarlet_Begonias is @followed_by@ "Fire on the Mountain":http://en.wikipedia.org/wiki/Fire_on_the_Mountain_%28Grateful_Dead_song%29. For all their concerts, a graph of the @followed_by@ relationships between songs is created. This graph also includes which songs were @sung_by@ and @written_by@ which artists. A small portion of the large Grateful Dead graph is diagrammed in the image below.
 
-!http://github.com/tinkerpop/rexster/raw/master/doc/images/grateful-dataset.png!
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/grateful-dataset.png!
 
 h2(#traversals). Grateful Dead Traversals
 
