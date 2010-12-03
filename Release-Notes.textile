@@ -8,7 +8,7 @@ bc. <repository>
 
 ==<hr/>==
 
-!http://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-fluffy.png!
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-fluffy.png!
 
 h3. Version 0.1 (Fluffy -- NOT OFFICIALLY RELEASED YET)
 
