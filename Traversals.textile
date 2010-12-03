@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/rexster/raw/master/doc/images/dog-running.png!
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/dog-running.png!
 
 Rexster was designed to solve a particular problem in a lightweight manner---namely, the problem of scoring and ranking elements (i.e. vertices and edges) in a graph. While it is possible to extend the core Rexster functionality, Rexster comes prepacked to handle these two types of problems. Specifically, there are two abstract classes that serve this purpose: @AbstractScoreTraversal@ and @AbstractRankTraversal@. This section of the documentation will discuss each.
 
