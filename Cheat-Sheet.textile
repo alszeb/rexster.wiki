@@ -12,8 +12,10 @@ This cheat sheet provides a review of the RESTful API for Rexster. Note that bey
 {background:#ddd}.  | @GET@ | edges | @http://base/graphname/vertices/1/inE@ | get the in edges of vertex @1@ |
 | @GET@ | edges | @http://base/graphname/vertices/1/bothE@ | get the both in and out edges of vertex @1@ |
 {background:#ddd}.  | @GET@ | edges | @http://base/graphname/vertices/1/xxxE?_label=written_by@ | get the edges of vertex @1@ with edge label equal to "written_by" |
+| @POST@ | vertex | @http://base/graphname/vertices@ | create a vertex with no specified identifier |
 | @POST@ | vertex | @http://base/graphname/vertices/1@ | create a vertex with  id @1@ |
 {background:#ddd}.  | @POST@ | vertex | @http://base/graphname/vertices/1?k1=v1&k2=v2@ | create a vertex with  id @1@ and the provided properties (or update vertex properties if vertex already exists). |
+| @POST@ | edge | @http://base/graphname/edges?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with no specified identifier from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
 | @POST@ | edge | @http://base/graphname/edges/3?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with id @3@ from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
 {background:#ddd}.  | @POST@ | edge | @http://base/graphname/edges/3?k1=k2@ | update the properties of the edge with id @3@ |
 | @DELETE@ | null | @http://base/graphname/vertices/1@ | remove vertex @1@ |
