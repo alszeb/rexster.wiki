@@ -48,20 +48,16 @@ Once the graphs are loaded with their associated @Traversal@ services, they can 
 
 To see the @Traversal@ services loaded for any given graph simple access "http://localhost:8182/gratefulgraph":http://localhost:8182/gratefulgraph where "gratefulgraph" is the unique graph name configured in the XML configuration file.  The result of GETing this URI should appear as follows:
 
-bc. {
-  "graph":"tinkergraph[vertices:809]",
-  "query_time":1.872305,
-  "name":"Rexster: A RESTful Graph Shell",
-  "up_time":"0[d]:00[h]:02[m]:13[s]",
-  "traversals":
-  [
-    "grateful\/follows-score",
-    "grateful\/singer-writer-rank",
-    "grateful\/co-follows-rank",
-    "gremlin","grateful\/artist-rank"
-  ],
-  "version":"0.1-SNAPSHOT"
+```js
+{
+    "version":"0.1-SNAPSHOT",
+    "name":"gratefulgraph",
+    "graph":"tinkergraph[vertices:809 edges:8049]",
+    "traversals":["grateful\/follows-score","grateful\/singer-writer-rank","grateful\/co-follows-rank","gremlin","grateful\/artist-rank"],
+    "query_time":0.756218,
+    "up_time":"0[d]:00[h]:02[m]:06[s]"
 }
+```
 
 h2(#traversals). Triggering Example Traversals
 
