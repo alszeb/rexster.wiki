@@ -63,7 +63,7 @@ h2(#traversals). Triggering Example Traversals
 
 The @Traversal@ services loaded can be interacted with by dereferencing their URI and providing appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are below.
 
-bc. http://localhost:8182/{graphname}/{traversal}?key1=value1&key2=value2
+bc. http://localhost:8182/{graphname}/traversals/{traversal}?key1=value1&key2=value2
 
 The graphname component is the name of the graph.  It must be unique within the configured set of graphs in the XML configuration file.  The configured graphs may each be of any supported "Blueprints":http://wiki.github.com/tinkerpop/blueprints/ implementations.
 
@@ -71,9 +71,10 @@ The traversal component is the name of the traversal (which directly references 
 
 Now that the basic structure of a URI is understood, the remainder of this section will demonstrate the evaluation of a provided Grateful Dead traversals. The @CoFollowsRank@ traversal ranks all songs relative to a source song. The more songs that a song co-follows in common with the source song, the higher the ranking. Before evaluating the traversal for a particular song, lets view its API. To view the API of a traversal, simple deference the URI without an query parameters.
 
-bc. http://localhost:8182/gratefulgraph/grateful/co-follows-rank
+bc. http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank
 
-bc. {
+```js
+{
    "message":"song not found",
    "query_time":1,
    "api":{
@@ -90,104 +91,39 @@ bc. {
    },
    "success":false
 }
+```
 
 Using the information in the provided API, it is possible to co-follows rank all songs relative to the song "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29, then reverse sort the results, and return only the top 10 songs.
 
-bc. http://localhost:8182/gratefulgraph/grateful/co-follows-rank?song.name=DARK%20STAR&return_key=name&sort=reverse&offset.end=10
+bc. http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank?song.name=DARK%20STAR&return_key=name&sort=reverse&offset.end=10
 
-bc. {
-   "ranks":[
-      {
-         "grateful/co-follows-rank":27,
-         "_id":"13",
-         "name":"PLAYING IN THE BAND",
-         "song_type":"original",
-         "performances":582,
-         "type":"song"
-      },
-      {
-         "grateful/co-follows-rank":23,
-         "_id":"148",
-         "name":"THE OTHER ONE",
-         "song_type":"original",
-         "performances":583,
-         "type":"song"
-      },
-      {
-         "grateful/co-follows-rank":21,
-         "_id":"153",
-         "name":"SUGAR MAGNOLIA",
-         "song_type":"original",
-         "performances":594,
-         "type":"song"
-      },
-      {
-         "grateful/co-follows-rank":21,
-         "_id":"3",
-         "name":"NOT FADE AWAY",
-         "song_type":"cover",
-         "performances":531,
-         "type":"song"
-      },
-      {
-         "grateful/co-follows-rank":21,
-         "_id":"101",
-         "name":"LET IT GROW",
-         "song_type":"original",
-         "performances":276,
-         "type":"song"
-      },
-      {
-         "grateful/co-follows-rank":21,
-         "_id":"96",
-         "name":"DRUMS",
-         "song_type":"original",
-         "performances":1386,
-         "type":"song"
-      },
-      {
-         "grateful/co-follows-rank":20,
-         "_id":"26",
-         "name":"PROMISED LAND",
-         "song_type":"cover",
-         "performances":427,
-         "type":"song"
-      },
-      {
-         "grateful/co-follows-rank":20,
-         "_id":"187",
-         "name":"I KNOW YOU RIDER",
-         "song_type":"cover",
-         "performances":550,
-         "type":"song"
-      },
-      {
-         "grateful/co-follows-rank":20,
-         "_id":"74",
-         "name":"UNCLE JOHNS BAND",
-         "song_type":"original",
-         "performances":332,
-         "type":"song"
-      },
-      {
-         "grateful/co-follows-rank":19,
-         "_id":"21",
-         "name":"TRUCKING",
-         "song_type":"original",
-         "performances":519,
-         "type":"song"
-      }
-   ],
-   "query_time":25,
-   "success":true,
-   "size":10,
-   "total_rank":1670
+```js
+{
+    "version":"0.1-SNAPSHOT",
+    "total_rank":1670,
+    "ranks":[
+        {"_type":"vertex","_id":"13","name":"PLAYING IN THE BAND","song_type":"original","performances":582,"type":"song","grateful\/co-follows-rank":27},
+        {"_type":"vertex","_id":"148","name":"THE OTHER ONE","song_type":"original","performances":583,"type":"song","grateful\/co-follows-rank":23},        
+        {"_type":"vertex","_id":"153","name":"SUGAR MAGNOLIA","song_type":"original","performances":594,"type":"song","grateful\/co-follows-rank":21},
+        {"_type":"vertex","_id":"3","name":"NOT FADE AWAY","song_type":"cover","performances":531,"type":"song","grateful\/co-follows-rank":21},
+        {"_type":"vertex","_id":"101","name":"LET IT GROW","song_type":"original","performances":276,"type":"song","grateful\/co-follows-rank":21},
+        {"_type":"vertex","_id":"96","name":"DRUMS","song_type":"original","performances":1386,"type":"song","grateful\/co-follows-rank":21},
+        {"_type":"vertex","_id":"26","name":"PROMISED LAND","song_type":"cover","performances":427,"type":"song","grateful\/co-follows-rank":20},
+        {"_type":"vertex","_id":"187","name":"I KNOW YOU RIDER","song_type":"cover","performances":550,"type":"song","grateful\/co-follows-rank":20},
+        {"_type":"vertex","_id":"74","name":"UNCLE JOHNS BAND","song_type":"original","performances":332,"type":"song","grateful\/co-follows-rank":20},
+        {"_type":"vertex","_id":"21","name":"TRUCKING","song_type":"original","performances":519,"type":"song","grateful\/co-follows-rank":19}
+    ],
+    "size":10,
+    "success":true,
+    "query_time":73.509876
 }
+```
 
 h2(#stopping). Stopping the Rexster Web Server
 
 To shutdown the web server, simply hit @<enter>@. This will properly shutdown the graph and exit.  
 
-bc. [INFO] WebServer - Hit <enter> to shutdown Rexster
-[INFO] WebServer - Shutting down Rexster
-[INFO] RexsterApplication - Shutting down tinkergraph[vertices:809]
+bc. [INFO] WebServer - Shutting down Rexster
+[INFO] RexsterApplication - Shutting down tinkergraph - tinkergraph[vertices:6 edges:6]
+[INFO] RexsterApplication - Shutting down gratefulgraph - tinkergraph[vertices:809 edges:8049]
+[INFO] RexsterApplication - Shutting down emptygraph - tinkergraph[vertices:0 edges:0]
