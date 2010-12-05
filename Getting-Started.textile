@@ -36,13 +36,15 @@ bc. META-INF/services/com.tinkerpop.rexster.traversals.Traversal
 
 Once the graphs are loaded with their associated @Traversal@ services, they can be interacted with through "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. It's possible, at any time when the web server is loaded, to see the number of currently loaded graphs by dereferencing the base-URI "http://localhost:8182/":http://localhost:8182/. The result of GETing this base-URI should look as follows:
 
-bc. {
-  "query_time":0.035759,
-  "name":"Rexster: A RESTful Graph Shell",
-  "up_time":"0[d]:00[h]:00[m]:07[s]",
-  "graph_count":1,
-  "version":"0.1-SNAPSHOT"
+```js
+{
+    "version":"0.1-SNAPSHOT",
+    "name":"Rexster: A RESTful Graph Shell",
+    "graphs":["tinkergraph","gratefulgraph","emptygraph"],
+    "query_time":2.659367,
+    "up_time":"0[d]:00[h]:00[m]:04[s]"
 }
+```
 
 To see the @Traversal@ services loaded for any given graph simple access "http://localhost:8182/gratefulgraph":http://localhost:8182/gratefulgraph where "gratefulgraph" is the unique graph name configured in the XML configuration file.  The result of GETing this URI should appear as follows:
 
