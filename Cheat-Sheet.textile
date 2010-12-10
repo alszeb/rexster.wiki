@@ -3,11 +3,11 @@
 This cheat sheet provides a review of the RESTful API for Rexster. Note that beyond the query parameters provided in the table below, the standard Rexster paging parameters @offset.start@ and @offset.end@ as well as @return_keys@ also work in cases where it makes sense. The @graphname@ is the unique name of a graph configured within Rexster. Finally @base@ is the base of the URI and, when running locally, is generally @localhost:8182@.
 
 |_. verb |_. returns |_. uri |_. description |
- | @GET@ | vertices | @http://base/graph/vertices@ | get all vertices |
+| @GET@ | vertices | @http://base/graph/vertices@ | get all vertices |
 | @GET@ | vertex |@http://base/graph/vertices/1@ | get vertex with id @1@ |
 | @GET@ | edges |@http://base/graph/edges@ | get all edges |
 | @GET@ | edge |@http://base/graph/edges/1@ | get edge with id @1@ |
- | @GET@ | elements | @http://base/graph/indices/index?song_type=original@ | get all elements with @song_type@ property equal to "original" in @index@|
+| @GET@ | elements | @http://base/graph/indices/index?song_type=original@ | get all elements with @song_type@ property equal to "original" in @index@|
 | @GET@ | edges | @http://base/graph/vertices/1/outE@ | get the out edges of vertex @1@ |
 | @GET@ | edges | @http://base/graph/vertices/1/inE@ | get the in edges of vertex @1@ |
 | @GET@ | edges | @http://base/graph/vertices/1/bothE@ | get the both in and out edges of vertex @1@ |
