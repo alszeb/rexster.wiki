@@ -19,6 +19,6 @@ This cheat sheet provides a review of the RESTful API for Rexster. Note that bey
 | @POST@ | edge | @http://base/graph/edges/3?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with id @3@ from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
 {background:#ddd}.  | @POST@ | edge | @http://base/graphname/edges/3?k1=k2@ | update the properties of the edge with id @3@ |
 | @DELETE@ | void | @http://base/graph/vertices/1@ | remove vertex @1@ |
-| @DELETE@ | void | @http://base/graph/vertices/1?key1&key2 | remove properties @key1@ and @key2@ from vertex @1@ |
+| @DELETE@ | void | @http://base/graph/vertices/1?key1&key2@ | remove properties @key1@ and @key2@ from vertex @1@ |
 | @DELETE@ | void | @http://base/graph/edges/3@ | remove the edge with id @3@ |
-| @DELETE@ | void | @http://base/graph/edges/3?key1&key2 | remove properties @key1@ and @key2@ from edge @3@ |
+| @DELETE@ | void | @http://base/graph/edges/3?key1&key2@ | remove properties @key1@ and @key2@ from edge @3@ |
