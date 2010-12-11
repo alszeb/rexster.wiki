@@ -76,7 +76,7 @@ h3. Map Data Type
 
 A map allows the storing of a key-value pair set within a property.  Maps are defined on the URI using the @map@ keyword and is followed by a key-value pair.  The key is the name of the property on the map and the value is a @(type,value)@ setting.
 
-@http://localhost:8182/gratefulgraph/vertices/337?keymap=(map,(propertya=(i,123),propertyb=(d,321.5)))
+@http://localhost:8182/gratefulgraph/vertices/337?keymap=(map,(propertya=(i,123),propertyb=(d,321.5)))@
 
 h3. Embedded Lists and Maps
 
