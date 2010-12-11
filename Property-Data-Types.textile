@@ -33,3 +33,35 @@ Getting results with data types attached is accomplished through the @show_types
         "query_time":1.092324
 }
 ```
+
+h2. Set Properties With Data Types
+
+By default, properties set on the URI are stored as strings.  Even values that could be coerced to a different data type will be stored as a string.  
+
+@http://localhost:8182/gratefulgraph/vertices/337?keyinteger=123&keystring=xyz@
+
+Both properties, @keyinteger@ and @keystring@ will be stored as strings even though @keyinteger@ could be coerced to an integer value.  To get Rexster to store the value using a specific data type that data type must be specified as the value in the key-value pair using the following format: @(type,value)@.
+
+@http://localhost:8182/gratefulgraph/vertices/337?keyinteger=(integer,123)&keystring=xyz@
+
+h3. Primitives
+
+All values set without a data type will be defaulted to strings.  If a data type is set and it does not match one of the allowable types, Rexster will assume a string value.  If a data type is set and the value itself cannot be coerced to that type, Rexster will assume a string.
+
+An integer may be specified using @integer@ or @i@ as the data type.
+
+@http://localhost:8182/gratefulgraph/vertices/337?x=(integer,123)&y=(i,123)@
+
+An long may be specified using @long@ or @l@ as the data type.
+
+@http://localhost:8182/gratefulgraph/vertices/337?x=(long,123)&y=(l,123)@
+
+An float may be specified using @float@ or @f@ as the data type.
+
+@http://localhost:8182/gratefulgraph/vertices/337?x=(float,123)&y=(f,123)@
+
+An long may be specified using @double@ or @d@ as the data type.
+
+@http://localhost:8182/gratefulgraph/vertices/337?x=(double,123)&y=(d,123)@
+
+
