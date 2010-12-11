@@ -1,4 +1,4 @@
-Rexster allows manipulation of property values on @Vertex@ and @Edge@ objects.  By default, these values are assumed to be string data types, but the Rexster API allows the the following data types to be set and allows for a calling client to get any results with their associated data types for proper deserialization.  
+Rexster allows manipulation of property values on @Vertex@ and @Edge@ objects (i.e. @Element@ objects).  By default, these values are assumed to be string data types, but the Rexster API allows the the following data types to be set and allows for a calling client to get any results with their associated data types for proper deserialization.  
 
 Rexster supports the following data types:
 
@@ -52,15 +52,15 @@ An integer may be specified using @integer@ or @i@ as the data type.
 
 @http://localhost:8182/gratefulgraph/vertices/337?x=(integer,123)&y=(i,123)@
 
-An long may be specified using @long@ or @l@ as the data type.
+A long may be specified using @long@ or @l@ as the data type.
 
 @http://localhost:8182/gratefulgraph/vertices/337?x=(long,123)&y=(l,123)@
 
-An float may be specified using @float@ or @f@ as the data type.
+A float may be specified using @float@ or @f@ as the data type.
 
 @http://localhost:8182/gratefulgraph/vertices/337?x=(float,123)&y=(f,123)@
 
-An long may be specified using @double@ or @d@ as the data type.
+A double may be specified using @double@ or @d@ as the data type.
 
 @http://localhost:8182/gratefulgraph/vertices/337?x=(double,123)&y=(d,123)@
 
