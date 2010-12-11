@@ -26,7 +26,7 @@ The @<graphs>@ element will contain any number of @<graph>@ configurations.  Eac
 
 * The @<graph-name>@ element must be unique within the list of configured graphs.  
 * The @<graph-enabled>@ element may be applied to any @<graph>@.  Setting its contents to "false" will prevent that graph from loading to Rexster.  If the element is not present at all (or set explicitly to true) the graph will be loaded.
-* The @<graph-type>@ element is the full name of a class that implements the @GraphConfiguration@ interface.  The @GraphConfiguration@ is responsible for using the properties supplied to it from the configuration file to produce a fully configured @Graph@ instance.  This approach allows a plug-in approach to providing new support for Graph implementations without requiring access to Rexster code.  In addition to explicitly specifying the class name, the value of @graph-type@ may contain one of three out-of-the-box supported options: "tinkergraph", "orientdb", "neo4j".  Please read the configuration options for each of these defined below for more information on the configuration options expected for each type.
+* The @<graph-type>@ element is the full name of a class that implements the @GraphConfiguration@ interface.  The @GraphConfiguration@ is responsible for using the properties supplied to it from the configuration file to produce a fully configured @Graph@ instance.  This approach allows a plug-in approach to providing new support for Graph implementations without requiring access to Rexster code.  In addition to explicitly specifying the class name, the value of @graph-type@ may contain one of three out-of-the-box supported options: "tinkergraph", "orientgraph", "neo4jgraph".  Please read the configuration options for each of these defined below for more information on the configuration options expected for each type.
 * The @<packages-allowed>@ element refers to the traversal suites that are exposed. They must be separated by a semi-colon. These are dynamically loaded using the ServiceLoader model allowing drop in of a new @Traversal@ to Rexster without having to edit the code base.  The @Traversal@ implementation just needs to be in the class path. 
 
 Packages must be explicitly defined for traversals to be exposed with several basic options for configuration:
@@ -58,7 +58,7 @@ A "Neo4j":http://neo4j.org/ graph would be configured as follows:
 ```xml
 <graph>
   <graph-name>neo4jsample</graph-name>
-  <graph-type>neo4j</graph-type>
+  <graph-type>neo4jgraph</graph-type>
   <graph-file>/tmp/rexster-graph</graph-file>
   <packages-allowed></packages-allowed>
   <properties>
@@ -86,7 +86,7 @@ An "OrientDB":http://www.orientechnologies.com/ graph would be configured as fol
 ```xml
 <graph>
   <graph-name>orientdbsample</graph-name>
-  <graph-type>orientdb</graph-type>
+  <graph-type>orientgraph</graph-type>
   <graph-file>local:C:/data/graph/graph</graph-file>
   <packages-allowed></packages-allowed>
   <properties>
