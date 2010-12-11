@@ -53,13 +53,31 @@ To see the @Traversal@ services loaded for any given graph simple access "http:/
     "version":"0.1-SNAPSHOT",
     "name":"gratefulgraph",
     "graph":"tinkergraph[vertices:809 edges:8049]",
-    "traversals":["grateful\/follows-score","grateful\/singer-writer-rank","grateful\/co-follows-rank","gremlin","grateful\/artist-rank"],
     "query_time":0.756218,
     "up_time":"0[d]:00[h]:02[m]:06[s]"
 }
 ```
 
 h2(#traversals). Triggering Example Traversals
+
+A list of all @Traversal@ services configured to a graph can be listed by referencing:
+
+bc. http://localhost:8182/{graphname}/traversals
+
+```js
+{
+    "version":"0.1-SNAPSHOT",
+    "results":[
+        {"path":"grateful\/follows-score","class":"com.tinkerpop.rexster.traversals.grateful.FollowsScore"},
+        {"path":"grateful\/singer-writer-rank","class":"com.tinkerpop.rexster.traversals.grateful.SingerWriterRank"},
+        {"path":"grateful\/co-follows-rank","class":"com.tinkerpop.rexster.traversals.grateful.CoFollowsRank"},
+        {"path":"gremlin","class":"com.tinkerpop.rexster.traversals.gremlin.GremlinTraversal"},
+        {"path":"grateful\/artist-rank","class":"com.tinkerpop.rexster.traversals.grateful.ArtistRank"}
+    ],
+    "total_size":5,
+    "query_time":3.48173
+}
+```
 
 The @Traversal@ services loaded can be interacted with by dereferencing their URI and providing appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are below.
 
