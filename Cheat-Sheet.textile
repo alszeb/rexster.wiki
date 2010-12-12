@@ -5,16 +5,18 @@ This cheat sheet provides a review of the RESTful API for Rexster. Note that bey
 h3. GET Operations
 
 |_. returns |_. uri |_. description |
+| graphs | @http://base@ | get all the graphs |
+| graph | @http://base/graph@ | get the graph |
 | vertices | @http://base/graph/vertices@ | get all vertices |
 | vertex |@http://base/graph/vertices/1@ | get vertex with id @1@ |
 | edges |@http://base/graph/edges@ | get all edges |
 | edge |@http://base/graph/edges/1@ | get edge with id @1@ |
-| elements | @http://base/graph/indices/index?key=k1&value=v1@ | get all elements with @k1@ property equal to @v1@ in @index@|
-| strings | @http://base/graph/indices/index/keys@ | get the auto index keys of the automatic index named @index@ |
 | edges | @http://base/graph/vertices/1/outE@ | get the out edges of vertex @1@ |
 | edges | @http://base/graph/vertices/1/inE@ | get the in edges of vertex @1@ |
 | edges | @http://base/graph/vertices/1/bothE@ | get the both in and out edges of vertex @1@ |
 | edges | @http://base/graph/vertices/1/xxxE?_label=written_by@ | get the edges of vertex @1@ with edge label equal to "written_by" |
+| elements | @http://base/graph/indices/index?key=k1&value=v1@ | get all elements with @k1@ property equal to @v1@ in @index@|
+| strings | @http://base/graph/indices/index/keys@ | get the auto index keys of the automatic index named @index@ |
 
 h3. POST Operations
 
@@ -27,6 +29,7 @@ h3. POST Operations
 | edge | @http://base/graphname/edges/3?k1=k2@ | update the properties of the edge with id @3@ |
 | index | @http://base/graph/indices/index?class=vertex&type=automatic@ | create a new automatic vertex index named @index@ |
 | void | @http://base/graph/indices/index?key=k1&value=v1&class=vertex&id=1@ | put vertex with @id@ 1 into @index@ at @k1/v1@ |
+| void | @http://base/graph/indices/index?k1&k2@ | add auto index keys @k1@ and @k2@ to index named @index@ |
 
 h3. DELETE Operations
 
