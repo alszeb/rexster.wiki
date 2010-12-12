@@ -8,6 +8,7 @@ This cheat sheet provides a review of the RESTful API for Rexster. Note that bey
 | @GET@ | edges |@http://base/graph/edges@ | get all edges |
 | @GET@ | edge |@http://base/graph/edges/1@ | get edge with id @1@ |
 | @GET@ | elements | @http://base/graph/indices/index?key=k1&value=v1@ | get all elements with @k1@ property equal to @v1@ in @index@|
+| @GET@ | strings | @http://base/graph/indices/index/keys@ | get the auto index keys of the automatic index named @index@ |
 | @GET@ | edges | @http://base/graph/vertices/1/outE@ | get the out edges of vertex @1@ |
 | @GET@ | edges | @http://base/graph/vertices/1/inE@ | get the in edges of vertex @1@ |
 | @GET@ | edges | @http://base/graph/vertices/1/bothE@ | get the both in and out edges of vertex @1@ |
@@ -18,7 +19,8 @@ This cheat sheet provides a review of the RESTful API for Rexster. Note that bey
 | @POST@ | edge | @http://base/graph/edges?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with no specified identifier from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
 | @POST@ | edge | @http://base/graph/edges/3?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with id @3@ from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
 | @POST@ | edge | @http://base/graphname/edges/3?k1=k2@ | update the properties of the edge with id @3@ |
-| @POST@ | void | @http://base/graph/indices/index?key=k1&value=v1&type=vertex&id=1@ | put vertex with @id@ 1 into @index@ at @k1/v1@ |
+| @POST@ | index | @http://base/graph/indices/index?class=vertex&type=automatic@ | create a new automatic vertex index named @index@ |
+| @POST@ | void | @http://base/graph/indices/index?key=k1&value=v1&class=vertex&id=1@ | put vertex with @id@ 1 into @index@ at @k1/v1@ |
 | @DELETE@ | void | @http://base/graph/vertices/1@ | remove vertex @1@ |
 | @DELETE@ | void | @http://base/graph/vertices/1?key1&key2@ | remove properties @key1@ and @key2@ from vertex @1@ |
 | @DELETE@ | void | @http://base/graph/edges/3@ | remove the edge with id @3@ |
