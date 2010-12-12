@@ -13,6 +13,7 @@ Rexster is a "RESTful":http://en.wikipedia.org/wiki/Representational_State_Trans
 ** [[Cached Results]]
 ** [[Property Data Types]]
 ** [[Using Gremlin]]
+** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-RESTful-Graph-Shell
 ** [[Traversals]]
   **** [[Grateful Dead Traversals]]
   **** [[Recommendation Traversals]]
