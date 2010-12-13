@@ -1,6 +1,6 @@
-!http://github.com/tinkerpop/rexster/raw/master/doc/images/dog-on-leash.png!
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/dog-on-leash.png!
 
-The Rexster distribution comes with a "Grateful Dead dataset":http://wiki.github.com/tinkerpop/gremlin/complex-graph-traversals. The raw data is located "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers create custom traversers for their custom domain models. This section will describe the basics of loading up the Rexster web server and triggering the provided demo Grateful Dead traversals.
+The Rexster distribution comes with a "Grateful Dead dataset":https://github.com/tinkerpop/gremlin/wiki/Defining-a-More-Complex-Property-Graph. The raw data is located "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers create custom traversers for their custom domain models. This section will describe the basics of loading up the Rexster web server and triggering the provided demo Grateful Dead traversals.
 
 # "Starting the Rexster Web Server":#starting
 # "Triggering Example Traversals":#traversals
