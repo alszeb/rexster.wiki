@@ -38,7 +38,7 @@ Once the graphs are loaded with their associated @Traversal@ services, they can 
 
 ```js
 {
-    "version":"0.1-SNAPSHOT",
+    "version":"0.1",
     "name":"Rexster: A RESTful Graph Shell",
     "graphs":["tinkergraph","gratefulgraph","emptygraph"],
     "query_time":2.659367,
@@ -50,7 +50,7 @@ To see the @Traversal@ services loaded for any given graph simple access "http:/
 
 ```js
 {
-    "version":"0.1-SNAPSHOT",
+    "version":"0.1",
     "name":"gratefulgraph",
     "graph":"tinkergraph[vertices:809 edges:8049]",
     "query_time":0.756218,
@@ -66,7 +66,7 @@ bc. http://localhost:8182/{graphname}/traversals
 
 ```js
 {
-    "version":"0.1-SNAPSHOT",
+    "version":"0.1",
     "results":[
         {"path":"grateful\/follows-score","class":"com.tinkerpop.rexster.traversals.grateful.FollowsScore"},
         {"path":"grateful\/singer-writer-rank","class":"com.tinkerpop.rexster.traversals.grateful.SingerWriterRank"},
@@ -117,7 +117,7 @@ bc. http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank?song
 
 ```js
 {
-    "version":"0.1-SNAPSHOT",
+    "version":"0.1",
     "total_rank":1670,
     "ranks":[
         {"_type":"vertex","_id":"13","name":"PLAYING IN THE BAND","song_type":"original","performances":582,"type":"song","grateful\/co-follows-rank":27},
