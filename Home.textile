@@ -22,7 +22,7 @@ bc. http://localhost:8182/tinkergraph/vertices/1
 # [[Introduction]]
 ** [[The Benefits of Rexster]]
 ** [[Getting Started]]
-** Using Rexster through Tomcat
+** [[Using Rexster through Tomcat]]
 ** [[Rexster Configuration]]
 # [[Components]]
 ** [[Mapping a URI to JSON]]
