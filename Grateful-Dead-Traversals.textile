@@ -6,7 +6,6 @@ Rexster comes with a collection of example traversals to help developers learn h
 # "Grateful Dead Traversals":#traversals
 ** "Co-Follows Rank":#cofollows
 ** "Singer Writer Rank":#singerwriter
-** "Artist Rank":#artist
 
 h2(#constructing). Constructing a Grateful Dead Graph
 
@@ -89,8 +88,6 @@ Rarely did the singers in the Grateful Dead (e.g. "Jerry Garcia":http://en.wikip
   "query_time":14.621412
 }
 ```
-
-h3(#artist). Artist Rank
 
 ==<hr/>==
 
