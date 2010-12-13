@@ -35,7 +35,6 @@ bc. http://localhost:8182/tinkergraph/vertices/1
   **** [[Grateful Dead Traversals]]
   **** [[Recommendation Traversals]]
 # Conclusion
-** [[Cheat Sheet]]
 ** [[Release Notes]]
 ** [[Acknowledgments]]
 
