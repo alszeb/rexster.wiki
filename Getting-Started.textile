@@ -1,6 +1,6 @@
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/dog-on-leash.png!
 
-The Rexster distribution comes with a "Grateful Dead dataset":https://github.com/tinkerpop/gremlin/wiki/Defining-a-More-Complex-Property-Graph. The raw data is located "here":http://github.com/tinkerpop/rexster/raw/master/data/grateful/grateful-concerts.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers create custom traversers for their custom domain models. This section will describe the basics of loading up the Rexster web server and triggering the provided demo Grateful Dead traversals.
+The Rexster distribution comes with a "Grateful Dead dataset":https://github.com/tinkerpop/gremlin/wiki/Defining-a-More-Complex-Property-Graph. The raw data is located "here":https://github.com/tinkerpop/rexster/raw/master/data/graph-example-2.xml. This dataset is accompanied by a collection of traversals. These traversals are provided in order to help developers learn the pattern for creating their own custom traversers for their custom domain models. This section will describe the basics of loading up the Rexster web server and triggering the provided demo Grateful Dead traversals.
 
 # "Starting the Rexster Web Server":#starting
 # "Triggering Example Traversals":#traversals
@@ -8,7 +8,7 @@ The Rexster distribution comes with a "Grateful Dead dataset":https://github.com
 
 h2(#starting). Starting the Rexster Web Server
 
-There is a shell script called @rexster.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware of the @rexster.xml@ file that is provided with Rexster (see "rexster.xml":http://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml). It is possible to make use of different properties by calling 
+There is a shell script called @rexster.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware of the @rexster.xml@ file that is provided with Rexster (see "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml). It is possible to make use of different properties by calling 
 
 bc. rexster.sh other.xml
 
@@ -83,11 +83,11 @@ The @Traversal@ services loaded can be interacted with by dereferencing their UR
 
 bc. http://localhost:8182/{graphname}/traversals/{traversal}?key1=value1&key2=value2
 
-The graphname component is the name of the graph.  It must be unique within the configured set of graphs in the XML configuration file.  The configured graphs may each be of any supported "Blueprints":http://wiki.github.com/tinkerpop/blueprints/ implementations.
+The @graphname@ component is the name of the graph.  It must be unique within the configured set of graphs in the XML configuration file.  The configured graphs may each be of any supported "Blueprints":http://wiki.github.com/tinkerpop/blueprints/ implementations.
 
 The traversal component is the name of the traversal (which directly references a @Traversal@ class --- e.g. @grateful/co-follows-rank@). The query parameters are provided after the @?@ component of the URI and are a set of key/value pairs called parameters. Each @Traversal@ (by design) will have a set of key/value pairs that are used to parametrize the evaluated traversal.
 
-Now that the basic structure of a URI is understood, the remainder of this section will demonstrate the evaluation of a provided Grateful Dead traversals. The @CoFollowsRank@ traversal ranks all songs relative to a source song. The more songs that a song co-follows in common with the source song, the higher the ranking. Before evaluating the traversal for a particular song, lets view its API. To view the API of a traversal, simple deference the URI without an query parameters.
+Now that the basic structure of a URI is understood, the remainder of this section will demonstrate the evaluation of the provided Grateful Dead traversals. The @CoFollowsRank@ traversal ranks all songs relative to a source song. The more songs that a song co-follows in common with the source song, the higher the ranking. Before evaluating the traversal for a particular song, lets view its API. To view the API of a traversal, simple deference the URI without an query parameters.
 
 bc. http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank
 
