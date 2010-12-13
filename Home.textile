@@ -20,6 +20,7 @@ bc. http://localhost:8182/tinkergraph/vertices/1
 ==<hr/>==
 
 # [[Introduction]]
+** [[The Benefits of Rexster]]
 ** [[Getting Started]]
 ** Using Rexster through Tomcat
 ** [[Rexster Configuration]]
