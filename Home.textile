@@ -30,7 +30,7 @@ bc. http://localhost:8182/tinkergraph/vertices/1
 **** [[Property Data Types]]
 ** [[Cached Results]]
 ** [[Using Gremlin]]
-** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-RESTful-Graph-Shell
+** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-RESTful-Graph-Shell (distributed through "Blueprints":http://blueprints.tinkerpop.com)
 ** [[Traversals]]
   **** [[Grateful Dead Traversals]]
   **** [[Recommendation Traversals]]
