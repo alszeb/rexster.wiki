@@ -16,6 +16,7 @@ bc. http://localhost:8182/toygraph/toy-traversal?a=1&b.a=marko&b.b=true&b.c.a=pe
   }
   "c" : ["marko","povel"]
 }
+```
 
 There are two JSON documents used during a Rexster query:
 
