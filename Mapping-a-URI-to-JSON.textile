@@ -4,7 +4,8 @@ Up to this point, it has been assumed that a parametrized URI is the input to a 
 
 bc. http://localhost:8182/toygraph/toy-traversal?a=1&b.a=marko&b.b=true&b.c.a=peter&c=[marko,povel]
 
-bc. {
+```javascript
+{
   "a" : 1,
   "b" : {
     "a" : "marko",
