@@ -9,8 +9,8 @@ bc. http://localhost:8182/tinkergraph/vertices/1
   "version":"0.1",
   "results": {
     "_type":"vertex",
-    "_id":"1","name":
-    "marko",
+    "_id":"1",
+    "name":"marko",
     "age":29 
   },
 "query_time":0.272896 
