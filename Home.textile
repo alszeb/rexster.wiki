@@ -26,8 +26,8 @@ bc. http://localhost:8182/tinkergraph/vertices/1
 ** [[Rexster Configuration]]
 # [[Components]]
 ** [[Mapping a URI to JSON]]
+**** [[Property Data Types]]
 ** [[Cached Results]]
-** [[Property Data Types]]
 ** [[Using Gremlin]]
 ** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-RESTful-Graph-Shell
 ** [[Traversals]]
