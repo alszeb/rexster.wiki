@@ -1,10 +1,12 @@
 All releases can be accessed through the TinkerPop Maven2 repository identified below.
 
-bc. <repository>
+```xml
+<repository>
   <id>tinkerpop-repository</id>
   <name>TinkerPop Maven2 Repository</name>
   <url>http://tinkerpop.com/maven2</url>
 </repository>
+```
 
 ==<hr/>==
 
@@ -12,10 +14,12 @@ bc. <repository>
 
 h3. Version 0.1 (Fluffy -- NOT OFFICIALLY RELEASED YET)
 
-bc. <dependency>
+```xml
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>rexster</artifactId>
   <version>0.1-SNAPSHOT</version>
 </dependency>
+```
 
 * Initial release of the web service shell and rank and score support
