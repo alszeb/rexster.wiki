@@ -12,13 +12,13 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-fluffy.png!
 
-h3. Version 0.1 (Fluffy -- NOT OFFICIALLY RELEASED YET)
+h3. Version 0.1 (Fluffy -- December 14, 2010)
 
 ```xml
 <dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>rexster</artifactId>
-  <version>0.1-SNAPSHOT</version>
+  <version>0.1</version>
 </dependency>
 ```
 
