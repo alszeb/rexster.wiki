@@ -87,7 +87,7 @@ A "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html graph would be
 <graph>
   <graph-name>sailsample</graph-name>
   <graph-type>sailgraph</graph-type>
-  <graph-file>/tmp/sail-graph</graph-file>
+  <graph-file>data/graph-example-1.ntriple</graph-file>
   <packages-allowed></packages-allowed>
   <properties>
     <blueprints-sail-type>memory</blueprints-sail-type>
@@ -96,7 +96,9 @@ A "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html graph would be
 ```
 The @<graph-type>@ could also be explicitly specified as @<graph-type>com.tinkerpop.rexster.config.SailGraphConfiguration</graph-type>@.
 
-The @<graph-file>@ element is the location of the Sail data store Rexster is expected to connect to.  The @<properties>@ element requires a @<blueprints-sail-type>@ element which must be one of the following values: "memory", "native", or "neo4j".
+The @<graph-file>@ element is the data file containing the Sail data which will be loaded to Rexster .  The @<properties>@ element requires a @<blueprints-sail-type>@ element which must be one of the following values: "memory", "native", or "neo4j".  The @<properties>@ element also has two other configuration elements which are option depending on the value of the @<blueprints-sail-type>@: @<data-directory>@ and @<triple-indices>@.  
+
+The @<data-directory>@ is optional for the "memory" @<blueprints-sail-type>@ but required for "native" and "neo4j".  It should specify a directory where the data loaded from the @<graph-file>@ is stored to disk.  The @<triple-indices>@ element is an optional configuration element and only applies to a "neo4j" @<blueprints-sail-type>@.
 
 h3. OrientDB
 
