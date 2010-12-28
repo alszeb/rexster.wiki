@@ -26,7 +26,7 @@ The @<graphs>@ element will contain any number of @<graph>@ configurations.  Eac
 
 * The @<graph-name>@ element must be unique within the list of configured graphs.  
 * The @<graph-enabled>@ element may be applied to any @<graph>@.  Setting its contents to "false" will prevent that graph from loading to Rexster.  If the element is not present at all (or set explicitly to true) the graph will be loaded.
-* The @<graph-type>@ element is the full name of a class that implements the @GraphConfiguration@ interface.  The @GraphConfiguration@ is responsible for using the properties supplied to it from the configuration file to produce a fully configured @Graph@ instance.  This approach allows a plug-in approach to providing new support for Graph implementations without requiring access to Rexster code.  In addition to explicitly specifying the class name, the value of @graph-type@ may contain one of several out-of-the-box options: "tinkergraph", "orientgraph", "neo4jgraph", and ''sailgraph''.  Please read the configuration options for each of these defined below for more information on the configuration options expected for each type.
+* The @<graph-type>@ element is the full name of a class that implements the @GraphConfiguration@ interface.  The @GraphConfiguration@ is responsible for using the properties supplied to it from the configuration file to produce a fully configured @Graph@ instance.  This approach allows a plug-in approach to providing new support for Graph implementations without requiring access to Rexster code.  In addition to explicitly specifying the class name, the value of @graph-type@ may contain one of several out-of-the-box options: "tinkergraph", "orientgraph", "neo4jgraph", "memorystoresailgraph", "nativestoresailgraph", and "neo4jsailgraph".  Please read the configuration options for each of these defined below for more information on the configuration options expected for each type.
 * The @<packages-allowed>@ element refers to the traversal suites that are exposed. They must be separated by a semi-colon. These are dynamically loaded using the ServiceLoader model allowing drop in of a new @Traversal@ to Rexster without having to edit the code base.  The @Traversal@ implementation just needs to be in the class path. 
 
 Packages must be explicitly defined for traversals to be exposed with several basic options for configuration:
@@ -81,24 +81,49 @@ The @<properties>@ element contains neo4j specific configuration values.  Any en
 
 h3. Sail
 
-A "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html graph would be configured as follows:
+There are several "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html configurations available: Memory Store, Native Store and Neo4J.
+
+h4. Memory Store
 
 ```xml
 <graph>
   <graph-name>sailsample</graph-name>
-  <graph-type>sailgraph</graph-type>
+  <graph-type>memorystoresailgraph</graph-type>
   <graph-file>data/graph-example-1.ntriple</graph-file>
   <packages-allowed></packages-allowed>
-  <properties>
-    <blueprints-sail-type>memory</blueprints-sail-type>
-  </properties>
 </graph>
 ```
-The @<graph-type>@ could also be explicitly specified as @<graph-type>com.tinkerpop.rexster.config.SailGraphConfiguration</graph-type>@.
+The @<graph-type>@ could also be explicitly specified as @<graph-type>com.tinkerpop.rexster.config.MemoryStoreSailGraphConfiguration</graph-type>@.
 
-The @<graph-file>@ element is the data file containing the Sail data which will be loaded to Rexster .  The @<properties>@ element requires a @<blueprints-sail-type>@ element which must be one of the following values: "memory", "native", or "neo4j".  The @<properties>@ element also has two other configuration elements which are option depending on the value of the @<blueprints-sail-type>@: @<data-directory>@ and @<triple-indices>@.  
+The @<graph-file>@ element is the data file containing the Sail data which will be loaded to Rexster .  This value may be empty for the MemoryStoreSailGraph implementation only.
 
-The @<data-directory>@ is optional for the "memory" @<blueprints-sail-type>@ but required for "native" and "neo4j".  It should specify a directory where the data loaded from the @<graph-file>@ is stored to disk.  The @<triple-indices>@ element is an optional configuration element and only applies to a "neo4j" @<blueprints-sail-type>@.
+h4. Native Store Sail Graph
+
+```xml
+<graph>
+  <graph-name>sailsample</graph-name>
+  <graph-type>nativestoresailgraph</graph-type>
+  <graph-file>tmp/data/sail</graph-file>
+  <packages-allowed></packages-allowed>
+</graph>
+```
+The @<graph-type>@ could also be explicitly specified as @<graph-type>com.tinkerpop.rexster.config.NativeStoreSailGraphConfiguration</graph-type>@.
+
+The @<graph-file>@ element is location of the directory containing the Sail data which will be loaded to Rexster .  This value is a required element of configuration.
+
+h4. Neo4j Sail Graph
+
+```xml
+<graph>
+  <graph-name>sailsample</graph-name>
+  <graph-type>neo4jsailgraph</graph-type>
+  <graph-file>tmp/data/sail</graph-file>
+  <packages-allowed></packages-allowed>
+</graph>
+```
+The @<graph-type>@ could also be explicitly specified as @<graph-type>com.tinkerpop.rexster.config.Neo4jSailGraphConfiguration</graph-type>@.
+
+The @<graph-file>@ element is location of the directory containing the Sail data which will be loaded to Rexster .  This value is a required element of configuration.
 
 h3. OrientDB
 
