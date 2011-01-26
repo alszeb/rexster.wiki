@@ -19,24 +19,24 @@ bc. http://localhost:8182/tinkergraph/vertices/1
 
 ==<hr/>==
 
-# [[Introduction]]
-** [[The Benefits of Rexster]]
-** [[Getting Started]]
-** [[Using Rexster through Tomcat]]
-** [[Rexster Configuration]]
-# [[Components]]
-** [[Basic REST API]]
-** [[Mapping a URI to JSON]]
-**** [[Property Data Types]]
-** [[Cached Results]]
-** [[Using Gremlin]]
-** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementation (distributed through "Blueprints":http://blueprints.tinkerpop.com)
-** [[Traversals]]
-  **** [[Grateful Dead Traversals]]
-  **** [[Recommendation Traversals]]
-# Conclusion
-** [[Release Notes]]
-** [[Acknowledgments]]
+* [[Introduction]]
+  ** [[The Benefits of Rexster]]
+  ** [[Getting Started]]
+  ** [[Using Rexster through Tomcat]]
+  ** [[Rexster Configuration]]
+* [[Components]]
+  ** [[Basic REST API]]
+  ** [[Mapping a URI to JSON]]
+    **** [[Property Data Types]]
+  ** [[Cached Results]]
+  ** [[Using Gremlin]]
+  ** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementation (distributed through "Blueprints":http://blueprints.tinkerpop.com)
+  ** [[Traversals]]
+    **** [[Grateful Dead Traversals]]
+    **** [[Recommendation Traversals]]
+* Conclusion
+  ** [[Release Notes]]
+  ** [[Acknowledgments]]
 
 ==<hr/>==
 
