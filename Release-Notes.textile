@@ -12,6 +12,18 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-fluffy.png!
 
+h3. Version 0.1.5 (Fluffy -- January 27, 2011)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>rexster</artifactId>
+  <version>0.1.5</version>
+</dependency>
+```
+
+* Support for "Gremlin":http://gremlin.tinkerpop.com 0.7
+
 h3. Version 0.1 (Fluffy -- December 14, 2010)
 
 ```xml
