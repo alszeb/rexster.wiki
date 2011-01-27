@@ -23,6 +23,10 @@ h3. Version 0.1.5 (Fluffy -- January 27, 2011)
 ```
 
 * Support for "Gremlin":http://gremlin.tinkerpop.com 0.7
+* Bug fix in configuration parameters of @rexster.xml@ preventing certain values from being configurable.
+* Early release of web tool for Rexster for browsing vertices and edges.  Will be expanded with additional features in future releases.  This feature is experimental only.
+* Sail support
+* Unit test coverage greatly expanded.
 
 h3. Version 0.1 (Fluffy -- December 14, 2010)
 
