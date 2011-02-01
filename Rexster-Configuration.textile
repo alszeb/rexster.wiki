@@ -5,6 +5,7 @@ Rexster is configured through an "XML configuration file":http://github.com/tink
 <rexster>
     <base-uri>http://localhost</base-uri>
     <webserver-port>8182</webserver-port>
+    <adminserver-port>8183</adminserver-port>
     <cache-maxsize>1000</cache-maxsize>
     <web-server-configuration>
         <com.sun.jersey.config.property.packages>com.tinkerpop.rexster</com.sun.jersey.config.property.packages>
@@ -21,7 +22,7 @@ Rexster is configured through an "XML configuration file":http://github.com/tink
 </rexster>
 ```
 
-The @<cache-maxsize>@ element configures the size of the object cache as described here in [[Cached Results]].  The @<webserver-port>@ allows configuration of the port on which Rexster will serve.  Not shown, an @<adminserver-port>@ allows configuration of the admin port.  The @<web-server-configuration>@ element contains a collection of properties passed to the Jersey runtime on initialization.  The key element in this set is the @<com.sun.jersey.config.property.packages>@ element which should contain a semi-colon separated list of packages which inform Jersey where to search for resource classes.
+The @<cache-maxsize>@ element configures the size of the object cache as described here in [[Cached Results]].  The @<webserver-port>@ allows configuration of the port on which Rexster will serve.  The @<adminserver-port>@ allows configuration of the port on which the Rexster Command Console will be served.  It is important to note that this feature is currently under development and not complete (in it's current state, it has only been tested with Google Chrome).  The @<web-server-configuration>@ element contains a collection of properties passed to the Jersey runtime on initialization.  The key element in this set is the @<com.sun.jersey.config.property.packages>@ element which should contain a semi-colon separated list of packages which inform Jersey where to search for resource classes.
 
 The @<graphs>@ element will contain any number of @<graph>@ configurations.  Each @<graph>@ element will equate to one graph being configured within Rexster.  The exact contents of the @<graph>@ element is dependent upon the type of graph implementation ("OrientDB":http://www.orientechnologies.com/, "neo4j":http://neo4j.org/, etc.) utilized.  However, some key general rules exist for all graph configurations
 
