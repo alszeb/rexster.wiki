@@ -10,9 +10,12 @@ h2(#starting). Starting the Rexster Web Server
 
 There is a shell script called @rexster.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware of the @rexster.xml@ file that is provided with Rexster (see "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml). It is possible to make use of different properties by calling 
 
-bc. rexster.sh other.xml
+```text
+rexster.sh other.xml
+```
 
-bc. [INFO] WebServer - .:Welcome to Rexster:.
+```text
+[INFO] WebServer - .:Welcome to Rexster:.
 [INFO] GraphConfigurationContainer - Graph emptygraph - tinkergraph[vertices:0 edges:0] loaded
 [INFO] GraphConfigurationContainer - Graph tinkergraph - tinkergraph[vertices:6 edges:6] loaded
 [INFO] GraphConfigurationContainer - Graph gratefulgraph - tinkergraph[vertices:809 edges:8049] loaded
@@ -29,10 +32,13 @@ bc. [INFO] WebServer - .:Welcome to Rexster:.
 [INFO] WebServer - Web Server configured with com..sun..jersey..config..property..packages: com.tinkerpop.rexster
 [INFO] WebServer - Server running on http://localhost:8182
 [INFO] WebServer - Hit <enter> to shutdown Rexster
+```
 
 When the Rexster web server starts up, it makes use of the "ServiceLoader":http://java.sun.com/developer/technicalArticles/javase/extensible/ pattern and loads all classes that implement the @Traversal@ interface and are specified in the file (see "com.tinkerpop.rexster.traversals.Traversal":http://github.com/tinkerpop/rexster/blob/master/src/main/resources/META-INF/services/com.tinkerpop.rexster.traversals.Traversal).  These @Traversal@ services are tied to the various graphs configured in the XML configuration file. 
 
-bc. META-INF/services/com.tinkerpop.rexster.traversals.Traversal 
+```text
+META-INF/services/com.tinkerpop.rexster.traversals.Traversal 
+```
 
 Once the graphs are loaded with their associated @Traversal@ services, they can be interacted with through "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol. It's possible, at any time when the web server is loaded, to see the number of currently loaded graphs by dereferencing the base-URI "http://localhost:8182/":http://localhost:8182/. The result of GETing this base-URI should look as follows:
 
@@ -62,7 +68,9 @@ h2(#traversals). Triggering Example Traversals
 
 A list of all @Traversal@ services configured to a graph can be listed by referencing:
 
-bc. http://localhost:8182/{graphname}/traversals
+```text
+http://localhost:8182/{graphname}/traversals
+```
 
 ```js
 {
@@ -81,7 +89,9 @@ bc. http://localhost:8182/{graphname}/traversals
 
 The @Traversal@ services loaded can be interacted with by dereferencing their URI and providing appropriate query parameters. With respect to Rexster, the important structural aspects of the URI are below.
 
-bc. http://localhost:8182/{graphname}/traversals/{traversal}?key1=value1&key2=value2
+```text
+http://localhost:8182/{graphname}/traversals/{traversal}?key1=value1&key2=value2
+```
 
 The @graphname@ component is the name of the graph.  It must be unique within the configured set of graphs in the XML configuration file.  The configured graphs may each be of any supported "Blueprints":http://wiki.github.com/tinkerpop/blueprints/ implementations.
 
@@ -89,7 +99,9 @@ The traversal component is the name of the traversal (which directly references 
 
 Now that the basic structure of a URI is understood, the remainder of this section will demonstrate the evaluation of the provided Grateful Dead traversals. The @CoFollowsRank@ traversal ranks all songs relative to a source song. The more songs that a song co-follows in common with the source song, the higher the ranking. Before evaluating the traversal for a particular song, lets view its API. To view the API of a traversal, simple deference the URI without an query parameters.
 
-bc. http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank
+```text
+http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank
+```
 
 ```js
 {
@@ -113,7 +125,9 @@ bc. http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank
 
 Using the information in the provided API, it is possible to co-follows rank all songs relative to the song "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29, then reverse sort the results, and return only the top 10 songs.
 
-bc. http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank?song.name=DARK%20STAR&return_key=name&sort=reverse&offset.end=10
+```text
+http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank?song.name=DARK%20STAR&return_key=name&sort=reverse&offset.end=10
+```
 
 ```js
 {
@@ -141,7 +155,9 @@ h2(#stopping). Stopping the Rexster Web Server
 
 To shutdown the web server, simply hit @<enter>@. This will properly shutdown the graph and exit.  
 
-bc. [INFO] WebServer - Shutting down Rexster
+```text
+[INFO] WebServer - Shutting down Rexster
 [INFO] RexsterApplication - Shutting down tinkergraph - tinkergraph[vertices:6 edges:6]
 [INFO] RexsterApplication - Shutting down gratefulgraph - tinkergraph[vertices:809 edges:8049]
 [INFO] RexsterApplication - Shutting down emptygraph - tinkergraph[vertices:0 edges:0]
+```
