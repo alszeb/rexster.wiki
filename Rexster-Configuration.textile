@@ -189,7 +189,7 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-file>@ element is the URL to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
 
-h3. Command Line Overrides
+h3.(#cli) Command Line Overrides
 
 When starting Rexster from the command line using:
 
