@@ -28,4 +28,4 @@ In many situations, its desirable to recompute a result instead of retrieving a 
 
 h2(#tuning). Tuning the Cache
 
-The @rexster.xml@ file provides the following tunable element: @<cache-maxsize>@  It configures the number of stored results allowed in the cache. When the cache reaches its capacity, older results are cleared.
+The @rexster.xml@ file provides the following tunable element: @<cache-maxsize>@.  It configures the number of stored results allowed in the cache. When the cache reaches its capacity, older results are cleared.
