@@ -1,0 +1,20 @@
+Rexster's Dog House is a browser-based interface to Rexster and currently provides the following functions:
+
+* Vertex and Edge Browser
+* Gremlin Terminal
+
+h3. Getting Started
+
+Start the Rexster Web Server as described on the [[Getting Started]] page, using:
+
+```text
+rexster.sh
+```
+
+[[Configuration|Rexster Configuration]] related to the Dog House are found in the @rexster.xml@ file.  Given the default configuration, The Dog House can be accessed at:
+
+```text
+http://localhost:8183
+```
+
+The Dog House works best with "Google Chrome":http://www.google.com/chrome/ 8 or better, but has been shown to work well with "Firefox":http://www.mozilla.com/ 3.6.13.
