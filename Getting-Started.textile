@@ -44,11 +44,11 @@ Once the graphs are loaded with their associated @Traversal@ services, they can 
 
 ```js
 {
-    "version":"0.1",
+    "version":"0.2-SNAPSHOT",
     "name":"Rexster: A RESTful Graph Shell",
-    "graphs":["tinkergraph","gratefulgraph","emptygraph"],
-    "query_time":2.659367,
-    "up_time":"0[d]:00[h]:00[m]:04[s]"
+    "graphs":["tinkergraph","gratefulgraph","sailgraph","emptygraph"],
+    "query_time":1.82123,
+    "up_time":"0[d]:00[h]:00[m]:07[s]"
 }
 ```
 
@@ -56,11 +56,12 @@ To see the @Traversal@ services loaded for any given graph simple access "http:/
 
 ```js
 {
-    "version":"0.1",
-    "name":"gratefulgraph",
-    "graph":"tinkergraph[vertices:809 edges:8049]",
-    "query_time":0.756218,
-    "up_time":"0[d]:00[h]:02[m]:06[s]"
+    "version":"0.2-SNAPSHOT",
+    "name":"sailgraph",
+    "graph":"sailgraph[memorystore]",
+    "type":"com.tinkerpop.blueprints.pgm.impls.sail.impls.MemoryStoreSailGraph",
+    "query_time":2.423092,
+    "up_time":"0[d]:00[h]:00[m]:10[s]"
 }
 ```
 
@@ -74,7 +75,7 @@ http://localhost:8182/{graphname}/traversals
 
 ```js
 {
-    "version":"0.1",
+    "version":"0.2-SNAPSHOT",
     "results":[
         {"path":"grateful\/follows-score","class":"com.tinkerpop.rexster.traversals.grateful.FollowsScore"},
         {"path":"grateful\/singer-writer-rank","class":"com.tinkerpop.rexster.traversals.grateful.SingerWriterRank"},
@@ -131,7 +132,7 @@ http://localhost:8182/gratefulgraph/traversals/grateful/co-follows-rank?song.nam
 
 ```js
 {
-    "version":"0.1",
+    "version":"0.2-SNAPSHOT",
     "total_rank":1670,
     "ranks":[
         {"_type":"vertex","_id":"13","name":"PLAYING IN THE BAND","song_type":"original","performances":582,"type":"song","grateful\/co-follows-rank":27},
