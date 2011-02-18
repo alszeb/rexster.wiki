@@ -14,6 +14,7 @@ h3. Version 0.2 (NOT OFFICIALLY RELEASED YET)
 * Fixed problem with return_key parameter on a Gremlin Traversal from causing an error.
 * The return_keys option wil now only filter out non-metadata values.
 * Rexster operational when deployed within Tomcat after the conversion from Restlet to Jersey. 
+* Fixed problem where specifying a start offset without an end offset was not returning all records from the start to the unspecified end of the list.
 * Command line options for overriding configuration options in rexster.xml. 
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-fluffy.png!
