@@ -1,7 +1,7 @@
 Rexster's Dog House is a browser-based interface to Rexster and currently provides the following functions:
 
-* Vertex and Edge Browser
-* Gremlin Terminal
+* Vertex and Edge Browser - View vertices and edges for a selected graph.
+* Gremlin Terminal - Simulates a Gremlin console session against a selected graph.
 
 h3. Getting Started
 
