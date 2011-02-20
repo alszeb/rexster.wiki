@@ -9,6 +9,8 @@
 # "Gremlin Traversal API":#api
 # "Using Multi-Line Scripts":#multiline
 
+Gremlin scripts may be executed via the REST API or through the Gremlin Console in [[The Dog House]].
+
 h2(#usecases). Gremlin Use-Cases
 
 Through Gremlin, its possible, amongst other things, to perform the following tasks:
