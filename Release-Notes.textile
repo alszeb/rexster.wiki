@@ -16,7 +16,8 @@ h3. Version 0.2 (NOT OFFICIALLY RELEASED YET)
 * Rexster operational when deployed within Tomcat after the conversion from Restlet to Jersey. 
 * Fixed problem where specifying a start offset without an end offset was not returning all records from the start to the unspecified end of the list.
 * Fixed problem where specifying a single return_key was returning all properties.
-* Command line options for overriding configuration options in rexster.xml. 
+* Command line options for overriding configuration options in @rexster.xml@. 
+* Graphs configured in @rexster.xml@ have a @<read-only>@ option.
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-fluffy.png!
 
