@@ -17,6 +17,8 @@ rexster.sh
 http://localhost:8183
 ```
 
+The Dog House works best with "Google Chrome":http://www.google.com/chrome/ 8 or better, but has been shown to work well with "Firefox":http://www.mozilla.com/ 3.6.13.
+
 h3. Vertex and Edge Browser
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-browse.png!
@@ -25,4 +27,3 @@ h3. Gremlin Terminal
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-gremlin.png!
 
-The Dog House works best with "Google Chrome":http://www.google.com/chrome/ 8 or better, but has been shown to work well with "Firefox":http://www.mozilla.com/ 3.6.13.
