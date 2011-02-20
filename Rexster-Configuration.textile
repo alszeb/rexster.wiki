@@ -24,6 +24,7 @@ The XML configuration file has a basic structure as follows:
         <graph-name>gratefulgraph</graph-name>
 	<graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>
         <graph-file>data/graph-example-2.xml</graph-file>
+        <read-only>false</read-only>
         <packages-allowed>gremlin;grateful</packages-allowed>
       </graph>
       ...
@@ -40,6 +41,7 @@ The @<graphs>@ element will contain any number of @<graph>@ configurations.  Eac
 * The @<graph-name>@ element must be unique within the list of configured graphs.  
 * The @<graph-enabled>@ element may be applied to any @<graph>@.  Setting its contents to "false" will prevent that graph from loading to Rexster.  If the element is not present at all (or set explicitly to true) the graph will be loaded.
 * The @<graph-type>@ element is the full name of a class that implements the @GraphConfiguration@ interface.  The @GraphConfiguration@ is responsible for using the properties supplied to it from the configuration file to produce a fully configured @Graph@ instance.  This approach allows a plug-in approach to providing new support for Graph implementations without requiring access to Rexster code.  In addition to explicitly specifying the class name, the value of @graph-type@ may contain one of several out-of-the-box options: "tinkergraph", "orientgraph", "neo4jgraph", "memorystoresailgraph", "nativestoresailgraph", and "neo4jsailgraph".  Please read the configuration options for each of these defined below for more information on the configuration options expected for each type.
+* The @<read-only>@ element will configure a graph so that its data cannot be modified.  Set to true to enable this feature.  If the element is not present graphs will default this value to false.
 * The @<packages-allowed>@ element refers to the traversal suites that are exposed. They must be separated by a semi-colon. These are dynamically loaded using the ServiceLoader model allowing drop in of a new @Traversal@ to Rexster without having to edit the code base.  The @Traversal@ implementation just needs to be in the class path. 
 
 Packages must be explicitly defined for traversals to be exposed with several basic options for configuration:
