@@ -10,14 +10,28 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 ==<hr/>==
 
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-doghouse.png!
+
 h3. Version 0.2 (Dog House -- March 2, 2011)
+
+```xml
+ <dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>rexster</artifactId>
+  <version>0.2</version>
+</dependency>
+```
+
 * Fixed problem with @return_key@ parameter on a Gremlin Traversal from causing an error.
 * The @return_keys@ option will now only filter out non-metadata values.
-* Rexster operational when deployed within Tomcat after the conversion from Restlet to Jersey. 
+* Rexster operational when deployed within Tomcat after the conversion from Restlet to Jersey.
 * Fixed problem where specifying a start offset without an end offset was not returning all records from the start to the unspecified end of the list.
 * Fixed problem where specifying a single @return_key@ was returning all properties.
-* Command line options for overriding configuration options in @rexster.xml@. 
+* Command line options for overriding configuration options in @rexster.xml@.
 * Graphs configured in @rexster.xml@ have a @<read-only>@ option.
+* Added a Gremlin console to The Dog House.
+* Added vertex and edge property pages to The Dog House such that it is now possible to traverse the graph textually.
+* Bumped to Blueprints 0.5, Pipes 0.3.1, and Gremlin 0.8.
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-fluffy.png!
 
