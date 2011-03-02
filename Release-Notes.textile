@@ -33,6 +33,8 @@ h3. Version 0.2 (Dog House -- March 2, 2011)
 * Added vertex and edge property pages to The Dog House such that it is now possible to traverse the graph textually.
 * Bumped to Blueprints 0.5, Pipes 0.3.1, and Gremlin 0.8.
 
+==<hr/>==
+
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-fluffy.png!
 
 h3. Version 0.1.5 (Fluffy -- January 27, 2011)
