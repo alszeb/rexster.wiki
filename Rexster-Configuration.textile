@@ -7,9 +7,9 @@ The XML configuration file has a basic structure as follows:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <rexster>
+    <rexster-server-port>8182</rexster-server-port>
+    <doghouse-server-port>8183</doghouse-server-port>
     <base-uri>http://localhost</base-uri>
-    <webserver-port>8182</webserver-port>
-    <adminserver-port>8183</adminserver-port>
     <cache-maxsize>1000</cache-maxsize>
     <web-root>public</web-root>
     <web-server-configuration>
@@ -28,7 +28,7 @@ The XML configuration file has a basic structure as follows:
 </rexster>
 ```
 
-The @<cache-maxsize>@ element configures the size of the object cache as described here in [[Cached Results]].  The @<webserver-port>@ allows configuration of the port on which Rexster will serve.  The @<adminserver-port>@ allows configuration of the port on which the administration web site will be served and the @<web-root>@ allows specification of the directory where the root of administration web site web site exists.  It is important to note that this feature is currently under development and not complete (in its current state, it has only been tested with Google Chrome).  
+The @<cache-maxsize>@ element configures the size of the object cache as described here in [[Cached Results]].  The @<rexster-server-port>@ allows configuration of the port on which Rexster will serve.  The @<doghouse-server-port>@ allows configuration of the port on which [[The Dog House]] web site will be served.  The @<base-uri>@ defines the prefix for the URI that the Dog House will use for connecting to Rexster services.  If this value is not specified, it will default to @http://localhost@.  Furthermore, in standalone mode, Rexster assumes that both servers are being served through the same base URI in the same instance of Grizzly on different ports. The @<web-root>@ allows specification of the directory where the root of administration web site web site exists.  
 
 The @<web-server-configuration>@ element contains a collection of properties passed to the Jersey runtime and on initialization.  The key element in the set for @<web-server-configuration>@ is the @<com.sun.jersey.config.property.packages>@ element which should contain a semi-colon separated list of packages which inform Jersey where to search for resource classes.
 
