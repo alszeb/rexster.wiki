@@ -2,6 +2,8 @@
 
 Rexster is a "RESTful":http://en.wikipedia.org/wiki/Representational_State_Transfer shell to a "Blueprints":http://blueprints.tinkerpop.com graph.[1] This "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol "web service":http://en.wikipedia.org/wiki/Web_service provides standard low-level GET, POST, and DELETE methods, access to stored graph traversals, support for adhoc graph queries through "Gremlin":http://gremlin.tinkerpop.com and a browser-based interface called [[The Dog House]]. While any graph traversal can be evaluated through Rexster, the engine provides extensive support for search-, score-, rank- and, ultimately, recommendation-based traversals.
 
+Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users for all "TinkerPop":http://tinkerpop.com related discussions.
+
 ```text
 http://localhost:8182/tinkergraph/vertices/1
 ```
