@@ -29,7 +29,7 @@ http://localhost:8182/tinkergraph/vertices/1
   ** [[Using Rexster through Tomcat]]
   ** [[Rexster Configuration]]
 * [[Components]]
-  ** [[Basic REST API]]
+  ** [[Basic REST API]] (*Cheat Sheet*)
   ** [[Mapping a URI to JSON]]
     **** [[Property Data Types]]
   ** [[Cached Results]]
