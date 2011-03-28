@@ -19,6 +19,7 @@ h3. Version 0.x - NOT OFFICIALLY RELEASED
 ** Removed some redundancy where rexster.xml had to reference itself within intialization parameters.
 * The port to which the Dog House connects for REST services is no longer hardcoded and is configurable given the changes to rexster.xml defined above.
 * Supports "DEX":http://www.sparsity-technologies.com/dex graph database.
+* Neo4jSail is no longer supported within Rexster and Blueprints.
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-doghouse.png!
 
