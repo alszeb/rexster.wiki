@@ -104,7 +104,7 @@ The @<properties>@ element contains neo4j specific configuration values.  Any en
 
 h4. Sail
 
-There are several "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html configurations available: Memory Store, Native Store and Neo4J.
+There are several "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html configurations available: Memory Store and Native Store.
 
 h5. Memory Store
 
