@@ -144,25 +144,6 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-file>@ element is location of the directory containing the Sail data which will be loaded to Rexster .  This value is a required element of configuration.
 
-h5. Neo4j Sail Graph
-
-```xml
-<graph>
-  <graph-name>sailsample</graph-name>
-  <graph-type>neo4jsailgraph</graph-type>
-  <graph-file>tmp/data/sail</graph-file>
-  <packages-allowed></packages-allowed>
-</graph>
-```
-
-The @<graph-type>@ could also be explicitly specified as:
-
-```text
-<graph-type>com.tinkerpop.rexster.config.Neo4jSailGraphConfiguration</graph-type>
-```
-
-The @<graph-file>@ element is location of the directory containing the Sail data which will be loaded to Rexster .  This value is a required element of configuration.
-
 h4. OrientDB
 
 An "OrientDB":http://www.orientechnologies.com/ graph would be configured as follows:
