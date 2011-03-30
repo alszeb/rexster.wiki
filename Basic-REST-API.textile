@@ -17,6 +17,7 @@ h3. GET Operations
 | edges | @http://base/graph/vertices/1/xxxE?_label=written_by@ | get the edges of vertex @1@ with edge label equal to "written_by" |
 | indices | @http://base/graph/indices@ | get all the indices associated with the graph |
 | elements | @http://base/graph/indices/index?key=k1&value=v1@ | get all elements with @k1@ property equal to @v1@ in @index@|
+| count | @http://base/graph/indices/index/count?key=k1&value=v1@ | get a count of all elements with @k1@ property equal to @v1@ in @index@|
 | strings | @http://base/graph/indices/index/keys@ | get the auto index keys of the automatic index named @index@ |
 
 h3. POST Operations
