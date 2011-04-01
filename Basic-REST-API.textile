@@ -29,7 +29,8 @@ h3. POST Operations
 | edge | @http://base/graph/edges?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with no specified identifier from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
 | edge | @http://base/graph/edges/3?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with id @3@ from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
 | edge | @http://base/graph/edges/3?k1=k2@ | update the properties of the edge with id @3@ |
-| index | @http://base/graph/indices/index?class=vertex&type=automatic@ | create a new automatic vertex index named @index@ |
+| index | @http://base/graph/indices/index?class=vertex&type=manual | create a new manual index named @index@ |
+| index | @http://base/graph/indices/index?class=vertex&type=automatic&keys=[k1,k2]@ | create a new automatic vertex index named @index@ with keys @k1@ and @k2@ |
 | void | @http://base/graph/indices/index?key=k1&value=v1&class=vertex&id=1@ | put vertex with @id@ 1 into @index@ at @k1/v1@ |
 
 h3. DELETE Operations
