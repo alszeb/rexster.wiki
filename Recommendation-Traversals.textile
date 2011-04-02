@@ -36,8 +36,8 @@ From a graph perspective, there is little difference between a content-based rec
 The more songs that the first user (user A) likes in common with another user (user B), the greater the rank the other songs that user B likes will receive. There are numerous variations to this theme. Itemized are some extensions that are possible:
 
 # Filter at the end by properties (e.g. only allow free-jazz songs)
-# Make use of edges weights (e.g. the user 1-5 likes a song).
-# Normalize by the number of songs that someone likes (e.g. if someone likes every song, then they are not that good of an item recommender as their entropy is to high).
+# Make use of edges weights (e.g. the user really likes a song).
+# Normalize by the number of songs that someone likes (e.g. if someone likes every song, then they are not that good of an item recommender as their entropy is too high).
 # Use usage data as a indicator of liking (e.g. if a user keeps clicking on a song, infer that they like it).
 
 With rich data that includes different types of items, different forms of preference, different content aspects, etc., very sophisticated recommendation algorithms can be created. Within a graph-based system such as Rexster, its easy to tweak the traversers to move in different ways exposing different variations of the recommender theme.[3]
