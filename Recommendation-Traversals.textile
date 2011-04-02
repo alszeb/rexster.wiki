@@ -14,11 +14,11 @@ h2(#content). Content-Based Recommendations
 Suppose a collection of items and each item has some properties (content) associated with it. For example, suppose the items are songs and with each song there are the following properties: singer, writer, etc. Now, lets say a user likes a collection of songs (the collection size can be 1). A content-based recommender system should be able to find other songs that are related to the songs that the user likes. The solution to this problem can be represented as a graph traversal. Here is a breakdown of the traversal algorithm (accompanying the English written representation is a "Gremlin":http://gremlin.tinkerpop.com representation of each step):
 
 # Traverse from the user to the songs that they like. 
-** g.v(1).outE('likes').inV@
+** @g.v(1).outE('likes').inV@
 # Traverse from songs to the singer and writer properties that those songs have. 
 ** @outE{it.label='sung_by' | it.label='written_by'}.inV@
 # Traverse from those properties to all the songs that have those properties.
-** inE{it.label='sung_by' | it.label='written_by'}.outV@
+** @inE{it.label='sung_by' | it.label='written_by'}.outV@
 
 Thus, those items in the collection that share the same content/metadata/properties as the source collection of items will be traversed to. The more content they share in common, the higher their rank.
 
