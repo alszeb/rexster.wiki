@@ -10,7 +10,17 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 ==<hr/>==
 
-h3. Version 0.x - NOT OFFICIALLY RELEASED
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dogeatdog.png!
+
+h3. Version 0.3 (Dog Eat Dog -- NOT OFFICIALLY RELEASED YET)
+
+```xml
+ <dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>rexster</artifactId>
+  <version>0.3-SNAPSHOT</version>
+</dependency>
+```
 
 * Minor changes to rexster.xml:
 ** Addition of the @<base-uri>@ element.
@@ -22,6 +32,7 @@ h3. Version 0.x - NOT OFFICIALLY RELEASED
 * Neo4jSail is no longer supported within Rexster and Blueprints.
 * Blueprints added a @count@ method to indices.  That function is exposed via @http://localhost/graph/indices/myindex/count?key=name&value=val@
 
+==<hr/>==
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-doghouse.png!
 
