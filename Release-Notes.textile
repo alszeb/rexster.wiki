@@ -31,6 +31,13 @@ h3. Version 0.3 (Dog Eat Dog -- NOT OFFICIALLY RELEASED YET)
 * Supports "DEX":http://www.sparsity-technologies.com/dex graph database.
 * Neo4jSail is no longer supported within Rexster and Blueprints.
 * Blueprints added a @count@ method to indices.  That function is exposed via @http://localhost/graph/indices/myindex/count?key=name&value=val@
+* Introducing the new extension model.  The Gremlin traversal has been converted to the extension model.  Traversals have all been removed from Rexster.
+* The following REST API parameters have a new format:
+** @show_types@ is now @showTypes@
+** @return_keys@ is now @returnKeys@
+** @allow_cached@ is now @allowCached@
+* Arrays are now serialized to JSON in the same fashion as Lists.
+
 
 ==<hr/>==
 
