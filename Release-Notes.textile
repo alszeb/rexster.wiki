@@ -37,7 +37,7 @@ h3. Version 0.3 (Dog Eat Dog -- NOT OFFICIALLY RELEASED YET)
 ** @rexster.return_keys@ is now @rexster.returnKeys@
 ** @rexster.allow_cached@ is now @rexster.allowCached@
 * Arrays are now serialized to JSON in the same fashion as Lists.
-
+* Requesting an index resource without parameters will return information about that index instead of a Bad Request status code.
 
 ==<hr/>==
 
