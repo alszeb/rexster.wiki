@@ -9,6 +9,7 @@ Rexster supports the following data types:
 * Double
 * List
 * Map
+* Array
 
 h2. Getting Results with Data Types
 
