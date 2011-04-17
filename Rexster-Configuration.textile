@@ -22,7 +22,11 @@ The XML configuration file has a basic structure as follows:
 	<graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>
         <graph-file>data/graph-example-2.xml</graph-file>
         <read-only>false</read-only>
-        <packages-allowed>gremlin;grateful</packages-allowed>
+        <extensions>
+          <allows>
+            <allow>tp:frames</allow>
+          </allows>
+        </extensions>
       </graph>
       ...
     </graphs>
@@ -43,12 +47,12 @@ The @<graphs>@ element will contain any number of @<graph>@ configurations.  Eac
 * The @<graph-enabled>@ element may be applied to any @<graph>@.  Setting its contents to "false" will prevent that graph from loading to Rexster.  If the element is not present at all (or set explicitly to true) the graph will be loaded.
 * The @<graph-type>@ element is the full name of a class that implements the @GraphConfiguration@ interface.  The @GraphConfiguration@ is responsible for using the properties supplied to it from the configuration file to produce a fully configured @Graph@ instance.  This approach allows a plug-in approach to providing new support for Graph implementations without requiring access to Rexster code.  In addition to explicitly specifying the class name, the value of @graph-type@ may contain one of several out-of-the-box options: "tinkergraph", "orientgraph", "neo4jgraph", "memorystoresailgraph", "nativestoresailgraph", and "neo4jsailgraph".  Please read the configuration options for each of these defined below for more information on the configuration options expected for each type.
 * The @<read-only>@ element will configure a graph so that its data cannot be modified.  Set to true to enable this feature.  If the element is not present graphs will default this value to false.
-* The @<packages-allowed>@ element refers to the traversal suites that are exposed. They must be separated by a semi-colon. These are dynamically loaded using the ServiceLoader model allowing drop in of a new @Traversal@ to Rexster without having to edit the code base.  The @Traversal@ implementation just needs to be in the class path. 
-
-Packages must be explicitly defined for traversals to be exposed with several basic options for configuration:
-* If this property is left blank, no traversals will be configured. 
-* If this property is given the assignment of a single semi-colon, it will be configured with root traversal services (ie. gremlin).  
-* If this property is configured with other named packages, a blank package should be established (ie. <packages-allowed>;grateful</packages-allowed) to expose root traversal services.
+* The @<extensions>@ element defines the [[Extensions]] to be exposed for this graph.   Within @<extensions>@ there are two other elements: @<allows>@ and @<extension>@.
+** The @<allows>@ element defines a collection of @<allow>@ elements where each contains the Extensions that are to be exposed for this graph.  The value of the @<allow>@ is an expression that consists of a namespace and extension name separated by a colon, as in @namespace:extension@.  Wildcards are allowed where one wishes to configure all extensions in all namespaces identified by Rexster as denoted by @*:*@ and where one wishes to configure all extensions within a given namespace as denoted by @namespace:*@.
+** Zero or more @<extension>@ elements may exists within @<extensions>@.  The purpose of this element is to pass graph specific configuration options to the Extension.  These configurations will be Extension specific so be sure to check the individual configuration options for that Extension.  There are three expected elements within an @<extension>@ element: @<namespace>@, @<name>@ and @<configuration>@.
+*** The @<namespace>@ element defines the namespace of the extension to be configured.
+*** The @<name>@ element defines the name of the extension to be configured.
+*** The <@configuration>@ contains Extension specific configuration options (refer to the specific Extension for what the contents of this element should be.
 
 The following sections define the common settings for each available graph type:
 
