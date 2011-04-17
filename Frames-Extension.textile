@@ -1,6 +1,12 @@
 !https://github.com/tinkerpop/frames/raw/master/doc/images/frames-logo.png!
 
-"Frames":http://frames.tinkerpop.com exposes any Blueprints graph as a collection of interrelated domain objects. The Frames Extension for Rexster exposes a _framed_ graph element through the REST API.  
+"Frames":http://frames.tinkerpop.com exposes any Blueprints graph as a collection of interrelated domain objects. The Frames Extension for Rexster exposes a _framed_ graph element through the REST API. 
+
+h3. Naming and Properties
+
+Namespace: @tp@
+Name:  @frames@
+Extension Points: @Vertex@, @Edge@
 
 h3. Configuration
 
