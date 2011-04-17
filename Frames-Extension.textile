@@ -7,8 +7,8 @@ h3. REST API
 h4. GET Operations
 
 |_. returns |_. uri |_. description |
-| @@Property@ "get" elements of _frame_ | @http://base@/graph/vertices/1/tp/frames/{frame] | maps vertex 1 to the specified _frame_ |
-| @@Property@ "get" elements of _frame_ | @http://base@/graph/edges/1/tp/frames/{frame] | maps edge 1 to the specified _frame_ |
+| @@Property@ "getters" of _frame_ | @http://base@/graph/vertices/1/tp/frames/{frame] | maps vertex 1 to the specified _frame_ |
+| @@Property@ "getters" of _frame_ | @http://base@/graph/edges/1/tp/frames/{frame] | maps edge 1 to the specified _frame_ |
 
 h3. Configuration
 
