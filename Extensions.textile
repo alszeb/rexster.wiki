@@ -1,0 +1,11 @@
+Extensions provide for a way to plug-in new functions to existing Rexster resources (specifically, graphs, vertices and edges) allowing for support of standard traversal goals such as search, score, rank, and, in concert, recommendation.
+
+Rexster is packaged with the following extensions: 
+
+* [[Gremlin|Using-Gremlin]] - Allows users to execute ad-hoc computations on the graph backend.  
+* "Frames":http://frames.tinkerpop.com - Allows access to _framed_ graph elements through Rexster.
+
+Extensions are defined using a series of @Annotations@ which instruct Rexster how to expose it through the REST API.  These @Annotations@ allow for the definition of meta-data, such as extension description and API documentation, the @ExtensionPoint@, which refers to the Rexster resource the extension applies to, namespacing, and the injection of Rexster context into an extension method.
+
+Extensions are configured per graph in "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml.  This means that different extensions can be applied to different graphs.  Furthermore, each graph extension may be given a different configuration (to the extent that the extension allows for configuration, at least).
+
