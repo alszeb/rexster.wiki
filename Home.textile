@@ -26,7 +26,6 @@ http://localhost:8182/tinkergraph/vertices/1
 * [[Introduction]]
   ** [[The Benefits of Rexster]]
   ** [[Getting Started]]
-  ** [[Using Rexster through Tomcat]]
   ** [[Rexster Configuration]]
 * [[Components]]
   ** [[Basic REST API]] (*Cheat Sheet*)
