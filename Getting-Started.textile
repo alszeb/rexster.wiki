@@ -31,7 +31,13 @@ rexster.sh -configuration other.xml
 [INFO] WebServer - Hit <enter> to shutdown Rexster
 ```
 
-When the web server is loaded, it is possible to see the number of currently loaded graphs by dereferencing the base-URI "http://localhost:8182/":http://localhost:8182/. The result of GETing this base-URI should look as follows:
+h2. GETing the Basics
+
+When the web server is loaded, it is possible to see the number of currently loaded graphs by dereferencing the base-URI:
+
+@http://localhost:8182@
+
+The result of GETing this base-URI should look as follows:
 
 ```js
 {
@@ -43,6 +49,34 @@ When the web server is loaded, it is possible to see the number of currently loa
 }
 ```
 
+To look at the properties of an individual graph and what [[Extensions]] it has associated with it, then append the names of one of the values from the "graphs" array above to the base-URI as in:
+
+@http://localhost:8182/tinkergraph@
+
+and the result will look like:
+
+```js
+{
+  "version":"0.3-SNAPSHOT",
+  "name":"gratefulgraph",
+  "graph":"tinkergraph[vertices:809 edges:8049]",
+  "read_only":false,
+  "type":"com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph",
+  "query_time":0.623691,
+  "up_time":"0[d]:00[h]:00[m]:24[s]",
+  "extensions":[{"title":"evaluate an ad-hoc Gremlin script for a graph.","href":"tp\/gremlin"}]}
+```
+
+Reading more about the [[Basic REST API]] for Rexster will help in learning more about how general access to the graph will work.
+
+h2. The Dog House
+
+[[The Dog House]] provides for browser-based access to some of the underlying Rexster services (basic vertex/edge browsing and [[Gremlin|Using Gremlin]] console) and by default is available at: 
+
+@http://localhost:8183@
+
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-browse.png!
+
 h2. Stopping the Rexster Web Server
 
 To shutdown the web server, simply hit @<enter>@. This will properly shutdown the graph and exit.  
@@ -51,5 +85,7 @@ To shutdown the web server, simply hit @<enter>@. This will properly shutdown th
 [INFO] WebServer - Shutting down Rexster
 [INFO] RexsterApplication - Shutting down tinkergraph - tinkergraph[vertices:6 edges:6]
 [INFO] RexsterApplication - Shutting down gratefulgraph - tinkergraph[vertices:809 edges:8049]
+[INFO] RexsterApplication - Shutting down tinkergraph-readonly - (readonly)tinkergraph[vertices:6 edges:6]
+[INFO] RexsterApplication - Shutting down sailgraph - sailgraph[memorystore]
 [INFO] RexsterApplication - Shutting down emptygraph - tinkergraph[vertices:0 edges:0]
 ```
