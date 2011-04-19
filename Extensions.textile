@@ -1,3 +1,5 @@
+[[http://dvice.com/pics/aibooldpeople.jpg|width=180px]]
+
 Extensions provide for a way to plug-in new functions to existing Rexster resources (specifically, graphs, vertices and edges) allowing for support of standard traversal goals such as search, score, rank, and, in concert, recommendation.
 
 Rexster is packaged with the following extensions: 
