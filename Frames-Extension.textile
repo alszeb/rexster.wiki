@@ -2,15 +2,15 @@
 
 "Frames":http://frames.tinkerpop.com exposes any Blueprints graph as a collection of interrelated domain objects. The Frames Extension for Rexster exposes a _framed_ graph element through the REST API. 
 
-h3. REST API
+h2. REST API
 
-h4. GET Operations
+h3. GET Operations
 
 |_. returns |_. uri |_. description |
 | @@Property@ "getters" of _frame_ | @http://base/graph/vertices/1/tp/frames/{frame}@ | maps vertex 1 to the specified _frame_ |
 | @@Property@ "getters" of _frame_ | @http://base/graph/edges/1/tp/frames/{frame}@ | maps edge 1 to the specified _frame_ |
 
-h3. Configuration
+h2. Configuration
 
 The Frames Extension requires configuration within @rexster.xml@.  The configuration tells the extension how to map the request URI to a _framed_ element.
 
