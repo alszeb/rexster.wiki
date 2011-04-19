@@ -33,15 +33,15 @@ rexster.sh -configuration other.xml
 
 h2. GETing the Basics
 
-When the web server is loaded, it is possible to see the number of currently loaded graphs by dereferencing the base-URI:
+When the web server is loaded, it is possible to get the list of of currently loaded graphs as well as other server information by accessing the base-URI:
 
 @http://localhost:8182@
 
-The result of GETing this base-URI should look as follows:
+The result of GETing this base-URI should look as follows (consider using the "JSONView":http://jsonview.com/ plugin for Firefox or Chrome for nicely formatted JSON)
 
 ```js
 {
-    "version":"0.2-SNAPSHOT",
+    "version":"0.3-SNAPSHOT",
     "name":"Rexster: A RESTful Graph Shell",
     "graphs":["tinkergraph","gratefulgraph","sailgraph","emptygraph"],
     "query_time":1.82123,
