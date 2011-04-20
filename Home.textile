@@ -39,7 +39,6 @@ http://localhost:8182/tinkergraph/vertices/1
   ** [[Extensions]]
     **** [[Extension Annotations]] (*Cheat Sheet*)
     **** [[Gremlin Extension|Using Gremlin]]
-    **** [[Frames Extension]]
   ** [[The Dog House]]
 * Conclusion
   ** [[Release Notes]]
