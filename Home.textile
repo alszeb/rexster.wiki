@@ -39,6 +39,7 @@ http://localhost:8182/tinkergraph/vertices/1
   ** [[Extensions]]
     **** [[Extension Annotations]] (*Cheat Sheet*)
     **** [[Gremlin Extension|Using Gremlin]]
+    **** "Rexster Kibbles":http://rexster-kibbles.tinkerpop.com
   ** [[The Dog House]]
 * Conclusion
   ** [[Release Notes]]
