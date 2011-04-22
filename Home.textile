@@ -31,7 +31,6 @@ http://localhost:8182/tinkergraph/vertices/1
   ** [[Basic REST API]] (*Cheat Sheet*)
   ** [[Mapping a URI to JSON]]
     **** [[Property Data Types]]
-  ** [[Cached Results]]
   ** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementation (distributed through "Blueprints":http://blueprints.tinkerpop.com)
   ** [[Traversals]]
     **** [[Grateful Dead Traversals]]
