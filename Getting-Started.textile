@@ -44,8 +44,8 @@ The result of GETing this base-URI should look as follows (consider using the "J
     "version":"0.3-SNAPSHOT",
     "name":"Rexster: A RESTful Graph Shell",
     "graphs":["tinkergraph","gratefulgraph","sailgraph","emptygraph"],
-    "query_time":1.82123,
-    "up_time":"0[d]:00[h]:00[m]:07[s]"
+    "queryTime":1.82123,
+    "upTime":"0[d]:00[h]:00[m]:07[s]"
 }
 ```
 
@@ -62,8 +62,8 @@ and the result will look like:
   "graph":"tinkergraph[vertices:809 edges:8049]",
   "read_only":false,
   "type":"com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph",
-  "query_time":0.623691,
-  "up_time":"0[d]:00[h]:00[m]:24[s]",
+  "queryTime":0.623691,
+  "upTime":"0[d]:00[h]:00[m]:24[s]",
   "extensions":[{"title":"evaluate an ad-hoc Gremlin script for a graph.","href":"tp\/gremlin"}]}
 ```
 
