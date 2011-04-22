@@ -43,7 +43,7 @@ http://localhost:8182/gratefulgraph/traversals/gremlin?script=g.idx%28T.v%29[[na
     "performances":219,
     "type":"song"}
   ],
-  "query_time":6.753024,
+  "queryTime":6.753024,
   "success":true,
   "version":"0.1"
 }
@@ -74,7 +74,7 @@ The returned JSON is provided below.
 ```javascript
 {
    "message":"no script provided",
-   "query_time":3,
+   "queryTime":3,
    "api":{
       "description":"evaluate an ad-hoc Gremlin script",
       "parameters":{
@@ -105,7 +105,7 @@ http://localhost:8182/gratefulgraph/traversals/gremlin?script=g.idx%28T.v%29[[na
     "performances":75,
     "type":"song"}
   ],
-  "query_time":16.916992,
+  "queryTime":16.916992,
   "success":true,
   "version":"0.1"
 }
@@ -122,7 +122,7 @@ http://localhost:8182/gratefulgraph/traversals/gremlin?script=g.idx%28T.v%29[[na
     "name":"STANDING ON THE MOON",
     "performances":75}
   ],
-  "query_time":20.205824,
+  "queryTime":20.205824,
   "success":true,
   "version":"0.1"
 }
