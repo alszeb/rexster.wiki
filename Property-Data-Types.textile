@@ -13,10 +13,10 @@ Rexster supports the following data types:
 
 h2. Getting Results with Data Types
 
-Getting results with data types attached is accomplished through the @show_types@ parameter.  This value is set to @false@ by default, but when set to @true@ will wrap property results in a JSON object construct showing data type and the value.
+Getting results with data types attached is accomplished through the @showTypes@ parameter.  This value is set to @false@ by default, but when set to @true@ will wrap property results in a JSON object construct showing data type and the value.
 
 ```text
-http://localhost:8182/gratefulgraph/vertices/337?show_types=true
+http://localhost:8182/gratefulgraph/vertices/337?showTypes=true
 ```
 
 ```js
@@ -33,7 +33,7 @@ http://localhost:8182/gratefulgraph/vertices/337?show_types=true
         "keylist":{"type":"list","value":[{"type":"integer","value":100},{"type":"integer","value":200},{"type":"string","value":"(i,300"}]},
         "type":{"type":"string","value":"song"},
         "keytyped":{"type":"integer","value":123}},
-        "query_time":1.092324
+        "queryTime":1.092324
 }
 ```
 
