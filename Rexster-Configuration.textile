@@ -209,7 +209,6 @@ there are several options available to override values supplied in the @rexster.
 
 * @webserverport@ - Overrides the @webserver-port@ configuration value.
 * @adminserverport@ - Overrides the @adminserver-port@ configuration value.
-* @cachemaxsize@ - Overrides the @cache-maxsize@ configuration value.
 * @webroot@ - Overrides the @web-root@ configuration value.
 * @configuration@ - Supplies the @rexster.xml@ file to use for configuration.
 * @help@ - Outputs a description of the command line options available.
@@ -226,7 +225,6 @@ would yield:
 usage: rexster
  -adminserverport <port>    override port used for adminserver-port in
                             rexster.xml
- -cachemaxsize <max-size>   override cache-maxsize in rexster.xml
  -configuration <file>      use given file for rexster.xml
  -help                      print this message
  -webroot <path>            override web-root in rexster.xml
