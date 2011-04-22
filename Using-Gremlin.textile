@@ -61,9 +61,26 @@ The Gremlin specific code is defined by the value of the @script@ query paramete
 g.idx(T.v)[[name:'DARK STAR']].outE().inV.name
 ```
 
-h2(#api). Gremlin Traversal API
+h2(#configuration). Configuration
 
-To see the full API of the @GremlinTraversal@ service, simply call the service without any query parameters.
+The Gremlin Extension does not require any specific configuration beyond including it in the @<allows>@ section of the @<extensions>@ element of @rexster.xml@.  The Gremlin Extension is in the TinkerPop namespace called @tp@ and its name is @gremlin@.  Therefore, the configuration would look something like this:
+
+```xml
+<graph>
+  <graph-name>tinkergraph</graph-name>
+  <graph-type>tinkergraph</graph-type>
+  <graph-file>data/graph-example-1.xml</graph-file>
+  <extensions>
+    <allows>
+      <allow>tp:gremlin</allow>
+    </allows>
+  </extensions>
+</graph>
+```
+
+h2(#api). Gremlin Extension API
+
+To see the full API of the @GremlinExtension@ service, simply call the service without any query parameters.
 
 ```text
 http://localhost:8182/gratefulgraph/tp/gremlin
