@@ -32,9 +32,6 @@ http://localhost:8182/tinkergraph/vertices/1
   ** [[Mapping a URI to JSON]]
     **** [[Property Data Types]]
   ** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementation (distributed through "Blueprints":http://blueprints.tinkerpop.com)
-  ** [[Traversals]]
-    **** [[Grateful Dead Traversals]]
-    **** [[Recommendation Traversals]]
   ** [[Extensions]]
     **** [[Extension Annotations]] (*Cheat Sheet*)
     **** [[Gremlin Extension|Using Gremlin]]
