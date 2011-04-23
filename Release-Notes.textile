@@ -42,6 +42,7 @@ h3. Version 0.3 (Dog Eat Dog -- NOT OFFICIALLY RELEASED YET)
 ** @read_only@ is now @readOnly@
 * Arrays are now serialized to JSON in the same fashion as Lists.
 * Requesting an index resource without parameters will return information about that index instead of a Bad Request status code.
+* Removed built-in caching functions.
 
 ==<hr/>==
 
