@@ -17,7 +17,7 @@ http://localhost:8182/tinkergraph/vertices/1
     "name":"marko",
     "age":29 
   },
-"queryTime":0.272896 
+  "queryTime":0.272896 
 }
 ```
 
