@@ -29,6 +29,20 @@ The Gremlin Console looks to simulate a Gremlin session within the browser.  Fir
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-gremlin.png!
 
+It is important to note that the Gremlin Console in The Dog House will only accept single line statements.  For example:
+
+```text
+gremlin> for(int i=0; i<10; i++) { 
+gremlin>   println i; 
+gremlin> }
+```
+
+would need to be written as:
+
+```text
+gremlin> for(int i=0; i<10; i++) { println i; }
+```
+
 h2. Limitations
 
 The Dog House works best with "Google Chrome":http://www.google.com/chrome/ 8 or better, but has been shown to work well with "Firefox":http://www.mozilla.com/ 3.6.13+/4.
