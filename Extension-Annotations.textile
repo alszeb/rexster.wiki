@@ -1,3 +1,5 @@
+[[http://green.uwex.edu/files/2010/06/4-H-Dog.png|width=150px]]
+
 Extensions are identified by implementing the @RexsterExtension@ interface and are defined and exposed through Rexster by way of the @Annotations@ assigned to the extension class and its methods.  
 
 |_. annotation |_. arguments |_. applies to |_. description |
