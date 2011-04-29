@@ -26,6 +26,8 @@ The extension is named using @@ExtensionNaming@ annotation where a namespace and
 }
 ```
 
+Of course, you can (and probably will) interact with the @graph@ and perform some calculation. In these simple examples, no graph manipulations are discussed.
+
 h2. Automatic Parameter Parsing and Self-Documenting Extensions
 
 ```java
@@ -66,7 +68,7 @@ Note what is returned when @http://localhost:8182/mygraph/ex/ping@ is resolved:
 
 My annotating the method and its parameters, an API is created. Next, resolve @http://localhost:8182/mygraph/ex/ping?reply=ping-a-ling@ and what is returned is:
 
-```json
+```javascript
 {
   "ping": "ping-a-ling"
   "version": "0.3-SNAPSHOT"
