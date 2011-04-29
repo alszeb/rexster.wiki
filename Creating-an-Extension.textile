@@ -64,7 +64,7 @@ Note what is returned when @http://localhost:8182/mygraph/ex/ping@ is resolved:
       "reply": "a value to reply with"
     }
   }
-"success": false
+  "success": false
 }
 ```
 
