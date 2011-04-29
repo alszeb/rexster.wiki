@@ -1,3 +1,5 @@
+[[http://www.psychologytoday.com/files/u162/dog_and_rainbow.png|width=300px]]
+
 This section will demonstrate how to create an Extension for Rexster. Lets start by created a @PingExtension@ and then modify it over the course of the documentation.
 
 h2. A Simple Ping Extension
