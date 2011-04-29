@@ -8,8 +8,7 @@ public class PingExtension extends AbstractRexsterExtension {
 
     @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH)
     public ExtensionResponse evaluatePing(@RexsterContext RexsterResourceContext context,
-                                          @RexsterContext Graph graph,
-                                          @RexsterContext Vertex vertex) {
+                                          @RexsterContext Graph graph) {
         JSONObject object = new JSONObject();
         object.put("ping", "pong")
         return ExtensionResponse.ok(object);
@@ -21,9 +20,9 @@ The extension is named using @@ExtensionNaming@ annotation where a namespace and
 
 ```javascript
 {
-  ping: "pong"
-  version: "0.3-SNAPSHOT"
-  queryTime: 3.765
+  "ping": "pong"
+  "version": "0.3-SNAPSHOT"
+  "queryTime": 3.765
 }
 ```
 
@@ -37,7 +36,6 @@ public class PingExtension extends AbstractRexsterExtension {
     @ExtensionDescriptor(description = "A simple ping extension.")
     public ExtensionResponse evaluatePing(@RexsterContext RexsterResourceContext context,
                                           @RexsterContext Graph graph,
-                                          @RexsterContext Vertex vertex,
                                           @ExtensionRequestParameter(name="reply", description="a value to reply with") String reply) {
         JSONObject object = new JSONObject();
         object.put("ping", reply)
@@ -55,14 +53,14 @@ Note what is returned when @http://localhost:8182/mygraph/ex/ping@ is resolved:
 
 ```javascript
 {
-  message: null
-  api: {
-    description: "A simple ping extension."
-    parameters: {
-      reply: "a value to reply with"
+  "message": null
+  "api": {
+    "description": "A simple ping extension."
+    "parameters": {
+      "reply": "a value to reply with"
     }
   }
-success: false
+"success": false
 }
 ```
 
@@ -70,9 +68,18 @@ My annotating the method and its parameters, an API is created. Next, resolve @h
 
 ```json
 {
-  ping: "ping-a-ling"
-  version: "0.3-SNAPSHOT"
-  queryTime: 4.281
+  "ping": "ping-a-ling"
+  "version": "0.3-SNAPSHOT"
+  "queryTime": 4.281
 }
 ```
 
+h2. Getting the Request Object and Returning a Result Object
+
+In Rexster, JSON comes in and JSON goes out (see [[Mapping a URI to JSON]]). Its possible to get the values of the JSON request object using @@ExtensionRequestParameter@ annotations. You can also get the JSON object directly with:
+
+```java
+JSONObject requestObject = context.getRequestObject()
+```
+
+Next, building up the result in a @JSONObject@ is as easy as using Java @Map@. When the result object has been constructed, return it with a @ExtensionResponse@ method (e.g. @ok@, @error@). That is all there is to it.
