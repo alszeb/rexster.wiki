@@ -27,8 +27,9 @@ http://localhost:8182/tinkergraph/vertices/1
   ** [[The Benefits of Rexster]]
   ** [[Getting Started]]
   ** [[Rexster Configuration]]
-* [[Components]]
+  ** [[The Dog House]]
   ** [[Basic REST API]] (*Cheat Sheet*)
+* Advanced Use
   ** [[Mapping a URI to JSON]]
   ** [[Property Data Types]]
   ** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementation (distributed through "Blueprints":http://blueprints.tinkerpop.com)
@@ -37,7 +38,6 @@ http://localhost:8182/tinkergraph/vertices/1
     **** [[Gremlin Extension|Using Gremlin]]
     **** "Rexster Kibbles":http://rexster-kibbles.tinkerpop.com
     **** [[Creating an Extension]]
-  ** [[The Dog House]]
 * Conclusion
   ** [[Release Notes]]
   ** [[Acknowledgments]]
