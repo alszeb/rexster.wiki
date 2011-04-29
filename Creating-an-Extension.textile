@@ -19,7 +19,7 @@ public class PingExtension extends AbstractRexsterExtension {
 
 The extension is named using @@ExtensionNaming@ annotation where a namespace and name is provided. A method is provided called @evaluatePing@. This method is attached to the @ExtensionPoint.GRAPH@. Thus, when @http://localhost:8182/mygraph/ex/ping@ is resolved, a JSON object is returned that has the key/value ping/pong.
 
-```json
+```javascript
 {
   ping: "pong"
   version: "0.3-SNAPSHOT"
@@ -53,7 +53,7 @@ There are two new add-ons to the @PingExtension@.
 
 Note what is returned when @http://localhost:8182/mygraph/ex/ping@ is resolved:
 
-```json
+```javascript
 {
   message: null
   api: {
