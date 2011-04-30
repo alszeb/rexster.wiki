@@ -64,7 +64,7 @@ A "TinkerGraph":http://wiki.github.com/tinkerpop/gremlin/tinkergraph would be co
   <graph-name>gratefulgraph</graph-name>
   <graph-type>tinkergraph</graph-type>
   <graph-file>data/graph-example-2.xml</graph-file>
-  <packages-allowed>gremlin;grateful</packages-allowed>
+  <extensions>...</extensions>
 </graph>
 ```
 
@@ -85,7 +85,7 @@ A "Neo4j":http://neo4j.org/ graph would be configured as follows:
   <graph-name>neo4jsample</graph-name>
   <graph-type>neo4jgraph</graph-type>
   <graph-file>/tmp/rexster-graph</graph-file>
-  <packages-allowed></packages-allowed>
+  <extensions>...</extensions>>
   <properties>
     <!-- Memory mapped I/O settings -->
     <!-- For high traversal speed it is important to have the nodestore.db and relationshipstore.db files. -->
@@ -120,7 +120,7 @@ h4. Memory Store
   <graph-name>sailsample</graph-name>
   <graph-type>memorystoresailgraph</graph-type>
   <graph-file>data/graph-example-1.ntriple</graph-file>
-  <packages-allowed></packages-allowed>
+  <extensions>...</extensions>
 </graph>
 ```
 
@@ -139,7 +139,7 @@ h4. Native Store Sail Graph
   <graph-name>sailsample</graph-name>
   <graph-type>nativestoresailgraph</graph-type>
   <graph-file>tmp/data/sail</graph-file>
-  <packages-allowed></packages-allowed>
+  <extensions>...</extensions>
 </graph>
 ```
 
@@ -160,7 +160,7 @@ An "OrientDB":http://www.orientechnologies.com/ graph would be configured as fol
   <graph-name>orientdbsample</graph-name>
   <graph-type>orientgraph</graph-type>
   <graph-file>local:C:/data/graph/graph</graph-file>
-  <packages-allowed></packages-allowed>
+  <extensions>...</extensions>
   <properties>
     <username>admin</username>
     <password>admin</password>
@@ -185,7 +185,7 @@ A "DEX":http://www.sparsity-technologies.com/dex graph would be configured as fo
   <graph-name>dexsample</graph-name>
   <graph-type>dexgraph</graph-type>
   <graph-file>/tmp/graph.dex</graph-file>
-  <packages-allowed></packages-allowed>
+  <extensions>...</extensions>
 </graph>
 ```
 
