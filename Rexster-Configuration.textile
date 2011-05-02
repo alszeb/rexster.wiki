@@ -211,6 +211,7 @@ there are several options available to override values supplied in the @rexster.
 * @adminserverport@ - Overrides the @adminserver-port@ configuration value.
 * @webroot@ - Overrides the @web-root@ configuration value.
 * @configuration@ - Supplies the @rexster.xml@ file to use for configuration.
+* @debug@ - Log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [Extensions].
 * @help@ - Outputs a description of the command line options available.
 
 Executing the following command:
@@ -223,11 +224,10 @@ would yield:
 
 ```text
 usage: rexster
- -adminserverport <port>    override port used for adminserver-port in
-                            rexster.xml
+ -adminserverport <port>    override port used for adminserver-port in rexster.xml
  -configuration <file>      use given file for rexster.xml
+ -debug                     run rexster with full console logging output from jersey
  -help                      print this message
  -webroot <path>            override web-root in rexster.xml
- -webserverport <port>      override port used for webserver-port in
-                            rexster.xml
+ -webserverport <port>      override port used for webserver-port in rexster.xml
 ```
