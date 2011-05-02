@@ -211,8 +211,8 @@ there are several options available to override values supplied in the @rexster.
 * @adminserverport@ - Overrides the @adminserver-port@ configuration value.
 * @webroot@ - Overrides the @web-root@ configuration value.
 * @configuration@ - Supplies the @rexster.xml@ file to use for configuration.
-* @debug@ - Log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [Extensions].
-* @help@ - Outputs a description of the command line options available.
+* @debug@ - When this flag is included on the command line, log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [Extensions].
+* @help@ - When this flag is supplied on the command line, Rexster outputs a description of the command line options available.  Rexster will not start under this scenario.
 
 Executing the following command:
 
