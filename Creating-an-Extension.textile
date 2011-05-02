@@ -1,6 +1,6 @@
 [[http://www.psychologytoday.com/files/u162/dog_and_rainbow.png|width=250px]]
 
-This section will demonstrate how to create an Extension for Rexster. Lets start by created a @PingExtension@ and then modify it over the course of the documentation.
+This section will demonstrate how to create an Extension for Rexster. Lets start by creating a @PingExtension@ and then modify it over the course of the documentation.  The code for the @PingExtension@ can be found in the Extension samples within "Rexster Kibbles":http://rexster-kibbles.tinkerpop.com.
 
 h2. A Simple Ping Extension
 
@@ -11,9 +11,9 @@ public class PingExtension extends AbstractRexsterExtension {
     @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH)
     public ExtensionResponse evaluatePing(@RexsterContext RexsterResourceContext context,
                                           @RexsterContext Graph graph) {
-        JSONObject object = new JSONObject();
-        object.put("ping", "pong")
-        return ExtensionResponse.ok(object);
+        Map<String, String> map = new HashMap<String, String>();
+        map.put("ping", reply);
+        return ExtensionResponse.ok(map);
     }
 }
 ```
@@ -41,9 +41,9 @@ public class PingExtension extends AbstractRexsterExtension {
     public ExtensionResponse evaluatePing(@RexsterContext RexsterResourceContext context,
                                           @RexsterContext Graph graph,
                                           @ExtensionRequestParameter(name="reply", description="a value to reply with") String reply) {
-        JSONObject object = new JSONObject();
-        object.put("ping", reply)
-        return ExtensionResponse.ok(object);
+        Map<String, String> map = new HashMap<String, String>();
+        map.put("ping", reply);
+        return ExtensionResponse.ok(map);
     }
 }
 ```
