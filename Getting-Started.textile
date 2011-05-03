@@ -4,10 +4,10 @@ The Rexster distribution comes with a "Grateful Dead dataset":https://github.com
 
 h2. Starting the Rexster Web Server
 
-There is a shell script called @rexster.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware that the @rexster.xml@ file is provided with Rexster (see "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml). It is possible to make use of different properties through a different XML file by calling:
+There is a shell script called @rexster-start.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware that the @rexster.xml@ file is provided with Rexster (see "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml). It is possible to make use of different properties through a different XML file by calling:
 
 ```text
-rexster.sh -configuration other.xml
+rexster-start.sh -configuration other.xml
 ```
 
 ```text
@@ -28,7 +28,7 @@ rexster.sh -configuration other.xml
 [INFO] WebServer - No servlet initialization parameters passed for configuration: admin-server-configuration
 [INFO] WebServer - Rexster Server running on: [http://localhost:8182]
 [INFO] WebServer - Dog House Server running on: [http://localhost:8183]
-[INFO] WebServer - Hit <enter> to shutdown Rexster
+[INFO] ShutdownManager$ShutdownSocketListener - Bound shutdown socket to /127.0.0.1:8184. Starting listener thread for shutdown requests.
 ```
 
 h2. GETing the Basics
@@ -79,13 +79,20 @@ h2. The Dog House
 
 h2. Stopping the Rexster Web Server
 
-To shutdown the web server, simply hit @<enter>@. This will properly shutdown the graph and exit.  
+To shutdown the web server, execute the @rexster-stop.sh@ script. This will properly release resources and shutdown the server and exit.  The following will appear in the server console: 
 
 ```text
-[INFO] WebServer - Shutting down Rexster
+[INFO] ShutdownManager$ShutdownSocketHandler - Received request for shutdown
+[INFO] ShutdownManager - Calling ShutdownListener: com.tinkerpop.rexster.WebServer$1@559113f8
 [INFO] RexsterApplication - Shutting down tinkergraph - tinkergraph[vertices:6 edges:6]
 [INFO] RexsterApplication - Shutting down gratefulgraph - tinkergraph[vertices:809 edges:8049]
 [INFO] RexsterApplication - Shutting down tinkergraph-readonly - (readonly)tinkergraph[vertices:6 edges:6]
 [INFO] RexsterApplication - Shutting down sailgraph - sailgraph[memorystore]
 [INFO] RexsterApplication - Shutting down emptygraph - tinkergraph[vertices:0 edges:0]
+[INFO] ShutdownManager - ShutdownListener com.tinkerpop.rexster.WebServer$1@559113f8 complete
+[INFO] ShutdownManager - Calling ShutdownListener: ShutdownListener [bindHost=/127.0.0.1, port=8184]
+[INFO] ShutdownManager - ShutdownListener ShutdownListener [bindHost=/127.0.0.1, port=8184] complete
+[INFO] ShutdownManager$ShutdownSocketListener - Caught SocketException on shutdownSocket, assuming close() was called: java.net.SocketException: Socket closed
+[INFO] ShutdownManager - Calling ShutdownListener: JVM Shutdown Hook Remover
+[INFO] ShutdownManager - ShutdownListener JVM Shutdown Hook Remover complete
 ```
