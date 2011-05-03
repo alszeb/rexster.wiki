@@ -8,7 +8,7 @@ h2. Getting Started
 Start the Rexster Web Server as described on the [[Getting Started]] page, using:
 
 ```text
-rexster.sh
+rexster-start.sh
 ```
 
 [[Configuration|Rexster Configuration]] related to the Dog House are found in the @rexster.xml@ file.  Given the default configuration, The Dog House can be accessed at:
