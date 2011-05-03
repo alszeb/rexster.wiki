@@ -44,6 +44,7 @@ h3. Version 0.3 (Dog Eat Dog -- NOT OFFICIALLY RELEASED YET)
 * Requesting an index resource without parameters will return information about that index instead of a Bad Request status code.
 * Removed built-in caching functions.
 * New command line "debug" option for Rexster server which will turn on all logging of the underlying Jersey/Grizzly server.
+* Remote shutdown.
 ==<hr/>==
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-doghouse.png!
