@@ -9,6 +9,8 @@ The XML configuration file has a basic structure as follows:
 <rexster>
     <rexster-server-port>8182</rexster-server-port>
     <doghouse-server-port>8183</doghouse-server-port>
+    <rexster-shutdown-port>8184</rexster-shutdown-port>
+    <rexster-shutdown-host>127.0.0.1</rexster-shutdown-host>
     <base-uri>http://localhost</base-uri>
     <web-root>public</web-root>
     <character-set>UTF-8</character-set>
@@ -32,7 +34,7 @@ The XML configuration file has a basic structure as follows:
 </rexster>
 ```
 
-The @<rexster-server-port>@ allows configuration of the port on which Rexster will serve.  The @<doghouse-server-port>@ allows configuration of the port on which [[The Dog House]] web site will be served.  
+The @<rexster-server-port>@ allows configuration of the port on which Rexster will serve.  The @<doghouse-server-port>@ allows configuration of the port on which [[The Dog House]] web site will be served.  The @<rexster-shutdown-port>@ and @<rexster-shutdown-host>@ allows configuration of the port and host on which Rexster will accept shutdown requests.
 
 The @<base-uri>@ defines the prefix for the URI that the Dog House will use for connecting to Rexster services.  If this value is not specified, it will default to @http://localhost@.  If this value is pointed at @http://localhost@, it is important to note that the Dog House will not be accessible from browsers other than the one on the local machine.  To allow browsers on remote machines to connect, consider using the IP address of the machine that Rexster is installed upon. Furthermore, in standalone mode, Rexster assumes that both servers are being served through the same base URI in the same instance of Grizzly on different ports. 
 
@@ -202,13 +204,13 @@ h2. Command Line Overrides
 When starting Rexster from the command line using:
 
 ```text
-rexster.sh
+rexster-start.sh
 ```
 
 there are several options available to override values supplied in the @rexster.xml@ file:
 
-* @webserverport@ - Overrides the @webserver-port@ configuration value.
-* @adminserverport@ - Overrides the @adminserver-port@ configuration value.
+* @rexsterport@ - Overrides the @rexster-server-port@ configuration value.
+* @doghouseport@ - Overrides the @adminserver-port@ configuration value.
 * @webroot@ - Overrides the @web-root@ configuration value.
 * @configuration@ - Supplies the @rexster.xml@ file to use for configuration.
 * @debug@ - When this flag is included on the command line, log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [Extensions].
@@ -217,17 +219,17 @@ there are several options available to override values supplied in the @rexster.
 Executing the following command:
 
 ```text
-rexster.sh -help
+rexster-start.sh -help
 ```
 
 would yield:
 
 ```text
 usage: rexster
- -adminserverport <port>    override port used for adminserver-port in rexster.xml
- -configuration <file>      use given file for rexster.xml
- -debug                     run rexster with full console logging output from jersey
- -help                      print this message
- -webroot <path>            override web-root in rexster.xml
- -webserverport <port>      override port used for webserver-port in rexster.xml
+ -configuration <file>       use given file for rexster.xml
+ -debug                      run rexster with full console logging output from jersey
+ -doghouseport <port>        override port used for doghouse-server-port in rexster.xml
+ -help                       print this message
+ -rexsterport <port>         override port used for rexster-server-port in rexster.xml
+ -webroot <path>             override web-root in rexster.xml
 ```
