@@ -1,4 +1,4 @@
-Rexster is configured through an "XML configuration file":http://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml with overriding command line options.  Configuration for Rexster consist of options for server settings like ports and caching and the list of available graphs served by Rexster with their allowed [[Extensions]].
+Rexster is configured through an "XML configuration file":http://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml with overriding [[command line|Command Line]] options.  Configuration for Rexster consist of options for server settings like ports and caching and the list of available graphs served by Rexster with their allowed [[Extensions]].
 
 h2. XML Configuration
 
@@ -198,38 +198,3 @@ The @<graph-type>@ could also be explicitly specified as:
 ```
 
 The @<graph-file>@ element contains the path to the DEX file name.
-
-h2. Command Line Overrides
-
-When starting Rexster from the command line using:
-
-```text
-rexster-start.sh
-```
-
-there are several options available to override values supplied in the @rexster.xml@ file:
-
-* @rexsterport@ - Overrides the @rexster-server-port@ configuration value.
-* @doghouseport@ - Overrides the @adminserver-port@ configuration value.
-* @webroot@ - Overrides the @web-root@ configuration value.
-* @configuration@ - Supplies the @rexster.xml@ file to use for configuration.
-* @debug@ - When this flag is included on the command line, log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [[Extensions]].
-* @help@ - When this flag is supplied on the command line, Rexster outputs a description of the command line options available.  Rexster will not start under this scenario.
-
-Executing the following command:
-
-```text
-rexster-start.sh -help
-```
-
-would yield:
-
-```text
-usage: rexster
- -configuration <file>       use given file for rexster.xml
- -debug                      run rexster with full console logging output from jersey
- -doghouseport <port>        override port used for doghouse-server-port in rexster.xml
- -help                       print this message
- -rexsterport <port>         override port used for rexster-server-port in rexster.xml
- -webroot <path>             override web-root in rexster.xml
-```
