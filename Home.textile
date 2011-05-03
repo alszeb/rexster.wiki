@@ -27,6 +27,7 @@ http://localhost:8182/tinkergraph/vertices/1
   ** [[The Benefits of Rexster]]
   ** [[Getting Started]]
   ** [[Rexster Configuration]]
+  ** [[Command Line]]
   ** [[The Dog House]]
   ** [[Basic REST API]] (*Cheat Sheet*)
 * Advanced Use
