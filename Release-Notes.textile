@@ -45,6 +45,7 @@ h3. Version 0.3 (Dog Eat Dog -- NOT OFFICIALLY RELEASED YET)
 * Removed built-in caching functions.
 * New command line "debug" option for Rexster server which will turn on all logging of the underlying Jersey/Grizzly server.
 * Remote shutdown.
+* Paging model changed in The Dog House.  There is no longer a "Move Last" button when paging through vertices and edges.
 ==<hr/>==
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-doghouse.png!
