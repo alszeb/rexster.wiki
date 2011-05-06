@@ -19,6 +19,8 @@ h2. GET Operations
 | elements | @http://base/graph/indices/index?key=k1&value=v1@ | get all elements with @k1@ property equal to @v1@ in @index@|
 | long | @http://base/graph/indices/index/count?key=k1&value=v1@ | get a count of all elements with @k1@ property equal to @v1@ in @index@|
 | strings | @http://base/graph/indices/index/keys@ | get the auto index keys of the automatic index named @index@ (@null@ means wildcard) |
+| prefixes ^1^ | @http://base/graph/prefixes@ | get the list of SailGraph prefixes |
+| prefix ^1^ | @http://base/graph/prefixes/prefix | get a specific prefix value |
 
 h2. POST Operations
 
@@ -32,6 +34,7 @@ h2. POST Operations
 | index | @http://base/graph/indices/index?class=vertex&type=manual@ | create a new manual index named @index@ |
 | index | @http://base/graph/indices/index?class=vertex&type=automatic&keys=[k1,k2]@ | create a new automatic vertex index named @index@ with keys @k1@ and @k2@ |
 | void | @http://base/graph/indices/index?key=k1&value=v1&class=vertex&id=1@ | put vertex with @id@ 1 into @index@ at @k1/v1@ |
+| void ^1^ | @http://base/graph/prefixes@ | get the list of SailGraph prefixes |
 
 h2. DELETE Operations
 
@@ -43,6 +46,9 @@ h2. DELETE Operations
 | void | @http://base/graph@ | clear the graph of all its elements and indices |
 | void | @http://base/graph/indices/index@ | drop the index named @index@ |
 | void | @http://base/graph/indices/index?key=k1&value=v1&class=vertex&id=1@ | remove the vertex 1 from @index@ at @k1/v1@ |
+| void ^1^ | @http://base/graph/prefixes/prefix@ | remove the specified prefix |
+
+^1^ Only applies to @SailGraph@ configurations.
 
 h2. Rexster Parameters
 
