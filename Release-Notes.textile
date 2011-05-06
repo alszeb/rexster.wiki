@@ -12,7 +12,7 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dogeatdog.png!
 
-h3. Version 0.3 (Dog Eat Dog -- NOT OFFICIALLY RELEASED YET)
+h3. Version 0.3 (Dog Eat Dog -- May 9, 2011)
 
 ```xml
  <dependency>
