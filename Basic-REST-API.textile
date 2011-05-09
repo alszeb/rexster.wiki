@@ -20,7 +20,7 @@ h2. GET Operations
 | long | @http://base/graph/indices/index/count?key=k1&value=v1@ | get a count of all elements with @k1@ property equal to @v1@ in @index@|
 | strings | @http://base/graph/indices/index/keys@ | get the auto index keys of the automatic index named @index@ (@null@ means wildcard) |
 | prefixes ^1^ | @http://base/graph/prefixes@ | get the list of SailGraph prefixes |
-| prefix ^1^ | @http://base/graph/prefixes/prefix | get a specific prefix value |
+| prefix ^1^ | @http://base/graph/prefixes/prefix@ | get a specific prefix value |
 
 h2. POST Operations
 
