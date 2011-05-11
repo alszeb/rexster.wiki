@@ -38,7 +38,8 @@ http://localhost:8182/tinkergraph/vertices/1
     **** [[Gremlin Extension|Using Gremlin]]
     **** "Rexster Kibbles":http://rexster-kibbles.tinkerpop.com
     **** [[Creating an Extension]]
-      ****** [[Extension Annotations]] (*Cheat Sheet*)
+    **** [[Extension Points]]
+    **** [[Extension Annotations]] (*Cheat Sheet*)
 * Conclusion
   ** [[Release Notes]]
   ** [[Acknowledgments]]
