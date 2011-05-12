@@ -1,4 +1,4 @@
-[[http://www.psychologytoday.com/files/u162/dog_and_rainbow.png|width=250px]]
+[[http://www.wpclipart.com/animals/dogs/cartoon_dogs/cartoon_dogs_6/cartoon_dog_T.png|width=100px]]
 
 This section will demonstrate how to create an Extension for Rexster. Lets start by creating a @PingExtension@ and then modify it over the course of the documentation.  The code for the @PingExtension@ can be found in the Extension samples within "Rexster Kibbles":http://rexster-kibbles.tinkerpop.com.
 
