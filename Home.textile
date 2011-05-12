@@ -40,7 +40,7 @@ http://localhost:8182/tinkergraph/vertices/1
     *** [[Extension Naming]]
     *** [[Extension Points]]
     *** [[Extension Configuration]]
-    *** Extension Parameters
+    *** [[Extension Parameters]]
     *** Extension Response
     *** Extension Documentation
     *** [[Extension Annotations]] (*Cheat Sheet*)
