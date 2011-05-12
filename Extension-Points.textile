@@ -5,6 +5,31 @@ Extension points refer to the places from which Rexster can be extended and are 
 | EDGE | @http://{base}/{graph}/edges/{id]@ |
 | VERTEX | @http://{base}/{graph}/vertices/{id}@ |
 
+By default, the @@ExtensionDefinition@ assumes that the @ExtensionResponse@ will return an entity of type @application/json@.  To override that value, simply supply the revised mime-type to the @produces@ parameter, as in:
+
+```java
+@ExtensionDefinition(extensionPoint = ExtensionPoint.VERTEX, produces = MediaType.APPLICATION_XML)
+public ExtensionResponse doVertexToXml(@RexsterContext Vertex vertex) {
+    String xml = "<vertex><id>" + vertex.getId().toString() + "</id></vertex>";
+    return new ExtensionResponse(Response.ok(xml).build());
+}
+```
+
+The code above is taken from the @ProducesXmlExtension@ in the "Sample Kibbles":https://github.com/tinkerpop/rexster-kibbles/tree/master/sample-kibbles project.
+
+When the extension method produces JSON, Rexster tries to add some standard attributes to the response.  It will look to add the @version@ and @queryTime@ as in:
+
+```javascript
+{
+  "some-key":"some-value",
+  "other-key":"other-value",
+  "version":"0.3-SNAPSHOT",
+  "queryTime":24.940088
+}
+```
+
+To override this default behavior, Rexster can be instructed to not add these values to JSON responses by setting the @tryIncludeRexsterAttributes@ on the @ExtensionDefinition@ to @false@.  As stated earlier, this value is @true@ by default.  In the event that the @produces@ value is set to something other than @application/json@, Rexster will behave as though the value of @tryIncludeRexsterAttributes@ is @false@.
+
 h1. Types of Extensions
 
 There are multiple types of extensions.  The type of extension is driven by a combination of the settings in the @ExtensionDefinition@.  
