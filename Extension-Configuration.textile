@@ -1,3 +1,6 @@
+[[http://www.wpclipart.com/animals/dogs/cartoon_dogs/cartoon_dogs_6/cartoon_dog_T.png|width=100px]]
+
+
 There are several aspects of configuration that apply to extensions.  One aspect is the configuration of which extensions apply to which graphs.  That aspect of configuration is described in the [Rexster Configuration] section.  The other aspect of configuration is the ability to pass static configuration parameters to an extension.  One set of configuration parameters can be supplied per extension, per graph.  It is this second aspect of configuration that is defined within this section.
 
 Configuration of an extension is supplied within the @<configuration>@ component of a specific @<extension>@.  The following is the configuration for the @MapConfigurationExtension@ from the "Sample Kibbles":https://github.com/tinkerpop/rexster-kibbles/tree/master/sample-kibbles project:
