@@ -1,9 +1,9 @@
 Extension points refer to the places from which Rexster can be extended and are defined by the @@ExtensionDefinition@ annotation which has an @extensionPoint@ parameter.  This parameter must be defined on any method to be exposed as an extension on Rexster.  The value of the @extensionPoint@ parameter is a selection from the @ExtensionPoint@ enumeration.  The following extension point options are available:
 
 |_. extension point |_. uri extends from |
-| GRAPH | @http://base/{graph}@ |
-| EDGE | @http://base/graph/edges/{id]@ |
-| VERTEX | @http://base/graph/vertices/{id}@ |
+| GRAPH | @http://{base}/{graph}@ |
+| EDGE | @http://{base}/{graph}/edges/{id]@ |
+| VERTEX | @http://{base}/{graph}/vertices/{id}@ |
 
 h1. Root Extensions
 
