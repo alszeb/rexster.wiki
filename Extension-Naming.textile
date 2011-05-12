@@ -1,3 +1,5 @@
+[[http://www.wpclipart.com/animals/dogs/cartoon_dogs/cartoon_dogs_6/cartoon_dog_T.png|width=100px]]
+
 Extension naming plays an important role in how the extension is exposed within Rexster.  Extension names are defined through the @ExtensionNaming@ annotation which applies to a class.  The annotation takes two parameters: the @namespace@ and @name@.  Consider the following example:
 
 ```java
