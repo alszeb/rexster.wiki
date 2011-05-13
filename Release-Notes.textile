@@ -23,6 +23,7 @@ h3. Version 0.4 (McGruff - NOT OFFICIALLY RELEASED YET)
 * Failed vertex POST now returns a "not found" status if the identifier cannot be found in the graph
 * Raw JSON can be POSTed for vertices and edges.
 * Extension can now contain a hyphen in the extension name and namespace.
+* POSTing raw JSON and form data is now supported on the Indices Resource.
 
 ==<hr/>==
 
