@@ -20,8 +20,8 @@ h3. Version 0.4 (McGruff - NOT OFFICIALLY RELEASED YET)
 </dependency>
 ```
 
-* Failed vertex POST now returns a "not found" status if the identifier cannot be found in the graph. (#92)
-* Raw JSON can be POSTed for vertices and edges. (#90)
+* Failed vertex POST now returns a "not found" status if the identifier cannot be found in the graph
+* Raw JSON can be POSTed for vertices and edges.
 
 ==<hr/>==
 
