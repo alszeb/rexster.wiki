@@ -10,7 +10,7 @@ http://localhost:8182/tinkergraph/vertices/1
 
 ```javascript
 {
-  "version":"0.1",
+  "version":"0.3",
   "results": {
     "_type":"vertex",
     "_id":"1",
