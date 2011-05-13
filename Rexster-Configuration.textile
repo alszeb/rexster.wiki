@@ -1,6 +1,6 @@
 Rexster is configured through an "XML configuration file":http://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml with overriding [[command line|Command Line]] options.  Configuration for Rexster consist of options for server settings like ports and caching and the list of available graphs served by Rexster with their allowed [[Extensions]].
 
-h2. XML Configuration
+h1. XML Configuration
 
 The XML configuration file has a basic structure as follows:
 
@@ -57,7 +57,7 @@ The @<graphs>@ element will contain any number of @<graph>@ configurations.  Eac
 
 The following sections define the common settings for each available graph type:
 
-h3. TinkerGraph
+h2. TinkerGraph
 
 A "TinkerGraph":http://wiki.github.com/tinkerpop/gremlin/tinkergraph would be configured as follows:
 
@@ -78,7 +78,7 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-file>@ element contains the path to a GraphML file.
 
-h3. Neo4j
+h2. Neo4j
 
 A "Neo4j":http://neo4j.org/ graph would be configured as follows:
 
@@ -111,11 +111,11 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<properties>@ element contains neo4j specific configuration values.  Any entries placed here will be converted to name/value pairs to be passed into neo4j for its configuration.  Set any properties here as would have been done in a neo4j.properties file.
 
-h3. Sail
+h2. Sail
 
 There are several "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html configurations available: Memory Store and Native Store.
 
-h4. Memory Store
+h3. Memory Store
 
 ```xml
 <graph>
@@ -134,7 +134,7 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-file>@ element is the data file containing the Sail data which will be loaded to Rexster .  This value may be empty for the MemoryStoreSailGraph implementation only.
 
-h4. Native Store Sail Graph
+h3. Native Store Sail Graph
 
 ```xml
 <graph>
@@ -153,7 +153,7 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-file>@ element is location of the directory containing the Sail data which will be loaded to Rexster .  This value is a required element of configuration.
 
-h3. OrientDB
+h2. OrientDB
 
 An "OrientDB":http://www.orientechnologies.com/ graph would be configured as follows:
 
@@ -178,7 +178,7 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-file>@ element is the URL to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
 
-h3. DEX
+h2. DEX
 
 A "DEX":http://www.sparsity-technologies.com/dex graph would be configured as follows:
 
