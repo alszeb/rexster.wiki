@@ -1,3 +1,5 @@
+[[http://www.wpclipart.com/animals/dogs/cartoon_dogs/cartoon_dogs_6/cartoon_dog_T.png|width=100px]]
+
 Rexster helps provide API documentation to users of the extension in two ways.  First, Rexster will show what extensions are properly configured and available from a particular URI as well as how to access them.  Second, Rexster can display API documentation for a specific service as part of error message generation.
 
 h1. Hypermedia
