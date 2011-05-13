@@ -11,7 +11,7 @@ Rexster supports the following data types:
 * Map
 * Array
 
-h2. Getting Results with Data Types
+h1. Getting Results with Data Types
 
 Getting results with data types attached is accomplished through the @showTypes@ parameter.  This value is set to @false@ by default, but when set to @true@ will wrap property results in a JSON object construct showing data type and the value.
 
@@ -37,7 +37,7 @@ http://localhost:8182/gratefulgraph/vertices/337?showTypes=true
 }
 ```
 
-h2. Set Properties With Data Types
+h1. Set Properties With Data Types
 
 By default, properties set on the URI are stored as strings.  Even values that could be coerced to a different data type will be stored as a string.  
 
@@ -51,7 +51,7 @@ Both properties, @keyinteger@ and @keystring@ will be stored as strings even tho
 http://localhost:8182/gratefulgraph/vertices/337?keyinteger=(integer,123)&keystring=xyz
 ```
 
-h3. Primitive Data Types
+h2. Primitive Data Types
 
 All values set without a data type will be defaulted to strings.  If a data type is set and it does not match one of the allowable types, Rexster will assume a string value.  If a data type is set and the value itself cannot be coerced to that type, Rexster will assume a string.
 
@@ -79,7 +79,7 @@ A double may be specified using @double@ or @d@ as the data type.
 http://localhost:8182/gratefulgraph/vertices/337?x=(double,123)&y=(d,123)
 ```
 
-h3. List Data Type
+h2. List Data Type
 
 A list will store an array of objects.  The objects may be all of the same data type or a mixture of different data types.  Lists are defined on the URI using the @list@ keyword and is followed by a parentheses enclosed, comma separated list of values.  The values are defined in the same way that primitives are defined using the @(type,value)@.
 
@@ -91,7 +91,7 @@ http://localhost:8182/gratefulgraph/vertices/337?keylist=(list,((i,100),(i,200),
 http://localhost:8182/gratefulgraph/vertices/337?keylist=(list,((i,100),200,(d,300.5)))
 ```
 
-h3. Map Data Type
+h2. Map Data Type
 
 A map allows the storing of a key-value pair set within a property.  Maps are defined on the URI using the @map@ keyword and is followed by a key-value pair.  The key is the name of the property on the map and the value is a @(type,value)@ setting.
 
@@ -99,7 +99,7 @@ A map allows the storing of a key-value pair set within a property.  Maps are de
 http://localhost:8182/gratefulgraph/vertices/337?keymap=(map,(propertya=(i,123),propertyb=(d,321.5)))
 ```
 
-h3. Embedded Lists and Maps
+h2. Embedded Lists and Maps
 
 Maps and lists can embed other maps and lists within them to virtually any depth required.
 
