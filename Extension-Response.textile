@@ -16,6 +16,20 @@ h1. error
 
 The @error@ method of the @ExtensionResponse@ will build a response with an error status code.  There are a number of overloads for this method that offer numerous way to construct the object with different return values and error codes.
 
+For example, the following code snippet tries to validate a parameter, called @reply@, from the URI query string:
+
+```java
+if (reply == null || reply.isEmpty()) {
+    ExtensionMethod extMethod = context.getExtensionMethod();
+    return ExtensionResponse.error(
+        "the reply parameter cannot be empty",
+        null,
+        Response.Status.BAD_REQUEST.getStatusCode(),
+        null,
+        generateErrorJson(extMethod.getExtensionApiAsJson()));
+}
+```
+
 h1. noContent
 
 The @noContent@ method of the @ExtensionResponse@ will construct a response with a 204 status code.
