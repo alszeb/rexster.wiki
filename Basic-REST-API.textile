@@ -2,7 +2,7 @@
 
 This cheat sheet provides a review of the RESTful API for Rexster. Note that beyond the query parameters provided in the table below, the standard Rexster parameters @rexster.offset.start@, @rexster.offset.end@, @rexster.returnKeys@ and @rexster.showTypes@ also work in cases where it makes sense. The @graph@ is the unique name of a graph configured within Rexster. Finally @base@ is the base of the URI and, when running locally, is generally @localhost:8182@.
 
-h2. GET Operations
+h1. GET Operations
 
 |_. returns |_. uri |_. description |
 | graphs | @http://base@ | get all the graphs |
@@ -22,7 +22,7 @@ h2. GET Operations
 | prefixes ^1^ | @http://base/graph/prefixes@ | get the list of SailGraph prefixes |
 | prefix ^1^ | @http://base/graph/prefixes/prefix@ | get a specific prefix value |
 
-h2. POST Operations
+h1. POST Operations
 
 |_. returns |_. uri |_. description |
 | vertex | @http://base/graph/vertices@ | create a vertex with no specified identifier |
@@ -36,7 +36,7 @@ h2. POST Operations
 | void | @http://base/graph/indices/index?key=k1&value=v1&class=vertex&id=1@ | put vertex with @id@ 1 into @index@ at @k1/v1@ |
 | void ^1^ | @http://base/graph/prefixes@ | get the list of SailGraph prefixes |
 
-h2. DELETE Operations
+h1. DELETE Operations
 
 |_. returns |_. uri |_. description |
 | void | @http://base/graph/vertices/1@ | remove vertex @1@ |
@@ -50,7 +50,7 @@ h2. DELETE Operations
 
 ^1^ Only applies to @SailGraph@ configurations.
 
-h2. Rexster Parameters
+h1. Rexster Parameters
 
 * @rexster.offset.start@ - Expects a numeric value that represents the start point for returning a set of records and is used in conjunction with @rexster.offset.end@ to allow for paging of results.  If used without a valid @rexster.offset.end@ parameter specified, Rexster will return all remaining records in the set.    
 * @rexster.offset.end@ - Expects a numeric value that represents the end point for returning a set of records and is used in conjunction with @rexster.offset.start@ to allow for paging of results.  If used without a valid @rexster.offset.start@ parameter specified, Rexster will assume the start value to be zero.
