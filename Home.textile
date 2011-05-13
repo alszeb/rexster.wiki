@@ -41,7 +41,7 @@ http://localhost:8182/tinkergraph/vertices/1
     *** [[Extension Points]]
     *** [[Extension Configuration]]
     *** [[Extension Parameters]]
-    *** Extension Response
+    *** [[Extension Response]]
     *** Extension Documentation
     *** [[Extension Annotations]] (*Cheat Sheet*)
   ** TinkerPop Extensions
