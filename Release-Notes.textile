@@ -10,6 +10,21 @@ All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2
 
 ==<hr/>==
 
+h3. Version 0.4 (McGruff - NOT OFFICIALLY RELEASED YET)
+
+```xml
+ <dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>rexster</artifactId>
+  <version>0.4-SNAPSHOT</version>
+</dependency>
+```
+
+* Failed vertex POST now returns a "not found" status if the identifier cannot be found in the graph. (#92)
+* Raw JSON can be POSTed for vertices and edges. (#90)
+
+==<hr/>==
+
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dogeatdog.png!
 
 h3. Version 0.3 (Dog Eat Dog -- May 8, 2011)
