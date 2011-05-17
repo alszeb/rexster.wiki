@@ -12,7 +12,7 @@ public class PingExtension extends AbstractRexsterExtension {
     public ExtensionResponse evaluatePing(@RexsterContext RexsterResourceContext context,
                                           @RexsterContext Graph graph) {
         Map<String, String> map = new HashMap<String, String>();
-        map.put("ping", reply);
+        map.put("ping", "pong");
         return ExtensionResponse.ok(map);
     }
 }
