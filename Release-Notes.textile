@@ -25,6 +25,7 @@ h3. Version 0.4 (McGruff - NOT OFFICIALLY RELEASED YET)
 * Extension can now contain a hyphen in the extension name and namespace.
 * POSTing raw JSON and form data is now supported on the Indices Resource.
 * Gremlin scripts that return a null value return a null as a result in the JSON.
+* Non-configured extensions do not appear in JSON for graphs, vertices, and edges.
 
 ==<hr/>==
 
