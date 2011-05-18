@@ -36,6 +36,7 @@ http://localhost:8182/tinkergraph/vertices/1
   ** "Using RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementation (distributed through "Blueprints":http://blueprints.tinkerpop.com)
   ** [[Extensions]]
     *** [[Creating an Extension]]
+      **** [[Extensions with Gremlin]]
     *** [[Deploying an Extension]]
     *** [[Extension Naming]]
     *** [[Extension Points]]
