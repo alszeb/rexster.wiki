@@ -12,6 +12,7 @@ By default, the @@ExtensionDefinition@ assumes that the @ExtensionResponse@ will
 
 ```java
 @ExtensionDefinition(extensionPoint = ExtensionPoint.VERTEX, produces = MediaType.APPLICATION_XML)
+@ExtensionDescriptor(description = "Turn a vertex into XML")
 public ExtensionResponse doVertexToXml(@RexsterContext Vertex vertex) {
     String xml = "<vertex><id>" + vertex.getId().toString() + "</id></vertex>";
     return new ExtensionResponse(Response.ok(xml).build());
@@ -53,6 +54,7 @@ public class SimpleRootExtension extends AbstractRexsterExtension {
     public static final String EXTENSION_NAMESPACE = "tp";
 
     @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH)
+    @ExtensionDescriptor(description = "Do something on graph")
     public ExtensionResponse doWorkOnGraph(@RexsterContext Graph graph) {
         return toStringIt(graph);
     }
@@ -75,11 +77,13 @@ public class SimpleRootExtension extends AbstractRexsterExtension {
     public static final String EXTENSION_NAMESPACE = "tp";
 
     @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH)
+    @ExtensionDescriptor(description = "Do something on the graph")
     public ExtensionResponse doWorkOnGraph(@RexsterContext Graph graph) {
         return toStringIt(graph);
     }
 
     @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH)
+    @ExtensionDescriptor(description = "Do some more stuff on the graph")
     public ExtensionResponse doWorkSomeNonsenseWorkOnGraph(@RexsterContext Graph graph) {
         // DON'T INCLUDE TWO METHODS THAT EXTEND FROM THE SAME EXTENSIONPOINT
         // UNLESS SPECIFYING A PATH EXTENSION (described below)
@@ -101,11 +105,13 @@ public class SimplePathExtension extends AbstractRexsterExtension {
     public static final String EXTENSION_NAMESPACE = "tp";
 
     @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH, path = "some-work")
+    @ExtensionDescriptor(description = "Do something on the graph")
     public ExtensionResponse doSomeWorkOnGraph(@RexsterContext Graph graph) {
         return toStringIt(graph, "some");
     }
 
     @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH, path = "other-work")
+    @ExtensionDescriptor(description = "Do more stuff on the graph")
     public ExtensionResponse doOtherWorkOnGraph(@RexsterContext Graph graph){
         return toStringIt(graph, "other");
     }
