@@ -43,6 +43,7 @@ Consider this snippet from the @PingExtension@ in the "Sample Kibbles":https://g
 
 ```java
 @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH)
+@ExtensionDescriptor(description = "Ping me.")
 public ExtensionResponse evaluatePing(@RexsterContext RexsterResourceContext context,
                                       @RexsterContext Graph graph,
                                       @ExtensionRequestParameter(name="reply", description="a value to reply with") String reply) {
