@@ -27,6 +27,7 @@ h3. Version 0.4 (McGruff - NOT OFFICIALLY RELEASED YET)
 * Gremlin scripts that return a null value return a null as a result in the JSON.
 * Non-configured extensions do not appear in JSON for graphs, vertices, and edges.
 * @@ExtensionDescriptor@ is not required for an extension to work within Rexster.
+* Support for @RexsterGraph@ configuration within @rexster.xml@.
 
 ==<hr/>==
 
