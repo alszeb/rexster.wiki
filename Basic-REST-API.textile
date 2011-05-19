@@ -26,10 +26,10 @@ h1. POST Operations
 
 |_. returns |_. uri |_. description |
 | vertex | @http://base/graph/vertices@ | create a vertex with no specified identifier |
-| vertex | @http://base/graph/vertices/1@ | create a vertex with  id @1@ |
-| vertex | @http://base/graph/vertices/1?k1=v1&k2=v2@ | create a vertex with  id @1@ and the provided properties (or update vertex properties if vertex already exists). |
+| vertex | @http://base/graph/vertices/1@ | create a vertex with  id @1@ ^2^ |
+| vertex | @http://base/graph/vertices/1?k1=v1&k2=v2@ | create a vertex with  id @1@ and the provided properties (or update vertex properties if vertex already exists). ^2^ |
 | edge | @http://base/graph/edges?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with no specified identifier from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
-| edge | @http://base/graph/edges/3?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with id @3@ from vertex @1@ to vertex @2@ labeled "friend" with provided properties. |
+| edge | @http://base/graph/edges/3?_outV=1&_label=friend&_inV=2&k1=k2@ | create an out edge with id @3@ from vertex @1@ to vertex @2@ labeled "friend" with provided properties. ^2^ |
 | edge | @http://base/graph/edges/3?k1=k2@ | update the properties of the edge with id @3@ |
 | index | @http://base/graph/indices/index?class=vertex&type=manual@ | create a new manual index named @index@ |
 | index | @http://base/graph/indices/index?class=vertex&type=automatic&keys=[k1,k2]@ | create a new automatic vertex index named @index@ with keys @k1@ and @k2@ |
@@ -49,6 +49,7 @@ h1. DELETE Operations
 | void ^1^ | @http://base/graph/prefixes/prefix@ | remove the specified prefix |
 
 ^1^ Only applies to @SailGraph@ configurations.
+^2^ Underlying graph database implementations must support the ability to assign the edge/vertex identifier.  In cases where the graph database does not support the identifier (ie. Neo4j), the identifier supplied with be ignored and the graph assigned identifier will be returned in the JSON after successful graph element creation.
 
 h1. Rexster Parameters
 
