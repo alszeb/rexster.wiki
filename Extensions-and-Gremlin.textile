@@ -45,4 +45,10 @@ public class GremlinBasedExtension extends AbstractRexsterExtension {
 }
 ```
 
-*NOTE* Like all extensions, don't forget to add the extension's full class name to you @src/resources/META-INF/services/com.tinkerpop.rexster.extension.RexsterExtension@.
+*NOTE* Like all extensions, don't forget to add the extension's full class name to your
+
+```text
+src/resources/META-INF/services/com.tinkerpop.rexster.extension.RexsterExtension
+```
+
+Please see [[Deploying an Extension]] for more details
