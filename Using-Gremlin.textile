@@ -151,6 +151,8 @@ The returned JSON is provided below.
       "parameters":{
          "rexster.showTypes":"displays the properties of the elements with their native data type (default is false)",
          "rexster.returnKeys":"the element property keys to return (default is to return all element properties)",
+         "rexster.offset.start":"start index for a paged set of data to be returned",
+         "rexster.offset.end":"end index for a paged set of data to be returned",
          "script":"the Gremlin script to be evaluated"
       }
    },
