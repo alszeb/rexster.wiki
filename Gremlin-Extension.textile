@@ -148,39 +148,17 @@ h2. The Return Keys Parameter
 Finally, @rexster.returnKeys@ allows one to specify how to construct a JSON object representation of a returned @Element@ (i.e. @Vertex@ or @Edge@). All elements are returned as JSON objects with the properties identified by the @rexster.returnKeys@ array being what is included in the JSON representation. The wildcard @*@ denotes to return all properties of the element.
 
 ```text
-http://localhost:8182/gratefulgraph/tp/gremlin?script=g.idx%28T.v%29[[name:%27STANDING%20ON%20THE%20MOON%27]]
+http://localhost:8182/tinkergraph/tp/gremlin?script=g.idx(%22vertices%22)[[name:%22marko%22]]&rexster.returnKeys=[age]
 ```
 
 ```javascript
 {
-  "results":[{
-    "_type":"vertex",
-    "_id":"92",
-    "name":"STANDING ON THE MOON",
-    "song_type":"original",
-    "performances":75,
-    "type":"song"}
+  "results":[
+    {"_id":"1","_type":"vertex","age":29}
   ],
-  "queryTime":16.916992,
   "success":true,
-  "version":"0.1"
-}
-```
-
-```text
-http://localhost:8182/gratefulgraph/tp/gremlin?script=g.idx%28T.v%29[[name:%27STANDING%20ON%20THE%20MOON%27]]&rexster.returnKeys=[name,performances]
-```
-
-```javascript
-{
-  "results":[{
-    "_type":"vertex",
-    "name":"STANDING ON THE MOON",
-    "performances":75}
-  ],
-  "queryTime":20.205824,
-  "success":true,
-  "version":"0.1"
+  "version":"0.4-SNAPSHOT",
+  "queryTime":7.547388
 }
 ```
 
