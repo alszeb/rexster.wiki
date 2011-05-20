@@ -28,6 +28,7 @@ h3. Version 0.4 (McGruff - NOT OFFICIALLY RELEASED YET)
 * Non-configured extensions do not appear in JSON for graphs, vertices, and edges.
 * @@ExtensionDescriptor@ is not required for an extension to work within Rexster.
 * Support for @RexsterGraph@ configuration within @rexster.xml@.
+* The @returnKeys@ parameter now works consistently across Rexster to only accept an array of keys as a value.
 
 ==<hr/>==
 
