@@ -149,8 +149,8 @@ The returned JSON is provided below.
    "api":{
       "description":"evaluate an ad-hoc Gremlin script",
       "parameters":{
-         "showTypes":"displays the properties of the elements with their native data type (default is false)",
-         "returnKeys":"the element property keys to return (default is to return all element properties)",
+         "rexster.showTypes":"displays the properties of the elements with their native data type (default is false)",
+         "rexster.returnKeys":"the element property keys to return (default is to return all element properties)",
          "script":"the Gremlin script to be evaluated"
       }
    },
