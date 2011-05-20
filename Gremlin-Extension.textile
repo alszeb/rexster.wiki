@@ -96,6 +96,25 @@ The Gremlin Extension does not require any specific configuration beyond includi
 </graph>
 ```
 
+h1. Example Gremlin Script in URI	 	
+	 	
+Here is a simple ad-hoc query as an example of how Gremlin can be a useful Rexster service. Get the the vertex with @name@ "marko".	 	
+	 	
+```text	 	
+http://localhost:8182/tinkergraph/tp/gremlin?script=g.idx(%22vertices%22)[[name:%22marko%22]]	 	
+```
+	 	
+```javascript
+{
+  "results":[
+    {"_id":"1","_type":"vertex","name":"marko","age":29}
+  ],
+  "success":true,
+  "version":"0.4-SNAPSHOT",
+  "queryTime":16.409712
+}	
+```
+
 h1. Gremlin Extension API
 
 To see the full API of the @GremlinExtension@ service, simply call the service without any query parameters.
