@@ -160,7 +160,7 @@ The returned JSON is provided below.
 
 h2. The Return Keys Parameter
 
-Finally, @returnKeys@ allows one to specify how to construct a JSON object representation of a returned @Element@ (i.e. @Vertex@ or @Edge@). All elements are returned as JSON objects with the properties identified by the @returnKeys@ array being what is included in the JSON representation. The wildcard @*@ denotes to return all properties of the element.
+Finally, @rexster.returnKeys@ allows one to specify how to construct a JSON object representation of a returned @Element@ (i.e. @Vertex@ or @Edge@). All elements are returned as JSON objects with the properties identified by the @rexster.returnKeys@ array being what is included in the JSON representation. The wildcard @*@ denotes to return all properties of the element.
 
 ```text
 http://localhost:8182/gratefulgraph/tp/gremlin?script=g.idx%28T.v%29[[name:%27STANDING%20ON%20THE%20MOON%27]]
@@ -183,7 +183,7 @@ http://localhost:8182/gratefulgraph/tp/gremlin?script=g.idx%28T.v%29[[name:%27ST
 ```
 
 ```text
-http://localhost:8182/gratefulgraph/tp/gremlin?script=g.idx%28T.v%29[[name:%27STANDING%20ON%20THE%20MOON%27]]&returnKeys=[name,performances]
+http://localhost:8182/gratefulgraph/tp/gremlin?script=g.idx%28T.v%29[[name:%27STANDING%20ON%20THE%20MOON%27]]&rexster.returnKeys=[name,performances]
 ```
 
 ```javascript
