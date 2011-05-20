@@ -79,42 +79,6 @@ Rexster will respond with:
 }
 ```
 
-h1. Example Gremlin Script in URI
-
-Here is a simple ad-hoc query as an example of how Gremlin can be a useful Rexster service. Get the the vertex with @name@ Dark Star.
-
-```text
-http://localhost:8182/gratefulgraph/tp/gremlin?script=g.idx%28T.v%29[[name:%27DARK%20STAR%27]]
-```
-
-```javascript
-{
-  "results": [{
-    "_type":"vertex",
-    "_id":"89",
-    "name":"DARK STAR",
-    "song_type":"original",
-    "performances":219,
-    "type":"song"}
-  ],
-  "queryTime":6.753024,
-  "success":true,
-  "version":"0.1"
-}
-```
-
-The following script will determine the names of all the songs that follow "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29. In non-URI converted syntax, the Gremlin code in Rexster looks as such.
-
-```text
-http://localhost:8182/gratefulgraph/tp/gremlin?script=g.idx%28T.v%29[[name:%27DARK%20STAR%27]].outE%28%29[[label:%27followed_by%27]].inV.name
-```
-
-The Gremlin specific code is defined by the value of the @script@ query parameter. In isolation:
-
-```text
-g.idx(T.v)[[name:'DARK STAR']].outE().inV.name
-```
-
 h1. Configuration
 
 The Gremlin Extension does not require any specific configuration beyond including it in the @<allows>@ section of the @<extensions>@ element of @rexster.xml@.  The Gremlin Extension is in the TinkerPop namespace called @tp@ and its name is @gremlin@.  Therefore, the configuration would look something like this:
