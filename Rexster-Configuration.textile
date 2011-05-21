@@ -207,6 +207,7 @@ A "RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementa
 <graph>
   <graph-name>remotetinkergraph</graph-name>
   <graph-type>rexstergraph</graph-type>
+  <graph-buffer-size>100</graph-buffer-size>
   <graph-file>http://remoterexsterserver:8182/tinkergraph</graph-file>
   <extensions>...</extensions>
 </graph>
@@ -219,3 +220,5 @@ The @<graph-type>@ could also be explicitly specified as:
 ```
 
 The @<graph-file>@ element contains the URI to the specific graph hosted within the remote Rexster instance.
+
+The @<graph-buffer-size>@ element defines the buffer size property for the @RexsterGraph@.
