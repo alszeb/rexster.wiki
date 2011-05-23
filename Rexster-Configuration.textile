@@ -16,7 +16,7 @@ The XML configuration file has a basic structure as follows:
   <character-set>UTF-8</character-set>
   <web-server-configuration>
     <com.sun.jersey.config.property.packages>com.tinkerpop.rexster</com.sun.jersey.config.property.packages>
-    <com.sun.jersey.spi.container.ContainerResponseFilters>com.tinkerpop.rexster.CharsetResponseFilter</com.sun.jersey.spi.container.ContainerResponseFilters>
+    <com.sun.jersey.spi.container.ContainerResponseFilters>com.tinkerpop.rexster.HeaderResponseFilter</com.sun.jersey.spi.container.ContainerResponseFilters>
   </web-server-configuration>
   <graphs>
     <graph>
