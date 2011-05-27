@@ -17,6 +17,19 @@ rexster-start.sh
 http://localhost:8183
 ```
 
+It is important to remember that if you intend to host The Dog House somewhere besides @http://localhost@, you must change the @<base-uri>@ element in @rexster.xml@.  Therefore, if you intend to host at @http://my.favoritegraph.com:8183@ then be sure to change @rexster.xml@ as follows:
+
+```xml
+<rexster>
+  <rexster-server-port>8182</rexster-server-port>
+  <doghouse-server-port>8183</doghouse-server-port>
+  <base-uri>http://my.favoritegraph.com</base-uri>
+  <web-root>public</web-root>
+  <character-set>UTF-8</character-set>
+  ...
+</rexster>
+```
+
 h1. Vertex and Edge Browser
 
 The Vertex and Edge Browser lists the graphs that are configured within Rexster.  Rexster will only shows those graphs which are marked as enabled within the configuration.  Selecting a graph yields the opportunity to browse vertices or edges.  A pager at the top and bottom of the browse panel listing vertices or edges allows one to cycle through the listing and the multi-cornered arrow button within each drills through to a detailed view of that element.  From there it is possible to see other graph elements associated with the one selected.
