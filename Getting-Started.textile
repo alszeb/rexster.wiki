@@ -58,7 +58,7 @@ and the result will look like:
 ```js
 {
   "version":"0.3-SNAPSHOT",
-  "name":"gratefulgraph",
+  "name":"tinkergraph",
   "graph":"tinkergraph[vertices:809 edges:8049]",
   "read_only":false,
   "type":"com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph",
