@@ -49,7 +49,7 @@ http://localhost:8182/tinkergraph/vertices/1
     *** [[Gremlin Extension]]
     *** "Rexster Kibbles":http://rexster-kibbles.tinkerpop.com
 * Conclusion
-  ** "Sample Client Access":https://github.com/martinhbramwell/Rexster-Stuff
+  ** "Sample REST Client Access":https://github.com/martinhbramwell/Rexster-Stuff
   ** [[Release Notes]]
   ** [[Acknowledgments]]
 
