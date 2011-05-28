@@ -30,6 +30,7 @@ h3. Version 0.4 (McGruff - NOT OFFICIALLY RELEASED YET)
 * Support for @RexsterGraph@ configuration within @rexster.xml@.
 * The @returnKeys@ parameter now works consistently across Rexster to only accept an array of keys as a value.
 * POST of form data to extensions.
+* POST to @prefixes@ resource works consistently now supporting form data, JSON and query string parameters.
 
 ==<hr/>==
 
