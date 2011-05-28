@@ -36,6 +36,8 @@ h1. POST Operations
 | void | @http://base/graph/indices/index?key=k1&value=v1&class=vertex&id=1@ | put vertex with @id@ 1 into @index@ at @k1/v1@ |
 | void ^1^ | @http://base/graph/prefixes@ | get the list of SailGraph prefixes |
 
+In all cases, parameters may be POSTed on the query string, as form data or as [[raw JSON|Mapping a URI to JSON]].
+
 h1. DELETE Operations
 
 |_. returns |_. uri |_. description |
