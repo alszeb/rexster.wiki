@@ -4,18 +4,6 @@ Deploying an extension is not difficult.  To demonstrate the process involved, w
 
 After building Sample Kibbles with Maven (@mvn clean install@), copy the @sample-kibbles-*.jar@ file (where @*@ refers to the version of kibbles you are building) to the @REXSTER_HOME/ext@ directory.  
 
-Rexster uses @ServiceLoader@ to expose available extensions.  Therefore it is necessary to edit the @com.tinkerpop.rexster.extension.RexsterExtension@ file in @META-INF/services@ to include the extensions to be exposed.  In the case of the Sample Kibbles, the following entries should be added:
-
-```text
-com.tinkerpop.rexster.kibbles.sample.MapConfigurationExtension
-com.tinkerpop.rexster.kibbles.sample.PingExtension
-com.tinkerpop.rexster.kibbles.sample.ProducesXmlExtension
-com.tinkerpop.rexster.kibbles.sample.SimplePathExtension
-com.tinkerpop.rexster.kibbles.sample.SimpleRootExtension
-```
-
-Please note that if you have a default configuration of Rexster you will find that the @GremlinExtension@ already exists as an entry in this file.  The @GremlinExtension@ is not packaged as a separate component.  It is included with the standard Rexster package.
-
 The next step is to [[configure|Rexster Configuration]] the extensions within @rexster.xml@. For purposes of this example, we will expose the sample extensions on the @tinkergraph@ sample graph.  The @namespace@ for the samples is @tp-sample@.  Therefore @rexster.xml@ should be modified in the following manner:
 
 ```xml
