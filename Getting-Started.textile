@@ -2,6 +2,16 @@
 
 The Rexster distribution comes with a "Grateful Dead dataset":https://github.com/tinkerpop/gremlin/wiki/Defining-a-More-Complex-Property-Graph. The raw data is located "here":https://github.com/tinkerpop/rexster/raw/master/data/graph-example-2.xml. This section will describe the basics of loading up the Rexster web server and accessing some basic services.
 
+h1. Building and Installing Rexster
+
+There are two ways to start working with Rexster: building the latest from source or "downloading":https://github.com/tinkerpop/rexster/downloads a pre-built version.  Building Rexster from the latest source code, assumes that you have "Git":http://git-scm.com/ installed and "Maven":http://maven.apache.org/ and can be accomplished with the following commands:
+
+```text
+git clone https://github.com/tinkerpop/rexster.git
+cd rexster
+mvn clean install
+```
+
 h1. Starting the Rexster Web Server
 
 There is a shell script called @rexster-start.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware that the @rexster.xml@ file is provided with Rexster (see "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml). It is possible to make use of different properties through a different XML file by calling:
