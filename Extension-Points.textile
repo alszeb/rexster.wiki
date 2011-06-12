@@ -34,6 +34,14 @@ When the extension method produces JSON, Rexster tries to add some standard attr
 
 To override this default behavior, Rexster can be instructed to not add these values to JSON responses by setting the @tryIncludeRexsterAttributes@ on the @ExtensionDefinition@ to @false@.  As stated earlier, this value is @true@ by default.  In the event that the @produces@ value is set to something other than @application/json@, Rexster will behave as though the value of @tryIncludeRexsterAttributes@ is @false@.
 
+The @ExtensionDefinition@ provides control over the HTTP method on the request that it will respond to through the @method@ parameter:
+
+```java
+@ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH, method = HttpMethod.GET)
+```
+
+In the above example, the specification of @HttpMethod.GET@ makes it so that Rexster will only relay @GET@ based requests to this method.  The @HttpMethod@ enumeration has the full range of standard HTTP methods: GET, PUT, POST, DELETE, HEAD, and OPTIONS.  It is up to the Extension developer to ensure that the returned response meets HTTP standards as necessary (ie. HEAD will not return and entity body).  By default the value of @method@ is set to @HttpMethod.ANY@ which means that all requests, regardless of the HTTP method, will be funneled through to the Extension.  
+
 h1. Types of Extensions
 
 There are multiple types of extensions.  The type of extension is driven by a combination of the settings in the @ExtensionDefinition@.  
