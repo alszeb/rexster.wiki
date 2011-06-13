@@ -75,7 +75,7 @@ will serve at:
 http://{base}/{graph}/tp/simple-root
 ```
 
-When defining an @ExtensionDefinition@ in this way, it is referred to as a "root extension" where the extension serves from the root of the @ExtensionPoint@.  A single root extension can be defined for a single extension point within a namespace and extension class.  Therefore, the following extension would not be valid:
+When defining an @ExtensionDefinition@ in this way, it is referred to as a "root extension" where the extension serves from the root of the @ExtensionPoint@.  A single root extension can be defined for a single extension point within a method, namespace and extension class.  Therefore, the following extension would not be valid:
 
 ```java
 ExtensionNaming(name = SimpleRootExtension.EXTENSION_NAME, namespace = SimpleRootExtension.EXTENSION_NAMESPACE)
@@ -133,4 +133,4 @@ http://{base}/{graph}/tp/simple-path/some-work
 http://{base}/{graph}/tp/simple-path/other-work
 ```
 
-Like the root extension, the path extension will behave inconsistenly if there is more than one method on the extension that has the same namespace, extension name, extension point and path.  Rexster will always serve the first method to match the request.  
+Like the root extension, the path extension will behave inconsistenly if there is more than one method on the extension that has the same namespace, extension name, extension point, method and path.  Rexster will always serve the first method to match the request.  
