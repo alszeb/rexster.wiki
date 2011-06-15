@@ -10,6 +10,8 @@ All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2
 
 ==<hr/>==
 
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-mcgruff.png!
+
 h3. Version 0.4 (McGruff - NOT OFFICIALLY RELEASED YET)
 
 ```xml
