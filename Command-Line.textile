@@ -10,12 +10,12 @@ rexster-start.sh
 
 there are several options available:
 
-* @rexsterport@ - Overrides the @rexster-server-port@ configuration value in @rexster.xml@.  This value is 8182 by default.
-* @doghouseport@ - Overrides the @adminserver-port@ configuration value in @rexster.xml@.  This value is 8183 by default.
-* @webroot@ - Overrides the @web-root@ configuration value in @rexster.xml@.
-* @configuration@ - Supplies the @rexster.xml@ file to use for configuration.  If this value is not specified, Rexster will try to get use the com.tinkerpop.rexster.rexster.xml resource.
-* @debug@ - When this flag is included on the command line, log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [[Extensions]].
-* @help@ - When this flag is supplied on the command line, Rexster outputs a description of the command line options available.  Rexster will not start when help is requested.
+* @-rp@, @--rexsterport@ - Overrides the @rexster-server-port@ configuration value in @rexster.xml@.  This value is 8182 by default.
+* @-dp@, @--doghouseport@ - Overrides the @adminserver-port@ configuration value in @rexster.xml@.  This value is 8183 by default.
+* @-wr@, @--webroot@ - Overrides the @web-root@ configuration value in @rexster.xml@.
+* @-c@, @--configuration@ - Supplies the @rexster.xml@ file to use for configuration.  If this value is not specified, Rexster will try to get use the com.tinkerpop.rexster.rexster.xml resource.
+* @--debug@ - When this flag is included on the command line, log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [[Extensions]].
+* @-h@, @--help@ - When this flag is supplied on the command line, Rexster outputs a description of the command line options available.  Rexster will not start when help is requested.
 
 h1. Stopping Rexster
 
