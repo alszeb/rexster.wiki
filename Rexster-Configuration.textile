@@ -122,7 +122,6 @@ h3. Memory Store
 <graph>
   <graph-name>sailsample</graph-name>
   <graph-type>memorystoresailgraph</graph-type>
-  <graph-file>data/graph-example-1.ntriple</graph-file>
   <extensions>...</extensions>
 </graph>
 ```
@@ -132,8 +131,6 @@ The @<graph-type>@ could also be explicitly specified as:
 ```text
 <graph-type>com.tinkerpop.rexster.config.MemoryStoreSailGraphConfiguration</graph-type>
 ```
-
-The @<graph-file>@ element is the data file containing the Sail data which will be loaded to Rexster .  This value may be empty for the MemoryStoreSailGraph implementation only.
 
 h3. Native Store Sail Graph
 
