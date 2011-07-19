@@ -54,3 +54,5 @@ public boolean isConfigurationValid(ExtensionConfiguration extensionConfiguratio
 ```
 
 In this case, the extension ensures that a configuration is present, it is a simple name/value pair configuration and that there are two keys supplied. In the event that the configuration is not valid, it will not appear as a configured extension.
+
+When writing unit tests around configuration, ensure that the @ExtensionConfiguration@ is mocked with values that are of type String if the @tryGetMapFromConfiguration@ is used.  That method will return as null (and log a message) if it fails to parse values to String from the configuration.  When not expected that null can cause confusion as to why the configuration is not returning valid to the test.
