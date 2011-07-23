@@ -92,6 +92,7 @@ From within the console, there are a number of actions that can be executed from
 |_. returns |_. description |
 | ?{language-name} | Change the language of the script engine.  The language parameter is case sensitive and must be an available script engine on the server. |
 | ?l | List the languages installed on Rexster. |
+| ?r | Refresh the Rexster Console session.  The variable pool will be destroyed. |
 | ?q | Close the session and exit the command line. |
 | ?h | Display help. |
 
