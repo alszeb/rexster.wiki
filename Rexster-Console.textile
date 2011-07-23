@@ -5,6 +5,7 @@ Rexster Console is a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop si
 * Rexster Console provides access to configured graphs within Rexster server through the @rexster@ variable that is injected into the variable pool on the server.
 
 h1. Getting Started
+
 To start the console, first ensure that the Rexster server is running.  Then start the console from the command line:
 
 ```text
@@ -12,7 +13,57 @@ rexster-console.sh
 ```
 
 ```text
-xxx
+        (l_(l
+(_______( 0 0
+(        (-Y-) <woof>
+l l-----l l
+l l,,   l l,,
+opening session with Rexster [localhost:8185]--> ready
+?h for help
+
+rexster[gremlin]> 
+```
+
+Note the language name in square brackets.  This represents the script engine language that the line will be evaluated with on the server.  It's easy to see what languages are available on the server:
+
+```text
+rexster[gremlin]> ?l
+-= Available Languages =-
+?ECMAScript
+?gremlin
+?Groovy
+```
+
+To change languages simply type one of those languages (case sensitive) into the command-line:
+
+```text
+rexster[gremlin]> ?Groovy
+rexster[Groovy]> 
+```
+
+Variables are shared across script engines within a Rexster Console session.  
+
+```text
+rexster[gremlin]> x = 1 + 1
+==>2
+rexster[gremlin]> ?Groovy
+rexster[Groovy]> x = x + 1
+==>3
+rexster[Groovy]> ?ECMAScript
+rexster[ECMAScript]> y = x + 1 
+==>4.0
+rexster[ECMAScript]> ?gremlin
+rexster[gremlin]> x + y
+==>7.0
+```
+
+Getting access to graphs configured within Rexster is allowed through the @rexster@ variable which is a context object on the server.
+
+```text
+rexster[gremlin]> g = rexster.getGraph("tinkergraph")
+==>tinkergraph[vertices:6 edges:6]
+rexster[gremlin]> g.v(1).name
+==>marko
 ```
 
 h1. Command Line
