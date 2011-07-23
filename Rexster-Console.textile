@@ -86,4 +86,22 @@ From within the console, there are a number of actions that can be executed from
 | ?q | Close the session and exit the command line. |
 | ?h | Display help. |
 
-h1. Rexster Variable
+h1. Rexster Context
+
+When establishing a session with Rexster, the @rexster@ context variable is injected into the variable pool that is shared with all the script engines.  The @rexster@ variable provides access to server-side resources such as the graphs configured within Rexster.  The following operations are available from the @rexster@ within script evaluations:
+
+|_. function |_. description |
+| getGraph(graphName) | Gets a configured graph instance within Rexster. The @graphName@ specified is a String value that is case sensitive and matches the name of a configured graph. |
+| getGraphNames() | Gets the list of configured graph instance names on the server. |
+| getVersion() | Gets the version of Rexster on the server. |
+
+```text
+
+rexster[gremlin]> graphNames = rexster.graphNames.toArray()
+==>tinkergraph
+==>gratefulgraph
+==>tinkergraph-readonly
+==>emptygraph
+rexster[gremlin]> g = rexster.getGraph(graphNames[0])
+==>tinkergraph[vertices:6 edges:6]
+```
