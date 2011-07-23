@@ -68,7 +68,7 @@ At this point, Rexster is ready to start serving the Sample Kibbles.  [[Start Re
 }
 ```
 
-As you can see, the list of extensions configured and available are listed.  Note that only those extensions that are available for the @GRAPH@ [[extension point|Extension Points]] are displayed here.  As some extensions only work from the @VERTEX@ or @EDGE@ extension points they will not be visible here.
+As you can see, the list of extensions configured and available are listed.  Note that only those extensions that are available for the @GRAPH@ [[extension point|Extension Points]] are displayed here.  As some extensions only work from the @VERTEX@ or @EDGE@ extension points they will not be visible here -- however they are displayed on their respective endpoints such as @http://localhost:8182/tinkergraph/vertices/1@.
 
 h1. Service Loader
 
