@@ -1,0 +1,24 @@
+Rexster Console is a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop similar to the REPL available from "Gremlin":https://github.com/tinkerpop/gremlin/wiki/Using-gremlin-from-the-command-line.  It differs in several ways:
+
+* Script evaluation within Rexster Console occurs remotely on a Rexster server. 
+* Rexster Console communicates with any "JSR223":http://jcp.org/en/jsr/detail?id=223 compliant ScriptEngine hosted within the Rexster server.  The variable pool is shared across each engine. In this way, its possible to make use of each language’s unique expressive qualities when manipulating variables.
+* Rexster Console provides access to configured graphs within Rexster server through the @rexster@ variable that is injected into the variable pool on the server.
+
+h1. Getting Started
+To start the console, first ensure that the Rexster server is running.  Then start the console from the command line:
+
+```text
+rexster-console.sh
+```
+
+```text
+xxx
+```
+
+h1. Command Line
+
+
+h1. Console Commands
+
+
+h1. Rexster Variable
