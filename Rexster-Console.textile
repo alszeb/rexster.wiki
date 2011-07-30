@@ -103,8 +103,11 @@ From within the console, there are a number of actions that can be executed from
 | ?b | Show the variable pool. |
 | ?l | List the languages installed on Rexster. |
 | ?r | Refresh the Rexster Console session.  The variable pool will be destroyed. |
+| ?e {file-name} | Execute a script file on the server. |
 | ?q | Close the session and exit the command line. |
 | ?h | Display help. |
+
+When using the @?e@ option, it is important to recognize that the REPL commands do not apply.  For example, the script file cannot contain a @?r@ to refresh the session.
 
 h1. Rexster Context
 
