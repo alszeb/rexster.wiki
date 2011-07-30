@@ -90,7 +90,7 @@ To remotely execute a script in a file via the console:
 rexster-console.sh -rh localhost -rp 8185 -e my-script.grm
 ```
 
-It is important to keep in mind that Gremlin is the default language for the console, therefore if the script is a non-Gremlin script, ensure that the @-l@ parameter is passed with the language specified.
+It is important to keep in mind that Gremlin is the default language for the console, therefore if the script is a non-Gremlin script, ensure that the @-l@ parameter is passed with the language specified.  It is also worth mentioning that Rexster Console commands cannot be executed from a script.  In other words, it will not allow any of the @?@ prefixed features specific to Rexster Console to be executed.  For example, a script can not change scripting languages within the script itself.
 
 Port 8185 is the default RexPro port as defined in @rexster.xml@.  Please see the [[Rexster Configuration]] section for more information on this setting.
 
