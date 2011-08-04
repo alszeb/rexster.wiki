@@ -27,10 +27,10 @@ rexster-stop.sh
 
 there are several options available: 
 
-* @host@ - The host/IP address to which the shutdown command will be issued.  Shutdown will assume @127.0.0.1@ if the parameter is not specified.
-* @port@ - The port on the @host@ to which the shutdown command will be issued.  Shutdown will assume @8184@ if the parameter is not specified.
-* @cmd@ - The shutdown command is "s" and will be defaulted as such if not specified.
-* @help@ - When this flag is supplied on the command line, a description of the command line options is displayed.  A command to stop Rexster will not be issued when help is requested.
+* @-rh@, @--rexsterhost@ - The host/IP address to which the shutdown command will be issued.  Shutdown will assume @127.0.0.1@ if the parameter is not specified.
+* @-rp@, @--rexsterport@ - The port of the host to which the shutdown command will be issued.  Shutdown will assume @8184@ if the parameter is not specified.
+* @-cmd@, @--command@ - The shutdown command is "s" and will be defaulted as such if not specified.
+* @-h@, @--help@ - When this flag is supplied on the command line, a description of the command line options is displayed.  A command to stop Rexster will not be issued when help is requested.
 
 The following command would issue a stop message to a Rexster server listening on @192.168.0.123@ and port @7788@.
 
