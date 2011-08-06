@@ -177,10 +177,7 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-file>@ element is the URL to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
 
-When specifying a remote connection to OrientDB it is important to include the following jars in Rexster classpath:
-
-* orientdb-client*.jar
-* orientdb-enterprise*.jar
+TinkerPop does not officially support remote connections.
 
 h2. DEX
 
