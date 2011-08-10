@@ -16,7 +16,7 @@ h1. Getting Results with Data Types
 Getting results with data types attached is accomplished through the @showTypes@ parameter.  This value is set to @false@ by default, but when set to @true@ will wrap property results in a JSON object construct showing data type and the value.
 
 ```text
-http://localhost:8182/gratefulgraph/vertices/337?showTypes=true
+http://localhost:8182/gratefulgraph/vertices/337?rexster.showTypes=true
 ```
 
 ```js
