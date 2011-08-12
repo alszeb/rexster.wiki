@@ -9,6 +9,9 @@ h1. GET Operations
 | graph | @http://base/graph@ | get the graph |
 | vertices | @http://base/graph/vertices@ | get all vertices |
 | vertex |@http://base/graph/vertices/1@ | get vertex with id @1@ |
+| vertices | @http://base/graph/vertices/1/out@ | get the adjacent out vertices of vertex @1@ |
+| vertices | @http://base/graph/vertices/1/in@ | get the adjacent in vertices of vertex @1@ |
+| vertices | @http://base/graph/vertices/1/both@ | get the both adjacent in and out vertices of vertex @1@ |
 | edges |@http://base/graph/edges@ | get all edges |
 | edge |@http://base/graph/edges/1@ | get edge with id @1@ |
 | edges | @http://base/graph/vertices/1/outE@ | get the out edges of vertex @1@ |
