@@ -10,6 +10,8 @@ Rexster supports the following data types:
 * List
 * Map
 
+Serialization of graph elements to JSON is handled by the "Blueprints JSONWriter":https://github.com/tinkerpop/blueprints/wiki/JSON-Reader-and-Writer-Library.
+
 h1. Getting Results with Data Types
 
 Getting results with data types attached is accomplished through the @showTypes@ parameter.  This value is set to @false@ by default, but when set to @true@ will wrap property results in a JSON object construct showing data type and the value.
