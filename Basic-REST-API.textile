@@ -42,6 +42,12 @@ h1. POST Operations
 
 In all cases, parameters may be POSTed on the query string, as form data or as [[raw JSON|Mapping a URI to JSON]].
 
+h1. PUT Operations
+
+|_. returns |_. uri |_. description |
+| vertex | @http://base/graph/vertices/1?k1=v1&k2=v2@ | replaces the all existing properties of the vertex @1@ with those specified |
+| edge | @http://base/graph/edges/1?k1=v1&k2=v2@ | replaces the all existing properties of the edge @1@ with those specified |
+
 h1. DELETE Operations
 
 |_. returns |_. uri |_. description |
