@@ -12,12 +12,13 @@ h1. GET Operations
 | vertices | @http://base/graph/vertices/1/out@ | get the adjacent out vertices of vertex @1@ |
 | vertices | @http://base/graph/vertices/1/in@ | get the adjacent in vertices of vertex @1@ |
 | vertices | @http://base/graph/vertices/1/both@ | get the both adjacent in and out vertices of vertex @1@ |
+| edges | @http://base/graph/vertices/1/xxx?_label=written_by@ | get the adjacent vertices of @1@ with edge label equal to "written_by" (value may also be a comma separated list) |
 | edges |@http://base/graph/edges@ | get all edges |
 | edge |@http://base/graph/edges/1@ | get edge with id @1@ |
 | edges | @http://base/graph/vertices/1/outE@ | get the out edges of vertex @1@ |
 | edges | @http://base/graph/vertices/1/inE@ | get the in edges of vertex @1@ |
 | edges | @http://base/graph/vertices/1/bothE@ | get the both in and out edges of vertex @1@ |
-| edges | @http://base/graph/vertices/1/xxxE?_label=written_by@ | get the edges of vertex @1@ with edge label equal to "written_by" |
+| edges | @http://base/graph/vertices/1/xxxE?_label=written_by@ | get the edges of vertex @1@ with edge label equal to "written_by" (value may also be a comma separated list) |
 | indices | @http://base/graph/indices@ | get all the indices associated with the graph |
 | elements | @http://base/graph/indices/index?key=k1&value=v1@ | get all elements with @k1@ property equal to @v1@ in @index@|
 | long | @http://base/graph/indices/index/count?key=k1&value=v1@ | get a count of all elements with @k1@ property equal to @v1@ in @index@|
