@@ -40,8 +40,6 @@ h1. POST Operations
 | void | @http://base/graph/indices/index?key=k1&value=v1&class=vertex&id=1@ | put vertex with @id@ 1 into @index@ at @k1/v1@ |
 | void ^1^ | @http://base/graph/prefixes?namespace=http%3A%2F%2Fwww.ggl.com&prefix=pf@ | add a new SailGraph prefix with @namespace@ http://www.ggl.com and @prefix@ pf |
 
-In all cases, parameters may be POSTed on the query string, as form data or as [[raw JSON|Mapping a URI to JSON]].
-
 h1. PUT Operations
 
 |_. returns |_. uri |_. description |
@@ -62,6 +60,8 @@ h1. DELETE Operations
 
 ^1^ Only applies to @SailGraph@ configurations.
 ^2^ Underlying graph database implementations must support the ability to assign the edge/vertex identifier.  In cases where the graph database does not support the identifier (ie. Neo4j), the identifier supplied with be ignored and the graph assigned identifier will be returned in the JSON after successful graph element creation.
+
+In all cases, parameters may be POSTed or PUTed on the query string, as form data or as [[raw JSON|Mapping a URI to JSON]].
 
 h1. Rexster Parameters
 
