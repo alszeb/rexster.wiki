@@ -109,5 +109,5 @@ http://localhost:8182/gratefulgraph/vertices/337?keylist=(list,((i,100),(i,200),
 ```
 
 ```text
-http://localhost:8182/gratefulgraph/vertices/337?keymap=(map,(propertya=(i,123),propertyb=(d,321.5),propertyc=(list,(x,y,z)),propertyd=(map,(x=xyz)))
+http://localhost:8182/gratefulgraph/vertices/337?keymap=(map,(propertya=(i,123),propertyb=(d,321.5),propertyc=(list,(x,y,z)),propertyd=(map,(x=xyz))))
 ```
