@@ -1,11 +1,11 @@
-Rexster is started and stopped through a command line interface.  The starting and stopping of Rexster is managed through two scripts, @rexster-start.sh@ and @rexster-stop.sh@.  When Rexster is started, it listens on a [[configurable port|Rexster Configuration]] (port 8184 by default) for shutdown requests.  When it receives that request, it will properly release resources and stop serving.
+Rexster is started and stopped through a command line interface exposed via the @rexster.sh@.  When Rexster is started, it listens on a [[configurable port|Rexster Configuration]] (port 8184 by default) for shutdown and status requests.  
 
 h1. Starting Rexster
 
 When starting Rexster from the command line using:
 
 ```text
-rexster-start.sh
+rexster.sh -start
 ```
 
 there are several options available:
@@ -22,7 +22,7 @@ h1. Stopping Rexster
 When stopping Rexster from the command line using:
 
 ```text
-rexster-stop.sh
+rexster.sh -stop
 ```
 
 there are several options available: 
@@ -37,3 +37,11 @@ The following command would issue a stop message to a Rexster server listening o
 ```text
 rexster-stop.sh -host 192.168.0.123 -port 7788
 ```
+
+h1. Other Commands
+
+Aside from starting and stopping Rexster, there are several other commands that can be executed against Rexster.
+
+* @-u@, @--status@ - Gets the status of the Rexster server (running or not)
+* @-v@, @--version@ - Shows the version of Rexster.
+* @-h@, @--help@ - When this flag is supplied on the command line, a description of the command options is displayed. 
