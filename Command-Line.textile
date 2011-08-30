@@ -13,14 +13,14 @@ there are several options available:
 * @-rp@, @--rexsterport@ - Overrides the @rexster-server-port@ configuration value in @rexster.xml@.  This value is 8182 by default.
 * @-dp@, @--doghouseport@ - Overrides the @adminserver-port@ configuration value in @rexster.xml@.  This value is 8183 by default.
 * @-wr@, @--webroot@ - Overrides the @web-root@ configuration value in @rexster.xml@.
-* @-c@, @--configuration@ - Supplies the @rexster.xml@ file to use for configuration.  If this value is not specified, Rexster will try to get use the com.tinkerpop.rexster.rexster.xml resource.
+* @-c@, @--configuration@ - Specify the location of a specific @rexster.xml@ file to use for configuration.  If this argument is not specified, Rexster will first try to read a file called @rexster.xml@ from the root of the working directory.  If it can't find that it will use the @com.tinkerpop.rexster.rexster.xml@ resource.
 * @--debug@ - When this flag is included on the command line, log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [[Extensions]].
 * @-h@, @--help@ - When this flag is supplied on the command line, Rexster outputs a description of the command line options available.  Rexster will not start when help is requested.
 
-The following command will start Rexster on port 7788:
+The following command will start Rexster on port 7788 with a configuration file called @my-rexster.xml@:
 
 ```text
-rexster.sh --start -rp 7788
+rexster.sh --start -rp 7788 -c my-rexster.xml
 ```
 
 h1. Stopping Rexster
