@@ -1,5 +1,11 @@
 Rexster is configured through an "XML configuration file":http://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml with overriding [[command line|Command Line]] options.  Configuration for Rexster consist of options for server settings like ports and caching and the list of available graphs served by Rexster with their allowed [[Extensions]].
 
+By default, Rexster will first try to read @rexster.xml@ from the root of the working directory.  If it cannot be found there, it will load the @rexster.xml@ sample as a resource.  To use a file other than those two, simply specify the file with @-c@ on the [[Command Line]] at start:
+
+```text
+rexster.sh -c my-rexster.xml
+```
+
 h1. XML Configuration
 
 The XML configuration file has a basic structure as follows:
