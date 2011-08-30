@@ -17,6 +17,12 @@ there are several options available:
 * @--debug@ - When this flag is included on the command line, log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [[Extensions]].
 * @-h@, @--help@ - When this flag is supplied on the command line, Rexster outputs a description of the command line options available.  Rexster will not start when help is requested.
 
+The following command will start Rexster on port 7788:
+
+```text
+rexster.sh -start -rp 7788
+```
+
 h1. Stopping Rexster
 
 When stopping Rexster from the command line using:
@@ -35,7 +41,7 @@ there are several options available:
 The following command would issue a stop message to a Rexster server listening on @192.168.0.123@ and port @7788@.
 
 ```text
-rexster-stop.sh -host 192.168.0.123 -port 7788
+rexster.sh -stop -host 192.168.0.123 -rp 7788
 ```
 
 h1. Other Commands
