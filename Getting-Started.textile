@@ -17,7 +17,7 @@ h1. Starting the Rexster Web Server
 There is a shell script called @rexster-start.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware that the @rexster.xml@ file is provided with Rexster (see "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml). It is possible to make use of different properties through a different XML file by calling:
 
 ```text
-rexster.sh -start -c other.xml
+rexster.sh --start -c other.xml
 ```
 
 ```text
@@ -92,7 +92,7 @@ h1. Stopping the Rexster Web Server
 To shutdown the web server:
 
 ```
-rexster.sh -stop
+rexster.sh --stop
 ```
 
 This will properly release resources and shutdown the server and exit.  The following will appear in the server console: 
