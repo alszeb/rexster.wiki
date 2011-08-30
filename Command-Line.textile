@@ -5,7 +5,7 @@ h1. Starting Rexster
 When starting Rexster from the command line using:
 
 ```text
-rexster.sh -start
+rexster.sh --start
 ```
 
 there are several options available:
@@ -20,7 +20,7 @@ there are several options available:
 The following command will start Rexster on port 7788:
 
 ```text
-rexster.sh -start -rp 7788
+rexster.sh --start -rp 7788
 ```
 
 h1. Stopping Rexster
@@ -28,7 +28,7 @@ h1. Stopping Rexster
 When stopping Rexster from the command line using:
 
 ```text
-rexster.sh -stop
+rexster.sh --stop
 ```
 
 there are several options available: 
@@ -41,7 +41,7 @@ there are several options available:
 The following command would issue a stop message to a Rexster server listening on @192.168.0.123@ and port @7788@.
 
 ```text
-rexster.sh -stop -host 192.168.0.123 -rp 7788
+rexster.sh --stop -rh 192.168.0.123 -rp 7788
 ```
 
 h1. Other Commands
