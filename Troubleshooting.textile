@@ -5,7 +5,7 @@ h3. Not using "localhost" to access REST API/Dog House?
 If you set up Rexster with the default configuration in a server environment and try to access it by IP or DNS as in:
 
 ```text
-http://8.8.8.8:8182/tinkergraph
+http://8.8.8.8:8182/graphs/tinkergraph
 ```
 
 you will quickly find that Rexster will not respond to requests.  In most cases, after checking firewall settings that the appropriate ports are open, the solution is to simply check @rexster.xml@ and ensure that the @<base-uri>@ property is set properly.  Given the above example, that would mean setting the value as follows:
