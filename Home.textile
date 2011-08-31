@@ -5,7 +5,7 @@ Rexster is a multi-faceted graph server that exposes any "Blueprints":http://blu
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users for all "TinkerPop":http://tinkerpop.com related discussions.
 
 ```text
-http://localhost:8182/tinkergraph/vertices/1
+http://localhost:8182/graphs/tinkergraph/vertices/1
 ```
 
 ```javascript
