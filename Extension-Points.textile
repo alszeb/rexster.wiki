@@ -4,9 +4,9 @@
 Extension points refer to the places from which Rexster can be extended and are defined by the @@ExtensionDefinition@ annotation which has an @extensionPoint@ parameter.  This parameter must be defined on any method to be exposed as an extension on Rexster.  The value of the @extensionPoint@ parameter is a selection from the @ExtensionPoint@ enumeration.  The following extension point options are available:
 
 |_. extension point |_. uri extends from |
-| GRAPH | @http://{base}/{graph}@ |
-| EDGE | @http://{base}/{graph}/edges/{id]@ |
-| VERTEX | @http://{base}/{graph}/vertices/{id}@ |
+| GRAPH | @http://{base}/graphs/{graph}@ |
+| EDGE | @http://{base}/graphs/{graph}/edges/{id]@ |
+| VERTEX | @http://{base}/graphs/{graph}/vertices/{id}@ |
 
 By default, the @@ExtensionDefinition@ assumes that the @ExtensionResponse@ will return an entity of type @application/json@.  To override that value, simply supply the revised mime-type to the @produces@ parameter, as in:
 
@@ -72,7 +72,7 @@ public class SimpleRootExtension extends AbstractRexsterExtension {
 will serve at:
 
 ```text
-http://{base}/{graph}/tp/simple-root
+http://{base}/graphs/{graph}/tp/simple-root
 ```
 
 When defining an @ExtensionDefinition@ in this way, it is referred to as a "root extension" where the extension serves from the root of the @ExtensionPoint@.  A single root extension can be defined for a single extension point within a method, namespace and extension class.  Therefore, the following extension would not be valid:
@@ -129,8 +129,8 @@ public class SimplePathExtension extends AbstractRexsterExtension {
 Note that there are two @ExtensionDefinition@ annotations on two different methods that both specify the @ExtensionPoint.GRAPH@.  It was previously established in the root extension section that this specification is not permitted, however, the difference here is the usage of the @path@ parameter on the annotation.  The value of the @path@ parameter helps to identify the method to be exposed on the extension, such that Rexster will serve those methods on the following URIs:
 
 ```text
-http://{base}/{graph}/tp/simple-path/some-work
-http://{base}/{graph}/tp/simple-path/other-work
+http://{base}/graphs/{graph}/tp/simple-path/some-work
+http://{base}/graphs/{graph}/tp/simple-path/other-work
 ```
 
 Like the root extension, the path extension will behave inconsistenly if there is more than one method on the extension that has the same namespace, extension name, extension point, method and path.  Rexster will always serve the first method to match the request.  
