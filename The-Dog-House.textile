@@ -14,15 +14,14 @@ rexster-start.sh
 [[Configuration|Rexster Configuration]] related to the Dog House are found in the @rexster.xml@ file.  Given the default configuration, The Dog House can be accessed at:
 
 ```text
-http://localhost:8183
+http://localhost:8182/doghouse
 ```
 
-It is important to remember that if you intend to host The Dog House somewhere besides @http://localhost@, you must change the @<base-uri>@ element in @rexster.xml@.  Therefore, if you intend to host at @http://my.favoritegraph.com:8183@ then be sure to change @rexster.xml@ as follows:
+It is important to remember that if you intend to host The Dog House somewhere besides @http://localhost@, you must change the @<base-uri>@ element in @rexster.xml@.  Therefore, if you intend to host at @http://my.favoritegraph.com:8182/doghouse@ then be sure to change @rexster.xml@ as follows:
 
 ```xml
 <rexster>
   <rexster-server-port>8182</rexster-server-port>
-  <doghouse-server-port>8183</doghouse-server-port>
   <base-uri>http://my.favoritegraph.com</base-uri>
   <web-root>public</web-root>
   <character-set>UTF-8</character-set>
