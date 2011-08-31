@@ -11,7 +11,6 @@ rexster.sh --start
 there are several options available:
 
 * @-rp@, @--rexsterport@ - Overrides the @rexster-server-port@ configuration value in @rexster.xml@.  This value is 8182 by default.
-* @-dp@, @--doghouseport@ - Overrides the @adminserver-port@ configuration value in @rexster.xml@.  This value is 8183 by default.
 * @-wr@, @--webroot@ - Overrides the @web-root@ configuration value in @rexster.xml@.
 * @-c@, @--configuration@ - Specify the location of a specific @rexster.xml@ file to use for configuration.  If this argument is not specified, Rexster will first try to read a file called @rexster.xml@ from the root of the working directory.  If it can't find that it will use the @com.tinkerpop.rexster.rexster.xml@ resource.
 * @--debug@ - When this flag is included on the command line, log messages from Jersey are no longer suppressed.  May be useful when developing Rexster itself or building [[Extensions]].
@@ -48,6 +47,6 @@ h1. Other Commands
 
 Aside from starting and stopping Rexster, there are several other commands that can be executed against Rexster.
 
-* @-u@, @--status@ - Gets the status of the Rexster server (running or not)
+* @-u@, @--status@ - Gets the status of the Rexster server (running or not).  Use @-h@ with it for a list of command parameters.
 * @-v@, @--version@ - Shows the version of Rexster.
 * @-h@, @--help@ - When this flag is supplied on the command line, a description of the command options is displayed. 
