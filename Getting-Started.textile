@@ -45,7 +45,7 @@ h1. GETing the Basics
 
 When the web server is loaded, it is possible to get the list of of currently loaded graphs as well as other server information by accessing the base-URI:
 
-@http://localhost:8182@
+@http://localhost:8182/graphs@
 
 The result of GETing this base-URI should look as follows (consider using the "JSONView":http://jsonview.com/ plugin for Firefox or Chrome for nicely formatted JSON)
 
@@ -61,7 +61,7 @@ The result of GETing this base-URI should look as follows (consider using the "J
 
 To look at the properties of an individual graph and what [[Extensions]] it has associated with it, then append the names of one of the values from the "graphs" array above to the base-URI as in:
 
-@http://localhost:8182/tinkergraph@
+@http://localhost:8182/graphs/tinkergraph@
 
 and the result will look like:
 
@@ -83,7 +83,7 @@ h1. The Dog House
 
 [[The Dog House]] provides for browser-based access to some of the underlying Rexster services (basic vertex/edge browsing and [[Gremlin|Using Gremlin]] console) and by default is available at: 
 
-@http://localhost:8183@
+@http://localhost:8182/doghouse@
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-browse.png!
 
