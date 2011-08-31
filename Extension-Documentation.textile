@@ -7,7 +7,7 @@ h1. Hypermedia
 When accessing a URI [[extension point|Extension Points]], the list of properly configured extensions will be displayed.  Accessing this URI with the "Sample Kibbles:https://github.com/tinkerpop/rexster-kibbles/tree/master/sample-kibbles [[configured|Deploying an Extension]]:
 
 ```text
-http://localhost:8182/tinkergraph/
+http://localhost:8182/graphs/tinkergraph/
 ```
 
 will yield:
@@ -53,7 +53,7 @@ public ExtensionResponse evaluatePing(@RexsterContext RexsterResourceContext con
 When accessing the following URI (forgetting to include the @reply@ URI query string parameter):
 
 ```text
-http://localhost:8182/tinkergraph/tp-sample/ping
+http://localhost:8182/graphs/tinkergraph/tp-sample/ping
 ```
 
 Rexster will provide the following response:
