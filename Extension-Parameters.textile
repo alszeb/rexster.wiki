@@ -58,7 +58,7 @@ public ExtensionResponse evaluatePing(@RexsterContext RexsterResourceContext con
 When accessing this URI:
 
 ```text
-http://localhost:8182/mygraph/ex/ping?reply=ping-a-ling
+http://localhost:8182/graphs/mygraph/ex/ping?reply=ping-a-ling
 ```
 
 The value of the @reply@ URI query string parameter, "ping-a-ling" is injected into the @reply@ method parameter on the extension.
