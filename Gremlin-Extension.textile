@@ -24,9 +24,9 @@ h1. Executing Scripts
 The Gremlin Extension is exposed on the following @ExtensionPoint@ options: graphs, vertices and edges which means it is available on the following URIs:
 
 ```text
-http://localhost/{graph}/tp/gremlin
-http://localhost/{graph}/vertices/{id}/tp/gremlin
-http://localhost/{graph}/edges/{id}/tp/gremlin
+http://localhost:8182/graphs/{graph}/tp/gremlin
+http://localhost:8182/graphs/{graph}/vertices/{id}/tp/gremlin
+http://localhost:8182/graphs/{graph}/edges/{id}/tp/gremlin
 ```
 
 The difference among these URIs is the context within which the Gremlin session is initialized with graph variables.  When simply accessing Gremlin from the graph @ExtensionPoint@, the Gremlin session is given access to the requested graph.  When accessed from the vertex or edge @ExtensionPoint@, the requested vertex or edge is pushed into the session with the graph.
@@ -34,7 +34,7 @@ The difference among these URIs is the context within which the Gremlin session 
 Therefore, given the following URI:
 
 ```text
-http://localhost:8182/tinkergraph/tp/gremlin?script=g.v(1)
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1)
 ```
 
 Rexster will take the requested @tinkergraph@ and pass it to the Gremlin script engine in the context of the variable @g@.  Similarly, the vertex and edge resource will pass a @v@ and @e@ variable, respectively, to the script engine for the requested vertex or edge.
@@ -42,7 +42,7 @@ Rexster will take the requested @tinkergraph@ and pass it to the Gremlin script 
 For a vertex,
 
 ```text
-http://localhost:8182/tinkergraph/vertices/1/tp/gremlin?script=v.out()
+http://localhost:8182/graphs/tinkergraph/vertices/1/tp/gremlin?script=v.out()
 ```
 
 Rexster will respond with:
@@ -63,7 +63,7 @@ Rexster will respond with:
 For an edge,
 
 ```text
-http://localhost:8182/tinkergraph/edges/11/tp/gremlin?script=e.inV
+http://localhost:8182/graphs/tinkergraph/edges/11/tp/gremlin?script=e.inV
 ```
 
 Rexster will respond with:
@@ -101,7 +101,7 @@ h1. Example Gremlin Script in URI
 Here is a simple ad-hoc query as an example of how Gremlin can be a useful Rexster service. Get the the vertex with @name@ "marko".	 	
 	 	
 ```text	 	
-http://localhost:8182/tinkergraph/tp/gremlin?script=g.idx(%22vertices%22)[[name:%22marko%22]]	 	
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.idx(%22vertices%22)[[name:%22marko%22]]	 	
 ```
 	 	
 ```javascript
@@ -120,7 +120,7 @@ h1. Gremlin Extension API
 To see the full API of the @GremlinExtension@ service, simply call the service without any query parameters.
 
 ```text
-http://localhost:8182/gratefulgraph/tp/gremlin
+http://localhost:8182/graphs/gratefulgraph/tp/gremlin
 ```
 
 The returned JSON is provided below.
@@ -148,7 +148,7 @@ h2. Paging - Offset Parameter
 The @rexster.offset.start@ and @rexster.offset.end@ parameters allow gremlin results to paged.  The two parameters represent the respective indexes that tell the Gremlin Extension what records to return.  Without paging, the following URI will return all results.
 
 ```text
-http://localhost:8182/tinkergraph/tp/gremlin?script=g.v(1).outE
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE
 ```
 
 ```javascript
@@ -167,7 +167,7 @@ http://localhost:8182/tinkergraph/tp/gremlin?script=g.v(1).outE
 Specifying the @rexster.offset.start@ alone will return all values starting from the value of that index to the end of the result set.
 
 ```text
-http://localhost:8182/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.offset.start=1
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.offset.start=1
 ```
 
 ```javascript
@@ -185,7 +185,7 @@ http://localhost:8182/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.offset.s
 Specifying the @rexster.offset.end@ alone will return all values starting from the beginning of the list to the value of the end offset.
 
 ```text
-http://localhost:8182/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.offset.end=1
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.offset.end=1
 ```
 
 ```javascript
@@ -202,7 +202,7 @@ http://localhost:8182/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.offset.e
 Specifying both the @rexster.offset.start@ and @rexster.offset.end@ will return just those results that exist between those two indexes.
 
 ```text
-http://localhost:8182/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.offset.end=2&rexster.offset.start=1
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.offset.end=2&rexster.offset.start=1
 ```
 
 ```javascript
@@ -221,7 +221,7 @@ h2. Return Keys Parameter
 The @rexster.returnKeys@ parameter allows one to specify how to construct a JSON object representation of a returned @Element@ (i.e. @Vertex@ or @Edge@). All elements are returned as JSON objects with the properties identified by the @rexster.returnKeys@ array being what is included in the JSON representation. The wildcard @*@ denotes to return all properties of the element.
 
 ```text
-http://localhost:8182/tinkergraph/tp/gremlin?script=g.idx(%22vertices%22)[[name:%22marko%22]]&rexster.returnKeys=[age]
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.idx(%22vertices%22)[[name:%22marko%22]]&rexster.returnKeys=[age]
 ```
 
 ```javascript
