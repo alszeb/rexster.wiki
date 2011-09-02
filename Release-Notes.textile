@@ -10,6 +10,31 @@ All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2
 
 ==<hr/>==
 
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dalmatian.png!
+
+h3. Version 0.6 (Dalmation - NOT OFFICIALLY RELEASED YET)
+
+```xml
+ <dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>rexster</artifactId>
+  <version>0.6-SNAPSHOT</version>
+</dependency>
+```
+
+* Support for High Availability mode of Neo4j
+* The @rexster-stop.sh@ command is now consistent with the @rexster-stop.sh@ in terms of parameter naming and shorthand.
+* Retrieve adjacent vertices through REST API of the vertex resource.
+* Filter by multiple edge labels in the REST API of the vertex resource.
+* PUT on vertex and edge resources in the REST API replaces all graph element properties with the specified set.
+* Combine rexster-start.sh and rexster-stop.sh into rexster.sh with new @-version@ and @-status@ commands.
+* If the @-c@ argument is not passed at startup, Rexster first tries to read @rexster.xml@ from the root of the working directory.  If it cannot be found then it tries to read from a resource.
+* Dog House and REST API both serve from port 8182
+** Dog House is at @http://localhost:8182/doghouse@
+** The REST URI scheme has changed slightly to include a @graphs@ segment, as in: @http://localhost:8182/graphs/tinkergraph@
+
+==<hr/>==
+
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dogstar.png!
 
 h3. Version 0.5 (Dog Star -- August 1, 2011)
