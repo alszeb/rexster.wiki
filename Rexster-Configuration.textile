@@ -17,6 +17,8 @@ The XML configuration file has a basic structure as follows:
   <rexster-shutdown-port>8183</rexster-shutdown-port>
   <rexster-shutdown-host>127.0.0.1</rexster-shutdown-host>
   <rexpro-server-port>8184</rexpro-server-port>
+  <rexpro-session-max-idle>1790000</rexpro-session-max-idle>
+  <rexpro-session-check-interval>3000000</rexpro-session-check-interval>
   <base-uri>http://localhost</base-uri>
   <web-root>public</web-root>
   <character-set>UTF-8</character-set>
@@ -37,7 +39,9 @@ The XML configuration file has a basic structure as follows:
 </rexster>
 ```
 
-The @<rexster-server-port>@ allows configuration of the port on which Rexster will serve.  The @<rexster-shutdown-port>@ and @<rexster-shutdown-host>@ allows configuration of the port and host on which Rexster will accept shutdown requests.  The @<rexpro-server-port>@ represents the port on which the [[Rexster Console]] communicates to the Rexster server.  This port utilizes RexPro, short for Rexster Protocol, which is a binary protocol.
+The @<rexster-server-port>@ allows configuration of the port on which Rexster will serve.  The @<rexster-shutdown-port>@ and @<rexster-shutdown-host>@ allows configuration of the port and host on which Rexster will accept shutdown requests.  The @<rexpro-server-port>@ represents the port on which the [[Rexster Console]] communicates to the Rexster server.  This port utilizes RexPro, short for Rexster Protocol, which is a binary protocol.  
+
+The @<rexpro-session-max-idle>@ specifies the number of milliseconds that a RexPro session can stay idle before the session is destroyed.  If this value is not specified, the default value of thirty minutes is used.  The <rexpro-session-check-interval> specifies the number of milliseconds between session idle checks.  If this value is not specified, the default value of 50 minutes is used.  In both cases, neither value can be set to anything less than one second.
 
 The @<base-uri>@ defines the prefix for the URI that the Dog House will use for connecting to Rexster services.  If this value is not specified, it will default to @http://localhost@.  If this value is pointed at @http://localhost@, it is important to note that the Dog House will not be accessible from browsers other than the one on the local machine.  To allow browsers on remote machines to connect, consider using the IP address of the machine that Rexster is installed upon. Furthermore, in standalone mode, Rexster assumes that both servers are being served through the same base URI in the same instance of Grizzly on different ports. 
 
