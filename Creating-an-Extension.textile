@@ -30,7 +30,7 @@ is resolved, a JSON object is returned that has the key/value ping/pong.
 ```javascript
 {
   "ping": "pong"
-  "version": "0.3-SNAPSHOT"
+  "version": "*.*"
   "queryTime": 3.765
 }
 ```
@@ -81,7 +81,7 @@ By annotating the method and its parameters, an API is created. Next, resolve @h
 ```javascript
 {
   "ping": "ping-a-ling"
-  "version": "0.3-SNAPSHOT"
+  "version": "*.*"
   "queryTime": 4.281
 }
 ```
