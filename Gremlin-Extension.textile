@@ -55,7 +55,7 @@ Rexster will respond with:
     {"_id":"4","_type":"vertex","name":"josh","age":32}
   ],
   "success":true,
-  "version":"0.4-SNAPSHOT",
+  "version":"*.*",
   "queryTime":5.963338
 }
 ```
@@ -74,7 +74,7 @@ Rexster will respond with:
     {"_id":"3","_type":"vertex","name":"lop","lang":"java"}
   ],
   "success":true,
-  "version":"0.4-SNAPSHOT",
+  "version":"*.*",
   "queryTime":5.963338
 }
 ```
@@ -110,7 +110,7 @@ http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.idx(%22vertices%22)
     {"_id":"1","_type":"vertex","name":"marko","age":29}
   ],
   "success":true,
-  "version":"0.4-SNAPSHOT",
+  "version":"*.*",
   "queryTime":16.409712
 }	
 ```
@@ -159,7 +159,7 @@ http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE
     {"_id":"8","_type":"edge","_label":"knows","_inV":"4","_outV":"1","weight":1}
   ],
   "success":true,
-  "version":"0.4-SNAPSHOT",
+  "version":"*.*",
   "queryTime":6.423103
 }
 ```
@@ -177,7 +177,7 @@ http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.o
     {"_id":"8","_type":"edge","_label":"knows","_inV":"4","_outV":"1","weight":1}
   ],
   "success":true,
-  "version":"0.4-SNAPSHOT",
+  "version":"*.*",
   "queryTime":6.423103
 }
 ```
@@ -194,7 +194,7 @@ http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.o
     {"_id":"7","_type":"edge","_label":"knows","_inV":"2","_outV":"1","weight":0.5}
   ],
   "success":true,
-  "version":"0.4-SNAPSHOT",
+  "version":"*.*",
   "queryTime":6.423103
 }
 ```
@@ -211,7 +211,7 @@ http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.o
     {"_id":"9","_type":"edge","_label":"created","_inV":"3","_outV":"1","weight":0.4}
   ],
   "success":true,
-  "version":"0.4-SNAPSHOT",
+  "version":"*.*",
   "queryTime":6.423103
 }
 ```
@@ -230,7 +230,7 @@ http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.idx(%22vertices%22)
     {"_id":"1","_type":"vertex","age":29}
   ],
   "success":true,
-  "version":"0.4-SNAPSHOT",
+  "version":"*.*",
   "queryTime":7.547388
 }
 ```
