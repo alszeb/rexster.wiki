@@ -36,7 +36,7 @@ The @noContent@ method of the @ExtensionResponse@ will construct a response with
 
 h1. availableOptions
 
-the @availableOptions@ method of the @ExtensionResponse@ will construct a response with a 204 status code and include in the header the list of HTTP method supplied.  These methods are added to the @Access-Control-Allow-Methods@ header.  This helper method is useful in implementing the @OPTIONS@ HTTP method within an extension.
+the @availableOptions@ method of the @ExtensionResponse@ will construct a response with a 204 status code and include in the header the list of HTTP method supplied.  These methods are added to the @Access-Control-Allow-Methods@ header.  This helper method is useful in implementing the OPTIONS HTTP method within an extension.
 
 h1. Build Your Own With Jersey
 
