@@ -27,7 +27,7 @@ When the extension method produces JSON, Rexster tries to add some standard attr
 {
   "some-key":"some-value",
   "other-key":"other-value",
-  "version":"0.3-SNAPSHOT",
+  "version":"*.*",
   "queryTime":24.940088
 }
 ```
