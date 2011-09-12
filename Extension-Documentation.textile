@@ -14,7 +14,7 @@ will yield:
 
 ```javascript
 {
-  "version":"0.4-SNAPSHOT",
+  "version":"*.*",
   "name":"tinkergraph",
   "graph":"tinkergraph[vertices:6 edges:6]",
   "readOnly":false,
