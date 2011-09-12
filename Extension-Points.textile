@@ -42,6 +42,13 @@ The @ExtensionDefinition@ provides control over the HTTP method on the request t
 
 In the above example, the specification of @HttpMethod.GET@ makes it so that Rexster will only relay @GET@ based requests to this method.  The @HttpMethod@ enumeration has the full range of standard HTTP methods: GET, PUT, POST, DELETE, HEAD, and OPTIONS.  It is up to the Extension developer to ensure that the returned response meets HTTP standards as necessary (ie. HEAD will not return and entity body).  By default the value of @method@ is set to @HttpMethod.ANY@ which means that all requests, regardless of the HTTP method, will be funneled through to the Extension.  
 
+It's important to note that when implementing methods other than GET or POST that you should also consider implementation of the OPTIONS method.  Depending upon your environment, "HTTP Access Control":https://developer.mozilla.org/En/HTTP_access_control may come into play and prevent advanced methods like DELETE and PUT from working properly.  Typically, this scenario occurs when cross-site HTTP requests are made and requests to the extension are met with an error like:
+
+```text
+Method DELETE is not allowed by Access-Control-Allow-Methods
+```
+By implementing OPTIONS, the "pre-flight check":https://developer.mozilla.org/En/HTTP_access_control#Preflighted_requests made by some browsers will succeed and allow the advanced methods to be serviced.  The @ExtensionResponse@ helper class has a static method called @availableOptions@ to help construct the required [[response|Extension Response]].
+
 h1. Types of Extensions
 
 There are multiple types of extensions.  The type of extension is driven by a combination of the settings in the @ExtensionDefinition@.  
