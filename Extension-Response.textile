@@ -34,6 +34,10 @@ h1. noContent
 
 The @noContent@ method of the @ExtensionResponse@ will construct a response with a 204 status code.
 
+h1. availableOptions
+
+the @availableOptions@ method of the @ExtensionResponse@ will construct a response with a 204 status code and include in the header the list of HTTP method supplied.  These methods are added to the @Access-Control-Allow-Methods@ header.  This helper method is useful in implementing the @OPTIONS@ HTTP method within an extension.
+
 h1. Build Your Own With Jersey
 
 Should the basic helper methods of @ExtensionResponse@ not provide enough flexibility, it is possible to construct the Jersey @Response@ manually and pass that directly to the @ExtensionResponse@.  A good reason to construct a Jersey @Response@ object directly, would be if there was a situation where the extension looked to return an entity other than JSON.  
