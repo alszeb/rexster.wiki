@@ -50,7 +50,7 @@ At this point, Rexster is ready to start serving the Sample Kibbles.  [[Start Re
 
 ```javascript
 {
-  "version":"0.3-SNAPSHOT",
+  "version":"*.*",
   "name":"tinkergraph",
   "graph":"tinkergraph[vertices:6 edges:6]",
   "read_only":false,
