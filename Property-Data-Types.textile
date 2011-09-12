@@ -22,7 +22,7 @@ http://localhost:8182/graphs/gratefulgraph/vertices/337?rexster.showTypes=true
 
 ```js
 {
-    "version":"0.1-SNAPSHOT",
+    "version":"*.*",
     "results":{
         "_type":"vertex",
         "_id":{"type":"string","value":"337"},
