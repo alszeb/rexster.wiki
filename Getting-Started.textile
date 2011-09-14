@@ -14,7 +14,13 @@ mvn clean install
 
 h1. Starting the Rexster Web Server
 
-There is a shell script called @rexster-start.sh@. When that script is evaluated at the command line, it starts up the Rexster web server. Please be aware that the @rexster.xml@ file is provided with Rexster (see "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml). It is possible to make use of different properties through a different XML file by calling:
+There is a shell script called @rexster.sh@. When that script is evaluated at the command line with the @--start@ option, it starts up the Rexster web server. 
+
+```text
+rexster.sh --start
+```
+
+[[Rexster Configuration]] is handled through an XML file.  By default, Rexster looks for a file called @rexster.xml@ in the same directory as @rexster.sh@.  Please be aware sample @rexster.xml@ files are provided with the standard Rexster packaging.  If that file cannot be found, Rexster tries to load @rexster.xml@ as a "resource":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml packaged within Rexster itself.   It is possible to make use of different configuration through a different XML file by calling:
 
 ```text
 rexster.sh --start -c other.xml
