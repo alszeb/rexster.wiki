@@ -127,7 +127,7 @@ First, in the @<graph>@ element include the @<graph-high-availability>@ element 
   <graph-name>neo4jsample</graph-name>
   <graph-type>neo4jgraph</graph-type>
   <graph-file>/tmp/rexster-graph</graph-file>
-  <graph-high-availability>true<graph-high-availability>
+  <graph-high-availability>true</graph-high-availability>
   ...
 </graph>
 ```
