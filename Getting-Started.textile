@@ -71,16 +71,16 @@ To look at the properties of an individual graph and what [[Extensions]] it has 
 
 and the result will look like:
 
-```js
+```javascript
 {
-  "version":"*.*",
-  "name":"tinkergraph",
-  "graph":"tinkergraph[vertices:809 edges:8049]",
-  "read_only":false,
-  "type":"com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph",
-  "queryTime":0.623691,
-  "upTime":"0[d]:00[h]:00[m]:24[s]",
-  "extensions":[{"title":"evaluate an ad-hoc Gremlin script for a graph.","href":"tp\/gremlin"}]}
+    "version": "*.*",
+    "name": "tinkergraph",
+    "graph": "tinkergraph[vertices:809 edges:8049]",
+    "read_only": false,
+    "type": "com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph",
+    "queryTime": 0.623691,
+    "upTime": "0[d]:00[h]:00[m]:24[s]"
+}
 ```
 
 Reading more about the [[Basic REST API]] for Rexster will help in learning more about how general access to the graph will work.
