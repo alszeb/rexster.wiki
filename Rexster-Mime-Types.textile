@@ -6,7 +6,7 @@ Mime types are used in the REST API to let consumers choose the format of the da
 
 If the @Accept@ header is not specified, Rexster will return @application/json@ in its response.  Both @application/vnd.rexster+json@ and @application/vnd.rexster-typed+json@ are considered custom types and can be generally applied to all requests with the exception of [[Extension|Extensions]] requests, as they are capable of exposing their own specific content types.
 
-While all three types are "JSON":http://json.org formats, @application/vnd.rexster+json@ and @application/vnd.rexster-typed+json@ provide additional information in their responses which may be important to consumers.  The @application/vnd.rexster+json@ type contains link information regarding configured and available extensions, specifically for the graph, vertex, and edge resource and the @application/vnd.rexster-typed+json@ type is the same but also includes data type information embedded within the returned JSON.
+While all three types are "JSON":http://json.org formats, @application/vnd.rexster+json@ and @application/vnd.rexster-typed+json@ provide additional information in their responses which may be important to consumers.  The @application/vnd.rexster+json@ type contains link information regarding configured and available extensions, specifically for the graph, vertex, and edge resource and the @application/vnd.rexster-typed+json@ type is the same but also includes [[property data type||Property Data Types]] information embedded within the returned JSON.
 
 h1. Examples
 
