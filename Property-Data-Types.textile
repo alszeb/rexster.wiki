@@ -14,27 +14,77 @@ Serialization of graph elements to JSON is handled by the "Blueprints JSONWriter
 
 h1. Getting Results with Data Types
 
-Getting results with data types attached is accomplished through the @showTypes@ parameter.  This value is set to @false@ by default, but when set to @true@ will wrap property results in a JSON object construct showing data type and the value.
+Getting results with data types attached is accomplished by adding the @application/vnd.rexster-typed+json@ [[mime type|Rexster Mime Types]] to the @accept@ header on the request.
 
 ```text
-http://localhost:8182/graphs/gratefulgraph/vertices/337?rexster.showTypes=true
+curl -v -H "Accept:application/vnd.rexster.typed+json" http://localhost:8182/graphs/gratefulgraph/vertices/337
 ```
 
-```js
+```javascript
 {
-    "version":"*.*",
-    "results":{
-        "_type":"vertex",
-        "_id":{"type":"string","value":"337"},
-        "keystring":{"type":"string","value":"123"},
-        "keymap":{"type":"map","value":{"propertyb":{"type":"integer","value":321},"propertya":{"type":"integer","value":123}}},
-        "name":{"type":"string","value":"CHINESE BONES"},
-        "song_type":{"type":"string","value":"cover"},
-        "performances":{"type":"integer","value":1},
-        "keylist":{"type":"list","value":[{"type":"integer","value":100},{"type":"integer","value":200},{"type":"string","value":"(i,300"}]},
-        "type":{"type":"string","value":"song"},
-        "keytyped":{"type":"integer","value":123}},
-        "queryTime":1.092324
+    "version": "*.*",
+    "results": {
+        "_type": "vertex",
+        "_id": {
+            "type": "string",
+            "value": "337"
+        },
+        "keystring": {
+            "type": "string",
+            "value": "123"
+        },
+        "keymap": {
+            "type": "map",
+            "value": {
+                "propertyb": {
+                    "type": "integer",
+                    "value": 321
+                },
+                "propertya": {
+                    "type": "integer",
+                    "value": 123
+                }
+            }
+        },
+        "name": {
+            "type": "string",
+            "value": "CHINESE BONES"
+        },
+        "song_type": {
+            "type": "string",
+            "value": "cover"
+        },
+        "performances": {
+            "type": "integer",
+            "value": 1
+        },
+        "keylist": {
+            "type": "list",
+            "value": [
+                {
+                    "type": "integer",
+                    "value": 100
+                },
+                {
+                    "type": "integer",
+                    "value": 200
+                },
+                {
+                    "type": "string",
+                    "value": "(i,300"
+                }
+            ]
+        },
+        "type": {
+            "type": "string",
+            "value": "song"
+        },
+        "keytyped": {
+            "type": "integer",
+            "value": 123
+        }
+    },
+    "queryTime": 1.092324
 }
 ```
 
