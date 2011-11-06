@@ -168,7 +168,7 @@ You may need to provide the following dependencies to Rexster in the classpath:
 
 h2. Sail
 
-There are several "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html configurations available: Memory Store and Native Store.
+There are several "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html configurations available: Memory Store, Native Store and SPARQL Repository.
 
 h3. Memory Store
 
