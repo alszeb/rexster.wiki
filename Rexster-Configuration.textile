@@ -26,7 +26,7 @@ The XML configuration file has a basic structure as follows:
     <graph>
       <graph-name>gratefulgraph</graph-name>
       <graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>
-      <graph-file>data/graph-example-2.xml</graph-file>
+      <graph-location>data/graph-example-2.xml</graph-location>
       <read-only>false</read-only>
       <extensions>
         <allows>
@@ -70,7 +70,7 @@ A "TinkerGraph":http://wiki.github.com/tinkerpop/gremlin/tinkergraph would be co
 <graph>
   <graph-name>gratefulgraph</graph-name>
   <graph-type>tinkergraph</graph-type>
-  <graph-file>data/graph-example-2</graph-file>
+  <graph-location>data/graph-example-2</graph-location>
   <extensions>...</extensions>
 </graph>
 ```
@@ -81,7 +81,7 @@ The @<graph-type>@ could also be explicitly specified as:
 <graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>
 ```
 
-The @<graph-file>@ element contains the location of the TinkerGraph.  If this value is not specified, then the TinkerGraph will behave as an in-memory graph only.
+The @<graph-location>@ element contains the location of the TinkerGraph.  If this value is not specified, then the TinkerGraph will behave as an in-memory graph only.
 
 h2. Neo4j
 
@@ -91,7 +91,7 @@ A "Neo4j":http://neo4j.org/ graph would be configured as follows:
 <graph>
   <graph-name>neo4jsample</graph-name>
   <graph-type>neo4jgraph</graph-type>
-  <graph-file>/tmp/rexster-graph</graph-file>
+  <graph-location>/tmp/rexster-graph</graph-location>
   <extensions>...</extensions>
   <properties>
     <!-- Memory mapped I/O settings -->
@@ -126,7 +126,7 @@ First, in the @<graph>@ element include the @<graph-high-availability>@ element 
 <graph>
   <graph-name>neo4jsample</graph-name>
   <graph-type>neo4jgraph</graph-type>
-  <graph-file>/tmp/rexster-graph</graph-file>
+  <graph-location>/tmp/rexster-graph</graph-location>
   <graph-high-availability>true</graph-high-availability>
   ...
 </graph>
@@ -192,7 +192,7 @@ h3. Native Store Sail Graph
 <graph>
   <graph-name>sailsample</graph-name>
   <graph-type>nativestoresailgraph</graph-type>
-  <graph-file>tmp/data/sail</graph-file>
+  <graph-location>tmp/data/sail</graph-location>
   <extensions>...</extensions>
 </graph>
 ```
@@ -203,7 +203,26 @@ The @<graph-type>@ could also be explicitly specified as:
 <graph-type>com.tinkerpop.rexster.config.NativeStoreSailGraphConfiguration</graph-type>
 ```
 
-The @<graph-file>@ element is location of the directory containing the Sail data which will be loaded to Rexster .  This value is a required element of configuration.
+The @<graph-location>@ element is location of the directory containing the Sail data which will be loaded to Rexster .  This value is a required element of configuration.
+
+h3. SPARQL Repository Sail Graph
+
+```xml
+<graph>
+  <graph-name>sailsample</graph-name>
+  <graph-type>sparqlrepositorysailgraph</graph-type>
+  <graph-location>http://dbpedia.org/sparql</graph-location>
+  <extensions>...</extensions>
+</graph>
+```
+
+The @<graph-type>@ could also be explicitly specified as:
+
+```text
+<graph-type>com.tinkerpop.rexster.config.SparqlRepositorySailGraphConfiguration</graph-type>
+```
+
+The @<graph-location>@ element is URI to the SPARQL repository which will be loaded to Rexster .  This value is a required element of configuration.
 
 h2. OrientDB
 
@@ -213,7 +232,7 @@ An "OrientDB":http://www.orientechnologies.com/ graph would be configured as fol
 <graph>
   <graph-name>orientdbsample</graph-name>
   <graph-type>orientgraph</graph-type>
-  <graph-file>local:C:/data/graph/graph</graph-file>
+  <graph-location>local:C:/data/graph/graph</graph-location>
   <extensions>...</extensions>
   <properties>
     <username>admin</username>
@@ -228,7 +247,7 @@ The @<graph-type>@ could also be explicitly specified as:
 <graph-type>com.tinkerpop.rexster.config.OrientGraphConfiguration</graph-type>
 ```
 
-The @<graph-file>@ element is the URL to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
+The @<graph-location>@ element is the URI to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
 
 TinkerPop does not officially support remote connections.
 
@@ -240,7 +259,7 @@ A "DEX":http://www.sparsity-technologies.com/dex graph would be configured as fo
 <graph>
   <graph-name>dexsample</graph-name>
   <graph-type>dexgraph</graph-type>
-  <graph-file>/tmp/graph.dex</graph-file>
+  <graph-location>/tmp/graph.dex</graph-location>
   <extensions>...</extensions>
 </graph>
 ```
@@ -251,7 +270,7 @@ The @<graph-type>@ could also be explicitly specified as:
 <graph-type>com.tinkerpop.rexster.config.DexGraphConfiguration</graph-type>
 ```
 
-The @<graph-file>@ element contains the path to the DEX file name.
+The @<graph-location>@ element contains the path to the DEX file name.
 
 h2. RexsterGraph
 
@@ -262,7 +281,7 @@ A "RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementa
   <graph-name>remotetinkergraph</graph-name>
   <graph-type>rexstergraph</graph-type>
   <graph-buffer-size>100</graph-buffer-size>
-  <graph-file>http://remoterexsterserver:8182/tinkergraph</graph-file>
+  <graph-location>http://remoterexsterserver:8182/tinkergraph</graph-location>
   <extensions>...</extensions>
 </graph>
 ```
@@ -273,6 +292,6 @@ The @<graph-type>@ could also be explicitly specified as:
 <graph-type>com.tinkerpop.rexster.config.RexsterGraphGraphConfiguration</graph-type>
 ```
 
-The @<graph-file>@ element contains the URI to the specific graph hosted within the remote Rexster instance.
+The @<graph-location>@ element contains the URI to the specific graph hosted within the remote Rexster instance.
 
 The @<graph-buffer-size>@ element defines the buffer size property for the @RexsterGraph@.
