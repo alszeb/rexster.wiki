@@ -1,4 +1,8 @@
-Mime types are used in the REST API to let consumers choose the format of the data they wish to receive. The format is selected by adding one or more of the following types to the @Accept@ header on each request.
+Mime types are used in the REST API to let consumers choose the format of the data they wish to receive  (via the @Accept@ header), as well as to explain to Rexster the type of content being sent (via the @Content-Type@ header). 
+
+h1. Accept Header
+
+There are three formats that may be set on the @Accept@ header. 
 
 * @application/json@
 * @application/vnd.rexster+json@
@@ -8,7 +12,7 @@ If the @Accept@ header is not specified, Rexster will return @application/json@ 
 
 While all three types are "JSON":http://json.org formats, @application/vnd.rexster+json@ and @application/vnd.rexster-typed+json@ provide additional information in their responses which may be important to consumers.  The @application/vnd.rexster+json@ type contains link information regarding configured and available extensions, specifically for the graph, vertex, and edge resource and the @application/vnd.rexster-typed+json@ type is the same but also includes [[property data type|Property Data Types]] information embedded within the returned JSON.
 
-h1. Examples
+h2. Examples
 
 This first request does not specify the @Accept@ header and therefore Rexster simply returns @application/json@.
 
@@ -18,7 +22,7 @@ curl -v http://localhost:8182/graphs/tinkergraph/edges/11
 
 ```javascript
 {
-    "version": "0.7-SNAPSHOT",
+    "version": "*.*",
     "results": {
         "weight": 0.4000000059604645,
         "_id": "11",
@@ -39,7 +43,7 @@ curl -v -H "Accept:application/vnd.rexster+json" http://localhost:8182/graphs/ti
 
 ```javascript
 {
-    "version": "0.7-SNAPSHOT",
+    "version": "*.*",
     "results": {
         "weight": 0.4000000059604645,
         "_id": "11",
@@ -72,7 +76,7 @@ curl -v -H "Accept:application/vnd.rexster.typed+json" http://localhost:8182/gra
 
 ```javascript
 {
-    "version": "0.7-SNAPSHOT",
+    "version": "*.*",
     "results": {
         "weight": {
             "type": "float",
@@ -99,3 +103,125 @@ curl -v -H "Accept:application/vnd.rexster.typed+json" http://localhost:8182/gra
     ]
 }
 ```
+
+h1. Content-Type Header
+
+There are several formats that may be set on the @Content-Type@ header when doing a POST, PUT, or DELETE operation. 
+
+* @application/x-www-form-urlencoded@
+* @application/json@
+* @application/vnd.rexster+json@
+* @application/vnd.rexster-typed+json@
+
+Rexster also offers the flexibility of performing those operations directly on the [[URI|Mapping a URI to JSON]].  
+
+Rexster's will use [[embedded typing|Property Data Types]] when the @Content-Type@ is set to @application/x-www-form-urlencoded@, @application/vnd.rexster-typed+json@, or is a URI mapping.  If the @Content-Type@ is set to @application/json@ or @application/vnd.rexster+json@ it will use native JSON data types.
+
+h2. Examples
+
+The following curl command POSTs a new vertex to a URI:
+
+```text
+curl -v -X POST "http://localhost:8182/graphs/emptygraph/vertices?x=(integer,123)&y=(s,123)"
+```
+
+and Rexster associates each property with the correct data type:
+
+```javascript
+{
+    "version": "*.*",
+    "results": {
+        "y": "123",
+        "x": 123,
+        "_id": "0",
+        "_type": "vertex"
+    },
+    "queryTime": 1.871345
+}
+```
+
+The following is the same POST without the data type formatting:
+
+```text
+curl -v -X POST "http://localhost:8182/graphs/emptygraph/vertices?x=123&y=123"
+```
+
+and Rexster just assumes that the property values are both strings:
+
+```javascript
+{
+    "version": "*.*",
+    "results": {
+        "y": "123",
+        "x": "123",
+        "_id": "0",
+        "_type": "vertex"
+    },
+    "queryTime": 1.871345
+}
+```
+
+Now consider the POST of @application/json@ using the same parameters:
+
+```text
+curl -v -X POST -H "Content-Type:application/json" -d '{"y":"123","x":123}' "http://localhost:8182/graphs/emptygraph/vertices"
+```
+
+In this case, Rexster uses the native JSON data types.
+
+```javascript
+{
+    "version": "*.*",
+    "results": {
+        "y": "123",
+        "x": 123,
+        "_id": "0",
+        "_type": "vertex"
+    },
+    "queryTime": 0.5959555
+}
+```
+
+The next examples demonstrates what happens an embedded-type request with a @Content-Type@ of @application/json@ is POSTed:
+
+```text
+curl -v -X POST -H "Content-Type:application/json" -d '{"y":"(s,123)","x":"(i,123)"}' "http://localhost:8182/graphs/emptygraph/vertices"
+```
+
+Note below how the embedded-types are not parsed and the data is just stored literally:
+
+```javascript
+{
+    "version": "*.*",
+    "results": {
+        "y": "(s,123)",
+        "x": "(i,123)",
+        "_id": "3",
+        "_type": "vertex"
+    },
+    "queryTime": 0.949773
+}
+```
+
+To get Rexster to parse those types the @Content-Type@ must be set to @application/vnd.rexster-typed+json@ as in:
+
+```text
+curl -v -X POST -H "Content-Type:application/vnd.rexster-typed+json" -d '{"y":"(s,123)","x":"(i,123)"}' "http://localhost:8182/graphs/emptygraph/vertices"
+```
+
+```javascript
+{
+    "version": "*.*",
+    "results": {
+        "y": "123",
+        "x": 123,
+        "_id": "4",
+        "_type": "vertex"
+    },
+    "queryTime": 1.082941
+}
+```
+
+
+
+
