@@ -2,6 +2,8 @@
 
 This cheat sheet provides a review of the RESTful API for Rexster. Note that beyond the query parameters provided in the table below, the standard Rexster parameters @rexster.offset.start@, @rexster.offset.end@, and @rexster.returnKeys@ also work in cases where it makes sense. The @graph@ is the unique name of a graph configured within Rexster. Finally @base@ is the base of the URI and, when running locally, is generally @localhost:8182@.
 
+Please note that there are [[Rexster MIME Types]] that affect operations within the API.
+
 h1. GET Operations
 
 |_. returns |_. uri |_. description |
