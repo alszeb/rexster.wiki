@@ -27,7 +27,7 @@ The XML configuration file has a basic structure as follows:
       <graph-name>gratefulgraph</graph-name>
       <graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>
       <graph-location>data/graph-example-2.xml</graph-location>
-      <read-only>false</read-only>
+      <graph-read-only>false</graph-read-only>
       <extensions>
         <allows>
           <allow>tp:frames</allow>
@@ -52,7 +52,7 @@ The @<graphs>@ element will contain any number of @<graph>@ configurations.  Eac
 * The @<graph-name>@ element must be unique within the list of configured graphs.  
 * The @<graph-enabled>@ element may be applied to any @<graph>@.  Setting its contents to "false" will prevent that graph from loading to Rexster.  If the element is not present at all (or set explicitly to true) the graph will be loaded.
 * The @<graph-type>@ element is the full name of a class that implements the @GraphConfiguration@ interface.  The @GraphConfiguration@ is responsible for using the properties supplied to it from the configuration file to produce a fully configured @Graph@ instance.  This approach allows a plug-in approach to providing new support for Graph implementations without requiring access to Rexster code.  In addition to explicitly specifying the class name, the value of @graph-type@ may contain one of several out-of-the-box options: "tinkergraph", "orientgraph", "neo4jgraph", "memorystoresailgraph", "nativestoresailgraph", and "neo4jsailgraph".  Please read the configuration options for each of these defined below for more information on the configuration options expected for each type.
-* The @<read-only>@ element will configure a graph so that its data cannot be modified.  Set to true to enable this feature.  If the element is not present graphs will default this value to false.
+* The @<graph-read-only>@ element will configure a graph so that its data cannot be modified.  Set to true to enable this feature.  If the element is not present graphs will default this value to false.
 * The @<extensions>@ element defines the [[Extensions]] to be exposed for this graph.   Within @<extensions>@ there are two other elements: @<allows>@ and @<extension>@.
 ** The @<allows>@ element defines a collection of @<allow>@ elements where each contains the Extensions that are to be exposed for this graph.  The value of the @<allow>@ is an expression that consists of a namespace and extension name separated by a colon, as in @namespace:extension@.  Wildcards are allowed where one wishes to configure all extensions in all namespaces identified by Rexster as denoted by @*:*@ and where one wishes to configure all extensions within a given namespace as denoted by @namespace:*@.
 ** Zero or more @<extension>@ elements may exists within @<extensions>@.  The purpose of this element is to pass graph specific configuration options to the Extension.  These configurations will be Extension specific so be sure to check the individual configuration options for that Extension.  There are three expected elements within an @<extension>@ element: @<namespace>@, @<name>@ and @<configuration>@.
