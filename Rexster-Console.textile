@@ -1,7 +1,7 @@
 Rexster Console is a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop similar to the REPL available from "Gremlin":https://github.com/tinkerpop/gremlin/wiki/Using-gremlin-from-the-command-line.  It differs in several ways:
 
 * Script evaluation within Rexster Console occurs remotely on a Rexster server. 
-* Rexster Console communicates with any "JSR223":http://jcp.org/en/jsr/detail?id=223 compliant ScriptEngine hosted within the Rexster server.  The variable pool is shared across each engine. In this way, its possible to make use of each language’s unique expressive qualities when manipulating variables.
+* Rexster Console communicates with any "Gremlin-flavored":https://github.com/tinkerpop/gremlin/wiki/JVM-Language-Implementations "JSR223":http://jcp.org/en/jsr/detail?id=223 compliant ScriptEngine hosted within the Rexster server.  (At this time, Rexster only hosts "Gremlin Groovy":https://github.com/tinkerpop/gremlin/wiki/Using-Gremlin-through-Groovy) The variable pool is shared across each engine. In this way, its possible to make use of each language’s unique expressive qualities when manipulating variables.
 * Rexster Console provides access to configured graphs within Rexster server through the @rexster@ variable that is injected into the variable pool on the server.
 
 h1. Getting Started
@@ -21,48 +21,45 @@ l l,,   l l,,
 opening session with Rexster [localhost:8185]--> ready
 ?h for help
 
-rexster[gremlin]> 
+rexster[gremlin-groovy]> 
 ```
 
 Note the language name in square brackets.  This represents the script engine language that the line will be evaluated with on the server.  It's easy to see what languages are available on the server:
 
 ```text
-rexster[gremlin]> ?l
+rexster[gremlin-groovy]> ?l
 -= Available Languages =-
-?ECMAScript
-?gremlin
-?Groovy
+?gremlin-groovy
 ```
 
-To change languages simply type one of those languages (case sensitive) into the command-line:
+To change languages simply type one of those languages (case sensitive) into the command-line (The following examples are for demonstration purposes only as Gremlin Scala does not yet have a script engine implementation):
 
 ```text
-rexster[gremlin]> ?Groovy
-rexster[Groovy]> 
+rexster[gremlin-groovy]> ?gremlin-scala
+rexster[gremlin-scala]> 
 ```
 
 Variables are shared across script engines within a Rexster Console session.  
 
 ```text
-rexster[gremlin]> x = 1 + 1
+rexster[gremlin-groovy]> x = 1 + 1
 ==>2
-rexster[gremlin]> ?Groovy
-rexster[Groovy]> x = x + 1
+rexster[gremlin-groovy]> ?gremlin-scala
+rexster[gremlin-scala]> x = x + 1
 ==>3
-rexster[Groovy]> ?ECMAScript
-rexster[ECMAScript]> y = x + 1 
-==>4.0
-rexster[ECMAScript]> ?gremlin
-rexster[gremlin]> x + y
+rexster[gremlin-scala]> y = x + 1 
+==>4
+rexster[gremlin-scala]> ?gremlin-groovy
+rexster[gremlin-groovy]> x + y
 ==>7.0
 ```
 
 Getting access to graphs configured within Rexster is allowed through the @rexster@ variable which is a context object on the server.
 
 ```text
-rexster[gremlin]> g = rexster.getGraph("tinkergraph")
+rexster[gremlin-groovy]> g = rexster.getGraph("tinkergraph")
 ==>tinkergraph[vertices:6 edges:6]
-rexster[gremlin]> g.v(1).name
+rexster[gremlin-groovy]> g.v(1).name
 ==>marko
 ```
 
@@ -119,12 +116,11 @@ When establishing a session with Rexster, the @rexster@ context variable is inje
 | getVersion() | Gets the version of Rexster on the server. |
 
 ```text
-
-rexster[gremlin]> graphNames = rexster.graphNames.toArray()
+rexster[gremlin-groovy]> graphNames = rexster.graphNames.toArray()
 ==>tinkergraph
 ==>gratefulgraph
 ==>tinkergraph-readonly
 ==>emptygraph
-rexster[gremlin]> g = rexster.getGraph(graphNames[0])
+rexster[gremlin-groovy]> g = rexster.getGraph(graphNames[0])
 ==>tinkergraph[vertices:6 edges:6]
 ```
