@@ -5,12 +5,12 @@ h1. Accept Header
 There are three formats that may be set on the @Accept@ header. 
 
 * @application/json@
-* @application/vnd.rexster+json@
-* @application/vnd.rexster-typed+json@
+* @application/vnd.rexster-v1+json@
+* @application/vnd.rexster-typed-v1+json@
 
-If the @Accept@ header is not specified, Rexster will return @application/json@ in its response.  Both @application/vnd.rexster+json@ and @application/vnd.rexster-typed+json@ are considered custom types and can be generally applied to all requests with the exception of [[Extension|Extensions]] requests, as they are capable of exposing their own specific content types.
+If the @Accept@ header is not specified, Rexster will return @application/json@ in its response.  Both @application/vnd.rexster-v1+json@ and @application/vnd.rexster-typed-v1+json@ are considered custom types and can be generally applied to all requests with the exception of [[Extension|Extensions]] requests, as they are capable of exposing their own specific content types.
 
-While all three types are "JSON":http://json.org formats, @application/vnd.rexster+json@ and @application/vnd.rexster-typed+json@ provide additional information in their responses which may be important to consumers.  The @application/vnd.rexster+json@ type contains link information regarding configured and available extensions, specifically for the graph, vertex, and edge resource and the @application/vnd.rexster-typed+json@ type is the same but also includes [[property data type|Property Data Types]] information embedded within the returned JSON.
+While all three types are "JSON":http://json.org formats, @application/vnd.rexster-v1+json@ and @application/vnd.rexster-typed-v1+json@ provide additional information in their responses which may be important to consumers.  The @application/vnd.rexster-v1+json@ type contains link information regarding configured and available extensions, specifically for the graph, vertex, and edge resource and the @application/vnd.rexster-typed-v1+json@ type is the same but also includes [[property data type|Property Data Types]] information embedded within the returned JSON.
 
 h2. Examples
 
@@ -35,10 +35,10 @@ curl -v http://localhost:8182/graphs/tinkergraph/edges/11
 }
 ```
 
-The following request to the same resource uses @application/vnd.rexster+json@ and Rexster therefore responds with the same result as above, but includes the list of configured extensions.
+The following request to the same resource uses @application/vnd.rexster-v1+json@ and Rexster therefore responds with the same result as above, but includes the list of configured extensions.
 
 ```text
-curl -v -H "Accept:application/vnd.rexster+json" http://localhost:8182/graphs/tinkergraph/edges/11
+curl -v -H "Accept:application/vnd.rexster-v1+json" http://localhost:8182/graphs/tinkergraph/edges/11
 ```
 
 ```javascript
@@ -68,10 +68,10 @@ curl -v -H "Accept:application/vnd.rexster+json" http://localhost:8182/graphs/ti
 }
 ```
 
-This final request in the example set uses @application/vnd.rexster-typed+json@ and Rexster therefore responds with the same result as above, but includes embedded data types within the JSON itself.
+This final request in the example set uses @application/vnd.rexster-typed-v1+json@ and Rexster therefore responds with the same result as above, but includes embedded data types within the JSON itself.
 
 ```text
-curl -v -H "Accept:application/vnd.rexster.typed+json" http://localhost:8182/graphs/tinkergraph/edges/11
+curl -v -H "Accept:application/vnd.rexster.typed-v1+json" http://localhost:8182/graphs/tinkergraph/edges/11
 ```
 
 ```javascript
@@ -110,12 +110,12 @@ There are several formats that may be set on the @Content-Type@ header when doin
 
 * @application/x-www-form-urlencoded@
 * @application/json@
-* @application/vnd.rexster+json@
-* @application/vnd.rexster-typed+json@
+* @application/vnd.rexster-v1+json@
+* @application/vnd.rexster-typed-v1+json@
 
 Rexster also offers the flexibility of performing those operations directly on the [[URI|Mapping a URI to JSON]].  
 
-Rexster's will use [[embedded typing|Property Data Types]] when the @Content-Type@ is set to @application/x-www-form-urlencoded@, @application/vnd.rexster-typed+json@, or is a URI mapping.  If the @Content-Type@ is set to @application/json@ or @application/vnd.rexster+json@ it will use native JSON data types.
+Rexster's will use [[embedded typing|Property Data Types]] when the @Content-Type@ is set to @application/x-www-form-urlencoded@, @application/vnd.rexster-typed-v1+json@, or is a URI mapping.  If the @Content-Type@ is set to @application/json@ or @application/vnd.rexster-v1+json@ it will use native JSON data types.
 
 h2. Examples
 
@@ -203,10 +203,10 @@ Note below how the embedded-types are not parsed and the data is just stored lit
 }
 ```
 
-To get Rexster to parse those types the @Content-Type@ must be set to @application/vnd.rexster-typed+json@ as in:
+To get Rexster to parse those types the @Content-Type@ must be set to @application/vnd.rexster-typed-v1+json@ as in:
 
 ```text
-curl -v -X POST -H "Content-Type:application/vnd.rexster-typed+json" -d '{"y":"(s,123)","x":"(i,123)"}' "http://localhost:8182/graphs/emptygraph/vertices"
+curl -v -X POST -H "Content-Type:application/vnd.rexster-typed-v1+json" -d '{"y":"(s,123)","x":"(i,123)"}' "http://localhost:8182/graphs/emptygraph/vertices"
 ```
 
 ```javascript
