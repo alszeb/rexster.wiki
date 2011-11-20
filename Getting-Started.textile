@@ -87,7 +87,7 @@ Reading more about the [[Basic REST API]] for Rexster will help in learning more
 
 h1. The Dog House
 
-[[The Dog House]] provides for browser-based access to some of the underlying Rexster services (basic vertex/edge browsing and [[Gremlin|Using Gremlin]] console) and by default is available at: 
+[[The Dog House]] provides for browser-based access to some of the underlying Rexster services (basic vertex/edge browsing and [[Gremlin|Gremlin Extension]] console) and by default is available at: 
 
 @http://localhost:8182/doghouse@
 
