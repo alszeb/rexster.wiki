@@ -36,6 +36,28 @@ The Vertex and Edge Browser lists the graphs that are configured within Rexster.
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-browse.png!
 
+h1. Extensions Launcher
+
+[[Rexster Extensions|Extensions]] can be triggered from within Dog House.  Extensions configured in Rexster are available from within the "Browse" panel as shown in the screenshot below:
+
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-extension-list.png!
+
+As the screenshot above shows, there are three configured extensions: 
+
+* @tp:gremlin@ - the built-in [[Gremlin Extension]].
+* @tp:batch-vertices@ - the "Batch Kibble":https://github.com/tinkerpop/rexster-kibbles/tree/master/batch-kibble for vertices.
+* @tp:batch-edges@ - the "Batch Kibble":https://github.com/tinkerpop/rexster-kibbles/tree/master/batch-kibble for edges.
+
+It is important to note that the extensions listed are sensitive to what is currently being browsed in Dog House.  In other words, if a graph in selected then extensions configured to the graph [[extension point|Extension Points]] are shown and if viewing a vertex or edge within a graph then extensions configured to the vertex or edge extension points are shown.  Extensions shown in Dog House are further limited to @GET@ operations that return JSON.  For example, if an extension only executes via @POST@ it will not be displayed.
+
+Selecting an extension will expand the accordion and display the URI to the extension and the expected parameters as extracted from the [[extension API|Extension Documentation]].  Tooltips on the textboxes for parameters show descriptions from the API.
+
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-extension-expanded.png!
+
+The following screenshot displays the results of the executed extension:
+
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-extension-launched.png!
+
 h1. Gremlin Console
 
 The Gremlin Console looks to simulate a Gremlin session within the browser.  First, ensure that the appropriate graph is selected so that Gremlin scripts are evaluated against the right graph.  Like the Vertex and Edge Browser, the graph listing only includes graphs that are marked as enabled within the configuration.  Once the correct graph is selected, simply use the console as one would use Gremlin in a terminal session.
