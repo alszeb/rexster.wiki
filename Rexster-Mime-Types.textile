@@ -52,17 +52,67 @@ curl -v -H "Accept:application/vnd.rexster-v1+json" http://localhost:8182/graphs
         "_inV": "3",
         "_label": "created"
     },
-    "queryTime": 1.355568,
+    "queryTime": 0.363026,
     "extensions": [
         {
-            "title": "evaluate an ad-hoc Gremlin script for an edge.",
-            "method": "GET",
-            "href": "tp/gremlin"
+            "title": "tp:gremlin",
+            "op": "GET",
+            "description": "evaluate an ad-hoc Gremlin script for an edge.",
+            "name": "gremlin",
+            "parameters": [
+                {
+                    "description": "displays the properties of the elements with their native data type (default is false)",
+                    "name": "rexster.showTypes"
+                },
+                {
+                    "description": "an array of element property keys to return (default is to return all element properties)",
+                    "name": "rexster.returnKeys"
+                },
+                {
+                    "description": "start index for a paged set of data to be returned",
+                    "name": "rexster.offset.start"
+                },
+                {
+                    "description": "end index for a paged set of data to be returned",
+                    "name": "rexster.offset.end"
+                },
+                {
+                    "description": "the Gremlin script to be evaluated",
+                    "name": "script"
+                }
+            ],
+            "href": "http://localhost:8182/graphs/tinkergraph/edges/11/tp/gremlin",
+            "namespace": "tp"
         },
         {
-            "title": "evaluate an ad-hoc Gremlin script for an edge.",
-            "method": "POST",
-            "href": "tp/gremlin"
+            "title": "tp:gremlin",
+            "op": "POST",
+            "description": "evaluate an ad-hoc Gremlin script for an edge.",
+            "name": "gremlin",
+            "parameters": [
+                {
+                    "description": "displays the properties of the elements with their native data type (default is false)",
+                    "name": "rexster.showTypes"
+                },
+                {
+                    "description": "an array of element property keys to return (default is to return all element properties)",
+                    "name": "rexster.returnKeys"
+                },
+                {
+                    "description": "start index for a paged set of data to be returned",
+                    "name": "rexster.offset.start"
+                },
+                {
+                    "description": "end index for a paged set of data to be returned",
+                    "name": "rexster.offset.end"
+                },
+                {
+                    "description": "the Gremlin script to be evaluated",
+                    "name": "script"
+                }
+            ],
+            "href": "http://localhost:8182/graphs/tinkergraph/edges/11/tp/gremlin",
+            "namespace": "tp"
         }
     ]
 }
@@ -71,12 +121,12 @@ curl -v -H "Accept:application/vnd.rexster-v1+json" http://localhost:8182/graphs
 This final request in the example set uses @application/vnd.rexster-typed-v1+json@ and Rexster therefore responds with the same result as above, but includes embedded data types within the JSON itself.
 
 ```text
-curl -v -H "Accept:application/vnd.rexster.typed-v1+json" http://localhost:8182/graphs/tinkergraph/edges/11
+curl -v -H "Accept:application/vnd.rexster-typed-v1+json" http://localhost:8182/graphs/tinkergraph/edges/11
 ```
 
 ```javascript
 {
-    "version": "*.*",
+    "version": "0.7-SNAPSHOT",
     "results": {
         "weight": {
             "type": "float",
@@ -88,17 +138,67 @@ curl -v -H "Accept:application/vnd.rexster.typed-v1+json" http://localhost:8182/
         "_inV": "3",
         "_label": "created"
     },
-    "queryTime": 1.25632,
+    "queryTime": 0.981574,
     "extensions": [
         {
-            "title": "evaluate an ad-hoc Gremlin script for an edge.",
-            "method": "GET",
-            "href": "tp/gremlin"
+            "title": "tp:gremlin",
+            "op": "GET",
+            "description": "evaluate an ad-hoc Gremlin script for an edge.",
+            "name": "gremlin",
+            "parameters": [
+                {
+                    "description": "displays the properties of the elements with their native data type (default is false)",
+                    "name": "rexster.showTypes"
+                },
+                {
+                    "description": "an array of element property keys to return (default is to return all element properties)",
+                    "name": "rexster.returnKeys"
+                },
+                {
+                    "description": "start index for a paged set of data to be returned",
+                    "name": "rexster.offset.start"
+                },
+                {
+                    "description": "end index for a paged set of data to be returned",
+                    "name": "rexster.offset.end"
+                },
+                {
+                    "description": "the Gremlin script to be evaluated",
+                    "name": "script"
+                }
+            ],
+            "href": "http://localhost:8182/graphs/tinkergraph/edges/11/tp/gremlin",
+            "namespace": "tp"
         },
         {
-            "title": "evaluate an ad-hoc Gremlin script for an edge.",
-            "method": "POST",
-            "href": "tp/gremlin"
+            "title": "tp:gremlin",
+            "op": "POST",
+            "description": "evaluate an ad-hoc Gremlin script for an edge.",
+            "name": "gremlin",
+            "parameters": [
+                {
+                    "description": "displays the properties of the elements with their native data type (default is false)",
+                    "name": "rexster.showTypes"
+                },
+                {
+                    "description": "an array of element property keys to return (default is to return all element properties)",
+                    "name": "rexster.returnKeys"
+                },
+                {
+                    "description": "start index for a paged set of data to be returned",
+                    "name": "rexster.offset.start"
+                },
+                {
+                    "description": "end index for a paged set of data to be returned",
+                    "name": "rexster.offset.end"
+                },
+                {
+                    "description": "the Gremlin script to be evaluated",
+                    "name": "script"
+                }
+            ],
+            "href": "http://localhost:8182/graphs/tinkergraph/edges/11/tp/gremlin",
+            "namespace": "tp"
         }
     ]
 }
