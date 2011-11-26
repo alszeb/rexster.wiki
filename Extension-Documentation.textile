@@ -84,7 +84,7 @@ will yield:
         }
     ]
 }
-``` 
+```
 
 In the event that the extension is not properly configured in some way, it will not appear in this list.
 
