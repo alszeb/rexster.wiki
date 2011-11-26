@@ -84,9 +84,7 @@ will yield:
         }
     ]
 }
-```
-
-Note that @extensions@ attribute which contains an array of configured extensions.  The value for the @title@ property comes from the value of the @description@ parameter supplied to @@ExtensionDescriptor@.  The @href@ property defines the relative path to that extension from that base URI.  
+``` 
 
 In the event that the extension is not properly configured in some way, it will not appear in this list.
 
