@@ -4,7 +4,7 @@ Rexster helps provide API documentation to users of the extension in two ways.  
 
 h1. Hypermedia
 
-When accessing a URI [[extension point|Extension Points]], the list of properly configured extensions will be displayed.  Accessing this URI with the built-in [[Gremlin Extension]] configured (remember to set the @Accept@ header with the @application/vnd.rexster+json@ [[Rexster Mime Type|Rexster Mime Types]]):
+When accessing a URI [[extension point|Extension Points]], the list of properly configured extensions will be displayed.  Accessing this URI with the built-in [[Gremlin Extension]] configured (remember to set the @Accept@ header with the @application/vnd.rexster-v1+json@ [[Rexster Mime Type|Rexster Mime Types]]):
 
 ```text
 http://localhost:8182/graphs/tinkergraph/
