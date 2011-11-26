@@ -14,21 +14,75 @@ will yield:
 
 ```javascript
 {
-  "version":"*.*",
-  "name":"tinkergraph",
-  "graph":"tinkergraph[vertices:6 edges:6]",
-  "readOnly":false,
-  "type":"com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph",
-  "queryTime":0.955418,
-  "upTime":"0[d]:00[h]:13[m]:24[s]",
-  "extensions":[
-    {"title":"evaluate an ad-hoc Gremlin script for a graph.","href":"tp\/gremlin"},
-    {"title":"returns the configuration as JSON.","href":"tp-sample\/map-config"},
-    {"title":"a simple ping extension.","href":"tp-sample\/ping"},
-    {"title":"returns the results of the toString() method on the graph.","href":"tp-sample\/simple-path\/some-work"},
-    {"title":"returns the results of the toString() method on the edge.","href":"tp-sample\/simple-path\/other-work"},
-    {"title":"returns the results of the toString() method on the graph.","href":"tp-sample\/simple-root"}
-  ]
+    "version": "*.*",
+    "name": "tinkergraph",
+    "graph": "tinkergraph[vertices:6 edges:6 directory:data/graph-example-1]",
+    "readOnly": false,
+    "type": "com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph",
+    "queryTime": 0.32901,
+    "upTime": "0[d]:00[h]:07[m]:30[s]",
+    "extensions": [
+        {
+            "title": "tp:gremlin",
+            "op": "GET",
+            "description": "evaluate an ad-hoc Gremlin script for a graph.",
+            "name": "gremlin",
+            "parameters": [
+                {
+                    "description": "displays the properties of the elements with their native data type (default is false)",
+                    "name": "rexster.showTypes"
+                },
+                {
+                    "description": "an array of element property keys to return (default is to return all element properties)",
+                    "name": "rexster.returnKeys"
+                },
+                {
+                    "description": "start index for a paged set of data to be returned",
+                    "name": "rexster.offset.start"
+                },
+                {
+                    "description": "end index for a paged set of data to be returned",
+                    "name": "rexster.offset.end"
+                },
+                {
+                    "description": "the Gremlin script to be evaluated",
+                    "name": "script"
+                }
+            ],
+            "href": "http://localhost:8182/graphs/tinkergraph/tp/gremlin",
+            "namespace": "tp"
+        },
+        {
+            "title": "tp:gremlin",
+            "op": "POST",
+            "description": "evaluate an ad-hoc Gremlin script for a graph.",
+            "name": "gremlin",
+            "parameters": [
+                {
+                    "description": "displays the properties of the elements with their native data type (default is false)",
+                    "name": "rexster.showTypes"
+                },
+                {
+                    "description": "an array of element property keys to return (default is to return all element properties)",
+                    "name": "rexster.returnKeys"
+                },
+                {
+                    "description": "start index for a paged set of data to be returned",
+                    "name": "rexster.offset.start"
+                },
+                {
+                    "description": "end index for a paged set of data to be returned",
+                    "name": "rexster.offset.end"
+                },
+                {
+                    "description": "the Gremlin script to be evaluated",
+                    "name": "script"
+                }
+            ],
+            "href": "http://localhost:8182/graphs/tinkergraph/tp/gremlin",
+            "namespace": "tp"
+        }
+    ]
 }
 ```
 
