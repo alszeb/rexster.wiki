@@ -68,7 +68,7 @@ h1. Command Line
 The Rexster Console accepts several parameters for its initialization.
   
 |_. parameter |_. description |
-| -l | The default language to use at startup of the console.  Defaulted to @gremlin@. |
+| -l | The default language to use at startup of the console.  Defaulted to @gremlin-groovy@. |
 | -rh | The host name or IP address of the Rexster server. Defaulted to @localhost@. |
 | -rp | The port of the Rexster server that is serving RexPro. Defaulted to @8185@ |
 | -t | The number of seconds the console will wait for a response from the server. Defaulted to 100. |
