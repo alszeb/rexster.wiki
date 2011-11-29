@@ -32,7 +32,7 @@ rexster[gremlin-groovy]> ?l
 ?gremlin-groovy
 ```
 
-To change languages simply type one of those languages (case sensitive) into the command-line (The following examples are for demonstration purposes only as Gremlin Scala does not yet have a script engine implementation):
+To change languages simply type one of those languages (case sensitive) into the command-line *(The following examples are for demonstration purposes only as Gremlin Scala does not yet have a script engine implementation)*:
 
 ```text
 rexster[gremlin-groovy]> ?gremlin-scala
