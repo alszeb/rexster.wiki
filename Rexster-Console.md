@@ -21,45 +21,47 @@ l l,,   l l,,
 opening session with Rexster [localhost:8185]--> ready
 ?h for help
 
-rexster[gremlin-groovy]> 
+rexster[groovy]> 
 ```
 
 Note the language name in square brackets.  This represents the script engine language that the line will be evaluated with on the server.  It's easy to see what languages are available on the server:
 
 ```text
-rexster[gremlin-groovy]> ?l
+rexster[groovy]> ?l
 -= Available Languages =-
-?gremlin-groovy
+?groovy
 ```
+
+It is important to note that Rexster abbreviates the script engine language names.  For example, @groovy@ is really @gremlin-groovy@.  As Rexster only deals with gremlin-flavored script engines and all script engines to be developed in the future will be prefixed with @gremlin-@, Rexster simply ignores that prefix to make things more succinct.
 
 To change languages simply type one of those languages (case sensitive) into the command-line *(The following examples are for demonstration purposes only as Gremlin Scala does not yet have a script engine implementation)*:
 
 ```text
-rexster[gremlin-groovy]> ?gremlin-scala
-rexster[gremlin-scala]> 
+rexster[groovy]> ?scala
+rexster[scala]> 
 ```
 
 Variables are shared across script engines within a Rexster Console session.  
 
 ```text
-rexster[gremlin-groovy]> x = 1 + 1
+rexster[groovy]> x = 1 + 1
 ==>2
-rexster[gremlin-groovy]> ?gremlin-scala
-rexster[gremlin-scala]> x = x + 1
+rexster[groovy]> ?scala
+rexster[scala]> x = x + 1
 ==>3
-rexster[gremlin-scala]> y = x + 1 
+rexster[scala]> y = x + 1 
 ==>4
-rexster[gremlin-scala]> ?gremlin-groovy
-rexster[gremlin-groovy]> x + y
+rexster[scala]> ?groovy
+rexster[groovy]> x + y
 ==>7.0
 ```
 
 Getting access to graphs configured within Rexster is allowed through the @rexster@ variable which is a context object on the server.
 
 ```text
-rexster[gremlin-groovy]> g = rexster.getGraph("tinkergraph")
+rexster[groovy]> g = rexster.getGraph("tinkergraph")
 ==>tinkergraph[vertices:6 edges:6]
-rexster[gremlin-groovy]> g.v(1).name
+rexster[groovy]> g.v(1).name
 ==>marko
 ```
 
@@ -68,7 +70,7 @@ h1. Command Line
 The Rexster Console accepts several parameters for its initialization.
   
 |_. parameter |_. description |
-| -l | The default language to use at startup of the console.  Defaulted to @gremlin-groovy@. |
+| -l | The default language to use at startup of the console.  Defaulted to @groovy@. |
 | -rh | The host name or IP address of the Rexster server. Defaulted to @localhost@. |
 | -rp | The port of the Rexster server that is serving RexPro. Defaulted to @8185@ |
 | -t | The number of seconds the console will wait for a response from the server. Defaulted to 100. |
@@ -116,11 +118,11 @@ When establishing a session with Rexster, the @rexster@ context variable is inje
 | getVersion() | Gets the version of Rexster on the server. |
 
 ```text
-rexster[gremlin-groovy]> graphNames = rexster.graphNames.toArray()
+rexster[groovy]> graphNames = rexster.graphNames.toArray()
 ==>tinkergraph
 ==>gratefulgraph
 ==>tinkergraph-readonly
 ==>emptygraph
-rexster[gremlin-groovy]> g = rexster.getGraph(graphNames[0])
+rexster[groovy]> g = rexster.getGraph(graphNames[0])
 ==>tinkergraph[vertices:6 edges:6]
 ```
