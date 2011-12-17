@@ -2,7 +2,7 @@
 
 "Gremlin":http://gremlin.tinkerpop.com is a graph-based traversal language developed for "property graphs":http://wiki.github.com/tinkerpop/gremlin/defining-a-property-graph. In combination with Rexster, Gremlin allows users to execute ad-hoc computations on the graph backend. 
 
-Gremlin is exposed through Rexster as an [[Extension|Extensions]] and scripts may be executed via the REST API or through the Gremlin Console in [[The Dog House]].
+Gremlin is exposed through Rexster as an [[Extension|Extensions]] and scripts may be executed via the REST API or through the Gremlin Console in [[The Dog House]].  
 
 h1. Gremlin Use-Cases
 
@@ -78,6 +78,8 @@ Rexster will respond with:
   "queryTime":5.963338
 }
 ```
+
+By default, Rexster uses the @groovy@ flavor of Gremlin for processing scripts.  It is possible to specify other flavors of Gremlin with the @language@ parameter (*Note:* No other Gremlin flavors are exposed at this time.  This feature is for future compatibility).  
 
 h1. Configuration
 
