@@ -58,7 +58,7 @@ The result of GETing this base-URI should look as follows (consider using the "J
 ```js
 {
     "version":"*.*",
-    "name":"Rexster: A RESTful Graph Shell",
+    "name":"Rexster: A Graph Server",
     "graphs":["tinkergraph","gratefulgraph","sailgraph","emptygraph"],
     "queryTime":1.82123,
     "upTime":"0[d]:00[h]:00[m]:07[s]"
