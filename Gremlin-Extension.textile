@@ -260,3 +260,5 @@ curl -v -X POST -d '{"x":{"list":[1,2,3],"text":"test"},"script":"[x.list[0]+x.l
     "queryTime": 3547.145821
 }
 ```
+
+To use the [[Rexster type system|Property Data Types]] for parameters to be placed in the bindings be sure to set @rexster.showTypes@ to @true@ as it will control that data type parsing operation.
