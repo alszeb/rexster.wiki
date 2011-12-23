@@ -246,7 +246,7 @@ h1. Script Engine Bindings
 Parameters can be passed to the Gremlin Extension through the @params@ argument.  These key/values pairs become bindings to the script engine that can then be used in the script itself.  
 
 ```text
-curl -v -X POST -d '{"params":{"list":[1,2,3],"text":"test"},"script":"[list[0]+list[1]+list[2], text]"}' -H "Content-Type:application/json" http://localhost:8182/graphs/tinkergraph/tp/gremlin
+curl -v -X POST -d '{"params":{"list":[1,2,3],"text":"test"},"script":"[list[0]+list[1]+list[2], test]"}' -H "Content-Type:application/json" http://localhost:8182/graphs/tinkergraph/tp/gremlin
 ```
 
 ```JavaScript
