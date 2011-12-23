@@ -243,10 +243,10 @@ For multi-line constructs, its possible to use tools like "cURL":http://en.wikip
 
 h1. Script Engine Bindings
 
-All parameters passed to the Gremlin Extension that are not expected by the extension itself become bindings to the script engine that can then be used in the script itself.  
+Parameters can be passed to the Gremlin Extension through the @params@ argument.  These key/values pairs become bindings to the script engine that can then be used in the script itself.  
 
 ```text
-curl -v -X POST -d '{"x":{"list":[1,2,3],"text":"test"},"script":"[x.list[0]+x.list[1]+x.list[2], x.text]"}' -H "Content-Type:application/json" http://localhost:8182/graphs/tinkergraph/tp/gremlin
+curl -v -X POST -d '{"params":{"list":[1,2,3],"text":"test"},"script":"[list[0]+list[1]+list[2], text]"}' -H "Content-Type:application/json" http://localhost:8182/graphs/tinkergraph/tp/gremlin
 ```
 
 ```JavaScript
