@@ -2,6 +2,7 @@ Rexster's Dog House is a browser-based interface to Rexster and currently provid
 
 * Vertex and Edge Browser - View vertices and edges for a selected graph.
 * Filter graph elements by index.
+* Basic graph visualization with "JavaScript InfoVis Toolkit":http://thejit.org.
 * Launch [[Extensions]].
 * Gremlin Console - Simulates a Gremlin console session against a selected graph.
 
@@ -36,6 +37,22 @@ h1. Vertex and Edge Browser
 The Vertex and Edge Browser lists the graphs that are configured within Rexster.  Rexster will only shows those graphs which are marked as enabled within the configuration.  Selecting a graph yields the opportunity to browse vertices or edges.  A pager at the top and bottom of the browse panel listing vertices or edges allows one to cycle through the listing and the multi-cornered arrow button within each drills through to a detailed view of that element.  From there it is possible to see other graph elements associated with the one selected.
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-browse.png!
+
+Note the small magnifying glass button to the right of the move next button on the pager.  The button will display a filtering dialog box which allows you to select the index to search by and the key/value for the filter.
+
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-index.png!
+
+When you click the Filter button the vertex/edge browser will page through the results returned by the index.  To cancel the filtering, simply click the Remove button, which will appear to the right of the Filter button after a filter is created.
+
+The value field of the filtering dialog box allows [[Rexster typing|Property Data Types]], so if your index is an integer value, you can enter @(i,10)@ to get your results.
+
+h1. Graph Visualization
+
+You can visualize parts of a graph from a starting vertex.  Click the Visualize button attached to each vertex to display a the vertex and its connected vertices.
+
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-viz.png!
+
+You can expand the visualization by right-clicking any vertex in the graph to include the connections of that vertex.  Left-clicking a vertex or edge will display the properties of that graph element in the right-hand panel.  Standard pan operations are supported by dragging and zooming is controlled with the mouse wheel.
 
 h1. Extensions Launcher
 
