@@ -262,3 +262,19 @@ curl -v -X POST -d '{"params":{"list":[1,2,3],"text":"test"},"script":"[list[0]+
 ```
 
 To use the [[Rexster type system|Property Data Types]] for parameters to be placed in the bindings be sure to set @rexster.showTypes@ to @true@ as it will control that data type parsing operation.
+
+h1. Troubleshooting
+
+It's important to ensure that the Gremlin Extension returns data that can be converted to valid JSON.  A common case where this does not happen is when a Gremlin script returns data that places a null value in a position where it must become a key in the returned JSON.  JSON does not support a null value in the key and  therefore the Gremlin Extension will return a "Null key" error.
+
+The following is an example script that presents such a situation:
+
+```text
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=m=[:];g.V.age.groupCount(m).iterate();m;
+```
+
+Since @age@ is not an available property of @V@, the script will produce a map that has a @null@ key.  One way to work around this would be to filter out nulls as in:
+
+```text
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=m=[:];g.V.age.filter{it!=null}.groupCount(m).iterate();m;
+```
