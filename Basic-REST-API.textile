@@ -63,7 +63,7 @@ h1. DELETE Operations
 ^1^ Only applies to @SailGraph@ configurations.
 ^2^ Underlying graph database implementations must support the ability to assign the edge/vertex identifier.  In cases where the graph database does not support the identifier (ie. Neo4j), the identifier supplied with be ignored and the graph assigned identifier will be returned in the JSON after successful graph element creation.
 
-In all cases, parameters may be POSTed or PUTed on the [[URI|Mapping a URI to JSON]], as form data or as JSON using one of the [[Rexster MIME Types]].
+In all cases, parameters may be POSTed or PUTed on the [[URI|Mapping a URI to JSON]] or as JSON using one of the [[Rexster MIME Types]].
 
 h1. Rexster Parameters
 
