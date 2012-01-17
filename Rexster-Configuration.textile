@@ -3,7 +3,7 @@ Rexster is configured through an "XML configuration file":http://github.com/tink
 By default, Rexster will first try to read @rexster.xml@ from the root of the working directory.  If it cannot be found there, it will load the @rexster.xml@ sample as a resource.  To use a file other than those two, simply specify the file with @-c@ on the [[Command Line]] at start:
 
 ```text
-rexster.sh -c my-rexster.xml
+rexster.sh -s -c my-rexster.xml
 ```
 
 h1. XML Configuration
