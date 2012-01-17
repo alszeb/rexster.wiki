@@ -6,7 +6,7 @@ Rexster Console is a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop si
 
 h1. Getting Started
 
-To start the console, first ensure that the Rexster server is running, then start the console from the command line:
+To start the console, first ensure that the Rexster server is running, then start the console from the command line (this assumes that Rexster is not [[configured|Rexster Security]] with authentication turned on):
 
 ```text
 rexster-console.sh
@@ -75,6 +75,8 @@ The Rexster Console accepts several parameters for its initialization.
 | -rp | The port of the Rexster server that is serving RexPro. Defaulted to @8185@ |
 | -t | The number of seconds the console will wait for a response from the server. Defaulted to 100. |
 | -e | A script file to execute remotely. |
+| -u | Username (only required if default authentication is turned on) |
+| -p | Password (only required if default authentication is turned on) |
 | -h | Displays the help message. |
 
 Common usage:
