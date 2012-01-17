@@ -1,0 +1,9 @@
+Rexster supports a simple authentication model allowing [[configuration|Rexster Configuration]] through @rexster.xml@.  The model is extensible to allow Rexster users to plug-in their own security implementations with relative ease.  The authentication process extends across all aspects of Rexster to include [[REST|Basic REST API]], [[Dog House|the Dog House]] and [[Rexster Console]] access.
+
+From a REST and Dog House perspective, Rexster supports "Basic Authentication":http://en.wikipedia.org/wiki/Basic_access_authentication with the @default@ configuration.  To make a REST API call to Rexster with authentication turned on:
+
+```text
+curl -H "Authorization:Basic cmV4c3RlcjpyZXhzdGVy" http://localhost:8182/graphs
+```
+
+Where the username and password is formatted to "username:password" and Base 64 encoded.  In the case of Dog House, the browser will produce an authentication dialog box to capture the username and password.
