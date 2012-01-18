@@ -14,7 +14,8 @@ The @@RexsterContext@ annotation tells Rexster to inject resources internal to R
 | ExtensionMethod | Provides access to the reflected @Method@ as well as the @ExtensionDefinition@ and @ExtensionDescriptor@.  It also provides the @getExtensionApiAsJson@ helper method for getting API information to return as JSON. |
 | UriInfo | The requested URI. |
 | HttpServletRequest | The actual servlet request made. |
-| RexsterResourceContext | A container for the @UriInfo@, @HttpServletRequest@, @ExtensionMethod@, @RexsterApplicationGraph@ and two request objects: one that is [[mapped|Mapping a URI to JSON]] to JSON and one that just contains the raw values passed to Rexster |
+| SecurityContext | Allows access to the name of the user who logged in (if [[authentication|Rexster Security]] services are turned on). |
+| RexsterResourceContext | A container for the @UriInfo@, @HttpServletRequest@, @ExtensionMethod@, @RexsterApplicationGraph@, @SecurityContext@ and two request objects: one that is [[mapped|Mapping a URI to JSON]] to JSON and one that just contains the raw values passed to Rexster |
 | Edge | The requested edge given a @GRAPH@ or @EDGE@ @@ExtensionPoint@. |
 | Vertex | The requested edge given a @GRAPH@ or @EDGE@ @@ExtensionPoint@. |
 
