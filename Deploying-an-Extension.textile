@@ -46,7 +46,7 @@ We now need to consider the configuration of individual extensions.  In this cas
 </graph>
 ```
 
-At this point, Rexster is ready to start serving the Sample Kibbles.  [[Start Rexster|Getting Started]] and access @http://localhost:8182/graphs/tinkergraph@ being sure to set the @Accept@ header with the @application/vnd.rexster+json@ [[Rexster Mime Type|Rexster Mime Types]]:
+At this point, Rexster is ready to start serving the Sample Kibbles.  [[Start Rexster|Getting Started]] and access @http://localhost:8182/graphs/tinkergraph@ being sure to set the @Accept@ header with the @application/vnd.rexster-v1+json@ [[Rexster Mime Type|Rexster Mime Types]]:
 
 ```javascript
 {
