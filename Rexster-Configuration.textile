@@ -114,6 +114,7 @@ A "TinkerGraph":http://wiki.github.com/tinkerpop/gremlin/tinkergraph would be co
   <graph-name>gratefulgraph</graph-name>
   <graph-type>tinkergraph</graph-type>
   <graph-location>data/graph-example-2</graph-location>
+  <graph-mock-tx>true</graph-mock-tx>
   <extensions>...</extensions>
 </graph>
 ```
@@ -124,7 +125,7 @@ The @<graph-type>@ could also be explicitly specified as:
 <graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>
 ```
 
-The @<graph-location>@ element contains the location of the TinkerGraph.  If this value is not specified, then the TinkerGraph will behave as an in-memory graph only.
+The @<graph-location>@ element contains the location of the TinkerGraph.  If this value is not specified, then the TinkerGraph will behave as an in-memory graph only.  The @</graph-mock-tx>@ element allows the TinkerGraph to behave as a "mock":https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/util/MockTinkerTransactionalGraph.java @TransactionalGraph@.  This implementation is *NOT* actually transactional.  It is for testing purposes only.
 
 h2. Neo4j
 
