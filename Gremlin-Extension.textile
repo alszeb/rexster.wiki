@@ -20,7 +20,6 @@ In general, using the @GremlinExtension@ provided with Rexster, various graph ma
 
 h1. Executing Scripts
 
-
 The Gremlin Extension is exposed on the following @ExtensionPoint@ options: graphs, vertices and edges which means it is available on the following URIs:
 
 ```text
@@ -94,9 +93,18 @@ The Gremlin Extension does not require any specific configuration beyond includi
     <allows>
       <allow>tp:gremlin</allow>
     </allows>
+    <extension>
+      <namespace>tp</namespace>
+      <name>gremlin</name>
+      <configuration>
+        <scripts>script-directory</scripts>
+      </configuration>
+    </extension>
   </extensions>
 </graph>
 ```
+
+The @<configuration>@ element is an optional element which contains a single @<scripts>@ child element, which represents a directory that Rexster can access for Gremlin script files.  The script files must be suffixed with a @.gremlin@ extension for Rexster to find them.  You can read more about how to utilize these script files below.
 
 h1. Example Gremlin Script in URI	 	
 	 	
@@ -129,19 +137,21 @@ The returned JSON is provided below.
 
 ```javascript
 {
-   "message":"no script provided",
-   "queryTime":3,
-   "api":{
-      "description":"evaluate an ad-hoc Gremlin script",
-      "parameters":{
-         "rexster.showTypes":"displays the properties of the elements with their native data type (default is false)",
-         "rexster.returnKeys":"the element property keys to return (default is to return all element properties)",
-         "rexster.offset.start":"start index for a paged set of data to be returned",
-         "rexster.offset.end":"end index for a paged set of data to be returned",
-         "script":"the Gremlin script to be evaluated"
-      }
-   },
-   "success":false
+  "message": "no scripts provided",
+  "api": {
+    "description": "evaluate an ad-hoc Gremlin script for a graph.",
+    "parameters": {
+      "rexster.returnKeys": "an array of element property keys to return (default is to return all element properties)",
+      "rexster.showTypes": "displays the properties of the elements with their native data type (default is false)",
+      "load": "a list of 'stored procedures' to execute prior to the 'script' (if 'script' is not specified then the last script in this argument will return the values",
+      "rexster.offset.end": "end index for a paged set of data to be returned",
+      "rexster.offset.start": "start index for a paged set of data to be returned",
+      "params": "a map of parameters to bind to the script engine",
+      "language": "the gremlin language flavor to use (default to groovy)",
+      "script": "the Gremlin script to be evaluated"
+    }
+  },
+  "success": false
 }
 ```
 
@@ -237,11 +247,7 @@ http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.idx(%22vertices%22)
 }
 ```
 
-h1. Using Multi-Line Scripts 
-
-For multi-line constructs, its possible to use tools like "cURL":http://en.wikipedia.org/wiki/CURL to post JSON to the traversal service instead of relying on the conversion of the URI query parameters to be mapped to JSON (see [[Mapping a URI to JSON]]). However, you can also use newline characters in your URI.
-
-h1. Script Engine Bindings
+h2. Script Engine Bindings
 
 Parameters can be passed to the Gremlin Extension through the @params@ argument.  These key/values pairs become bindings to the script engine that can then be used in the script itself.  
 
@@ -262,6 +268,65 @@ curl -v -X POST -d '{"params":{"list":[1,2,3],"text":"test"},"script":"[list[0]+
 ```
 
 To use the [[Rexster type system|Property Data Types]] for parameters to be placed in the bindings be sure to set @rexster.showTypes@ to @true@ as it will control that data type parsing operation.
+
+h2. Load Parameter
+
+It is possible to execute "stored procedures" by utilizing the @load@ parameter.  The load parameter accepts an array of Gremlin script file names that must exist in the configured @scripts@ directory of @rexster.xml@ (as part of the Gremlin configuration described above).  Those script files are executed in order prior to the execution of the Gremlin script passed on the @script@ argument.  In the event that no @script@ parameter is supplied the return value of the Gremlin Extension ends up being the output of the final script passed to @load@ parameter.
+
+The benefit of storing these scripts on the server is that globally reusable functions and algorithms can be centralized and protected on the server.  In doing this, it makes it possible to keep heavy logic on the server (which may amount to many lines of Gremlin) and simply reference those functions from the @script@ argument.  
+
+For example, add two server-side script files to the directory configured in @rexster.xml@:
+
+* vertices.gremlin
+* filter-age.gremlin
+
+The @vertices.gremlin@ script simply contains a script that puts the list of vertices into a variable, called @vx@, in the script engine context:
+
+```groovy
+vx = g.V;
+```
+
+The @filter-age.gremlin@ script contains a generic function that filters a list of vertices.
+
+```groovy
+def filterOver30(vertices) {
+  return vertices.filter{it.age > 30}
+} 
+```
+
+You can then make use of these functions with the following REST API call:
+
+```text
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=filterOver30(vx)&load=[vertices,filter-age]
+```
+
+The URI references both scripts as an array in the @load@ parameter (note that the files are referenced by name without the @.gremlin@ extension).  The @script@ argument calls the @filterOver30@ function and passes in the list of vertices established by the @vertices.gremlin@ script.  This call returns the following:
+
+```javascript
+{
+  "results": [
+    {
+      "name": "peter",
+      "age": 35,
+      "_id": "6",
+      "_type": "vertex"
+    },
+    {
+      "name": "josh",
+      "age": 32,
+      "_id": "4",
+      "_type": "vertex"
+    }
+  ],
+  "success": true,
+  "version": "0.8-SNAPSHOT",
+  "queryTime": 12.299851
+}
+```
+
+h1. Using Multi-Line Scripts 
+
+For multi-line constructs, its possible to use tools like "cURL":http://en.wikipedia.org/wiki/CURL to post JSON to the traversal service instead of relying on the conversion of the URI query parameters to be mapped to JSON (see [[Mapping a URI to JSON]]). However, you can also use newline characters in your URI.
 
 h1. Troubleshooting
 
