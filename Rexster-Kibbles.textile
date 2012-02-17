@@ -10,8 +10,8 @@ see also "Deploying an Extension":https://github.com/tinkerpop/rexster/wiki/Depl
 
 h1. The Kibbles
 
-* "Sample Kibbles":https://github.com/tinkerpop/rexster/rexster-kibbles/tree/master/sample-kibbles - a few well documented extension samples that should help those who want to get started extending Rexster
-* "Frames Kibble":https://github.com/tinkerpop/rexster/rexster-kibbles/tree/master/frames-kibble - expose graph elements through a  _frame_ in the REST API
-* "SPARQL Kibble":https://github.com/tinkerpop/rexster/rexster-kibbles/tree/master/sparql-kibble - execute SPARQL queries on a graph.
-* "Batch Kibble":https://github.com/tinkerpop/rexster/rexster-kibbles/tree/master/batch-kibble - execute a series of operations in a batch/transaction.
+* "Sample Kibbles":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sample-kibbles - a few well documented extension samples that should help those who want to get started extending Rexster
+* "Frames Kibble":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/frames-kibble - expose graph elements through a  _frame_ in the REST API
+* "SPARQL Kibble":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sparql-kibble - execute SPARQL queries on a graph.
+* "Batch Kibble":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/batch-kibble - execute a series of operations in a batch/transaction.
 * more to come!
