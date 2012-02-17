@@ -1,4 +1,4 @@
-[[https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-kibbles-logo.png]] <a href="https://github.com/tinkerpop/rexster/downloads">[[https://github.com/tinkerpop/blueprints/raw/master/doc/images/tinkerpop-download.png|align=right|float]]</a>
+[[https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-kibbles-logo.png]] 
 
 Rexster Kibbles is a collection of general-purpose extensions for "Rexster":http://rexster.tinkerpop.com. Each "kibble" (extension) is its own self-contained project in the repository. To install a kibble:
 
