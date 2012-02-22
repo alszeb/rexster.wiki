@@ -1,12 +1,34 @@
-All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2 repository identified below.
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-santas-little-helper.png
+
+h3. Version 0.8 (Santa's Little Helper -- NOT OFFICIALLY RELEASED YET)
 
 ```xml
-<repository>
-  <id>tinkerpop-repository</id>
-  <name>TinkerPop Maven2 Repository</name>
-  <url>http://tinkerpop.com/maven2</url>
-</repository>
+ <dependency>
+  <groupId>com.tinkerpop.rexster</groupId>
+  <artifactId>rexster</artifactId>
+  <version>0.8-SNAPSHOT</version>
+</dependency>
 ```
+
+* Added @PUT@ to the Indices resource to place elements in an index.  This changes split this functionality away from @POST@.  @POST@ is now only for creating new indices.
+* @DELETE@ of index elements now accepts parameters to be sent as an entity on the request.
+* Fix PermGen issues with Gremlin processing.  This is bit of a stop gap fix in that it simply resets the engine after so many script executions.
+* The Gremlin Extension now includes a @language@ parameter so that one can specify the flavor of Gremlin that is being used.
+* Gremlin Extension takes a @params@ extension and applies the keys and values within it to the bindings of the Gremlin script engine.
+* Dog House uses require.js for module loading.
+* Simple graph visualization through "JIT":http://thejit.org.
+* Dog House provides a filter option when browsing vertices and edges.  Filters are backed by indices such that the user can select an index then specify a key/value to filter the paged results by.
+* Dropped support for support for @application/x-www-form-urlencoded@.
+* Basic authentication configurable through @rexster.xml@ and extensible via extensions to @AbstractSecurityFilter@.
+* Better handling of null values being passed to Gremlin Extension as bindings.
+* Allow configuration of the Rexster server host in @rexster.xml@.
+* Launching an extension from Dog House that fails now properly removes the "Loading" spinner and displays the error.
+* Encode the URI for extensions launched in Dog House so that they are properly encoded for cut and paste use.
+* Added a mock @TransactionalGraph@ implementation so that a @TinkerGraph@ can be tested in a transactional mode (configured through @rexster.xml@).
+* Results from the Gremlin Extension that are @Iterator@ implementations are now paging properly.
+* Added the @load@ parameter to the Gremlin Extension so that it is possible to execute server-side stored Gremlin scripts.
+* Gremlin Extension can be configured so that it does not execute scripts sent on the @script@ parameter leaving it to only process server-side scripts with the @load@ parameter.
+* Gremlin Extension can be configured to cache server-side scripts.
 
 ==<hr/>==
 
