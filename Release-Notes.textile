@@ -1,12 +1,32 @@
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-santas-little-helper.png!
 
-h3. Version 0.8 (Santa's Little Helper -- NOT OFFICIALLY RELEASED YET)
+h3. Version 0.8 (Santa's Little Helper -- February 28, 2012)
 
 ```xml
- <dependency>
-  <groupId>com.tinkerpop.rexster</groupId>
+<dependency>
+  <groupId>com.tinkerpop</groupId>
   <artifactId>rexster</artifactId>
-  <version>0.8-SNAPSHOT</version>
+  <version>0.8</version>
+</dependency>
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>batch-kibble</artifactId>
+  <version>0.8</version>
+</dependency>
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>frames-kibble</artifactId>
+  <version>0.8</version>
+</dependency>
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>sample-kibbles</artifactId>
+  <version>0.8</version>
+</dependency>
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>sparql-kibble</artifactId>
+  <version>0.8</version>
 </dependency>
 ```
 
@@ -29,6 +49,8 @@ h3. Version 0.8 (Santa's Little Helper -- NOT OFFICIALLY RELEASED YET)
 * Added the @load@ parameter to the Gremlin Extension so that it is possible to execute server-side stored Gremlin scripts.
 * Gremlin Extension can be configured so that it does not execute scripts sent on the @script@ parameter leaving it to only process server-side scripts with the @load@ parameter.
 * Gremlin Extension can be configured to cache server-side scripts.
+* Sample Kibble
+** Secure Sample Kibble shows how to get a @Principal@ from the @SecurityContext@.
 
 ==<hr/>==
 
