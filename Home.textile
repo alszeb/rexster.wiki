@@ -65,4 +65,15 @@ http://localhost:8182/graphs/tinkergraph/vertices/1
 
 ==<hr/>==
 
+```xml
+<!-- * can be rexster-server or rexster-kibbles -->
+<dependency>
+   <groupId>com.tinkerpop.rexster</groupId>
+   <artifactId>rexster-*</artifactId>
+   <version>1.5</version>
+</dependency>
+```
+
+Non-Maven users can get the raw jars from Apache's "Central Repository":http://search.maven.org/#browse%7C1398694123.
+
 fn1. Rexster documentation is up to date with the current Rexster "codebase":http://github.com/tinkerpop/rexster/tree/master, not with the latest Rexster "release":http://github.com/tinkerpop/rexster/downloads.
