@@ -72,7 +72,7 @@ As you can see, the list of extensions configured and available are listed.  Not
 
 h1. Service Loader
 
-Rexster uses @ServiceLoader@ to expose available extensions.  When developing an extension to Rexster, it is necessary to include a @com.tinkerpop.rexster.extension.RexsterExtension@ file in @META-INF/services@ of the packaged extension to include the extensions to be exposed.  In the case of the Sample Kibbles, "the file":https://github.com/tinkerpop/rexster-kibbles/blob/8002e7d53c3596b211a6c386f5b80ad83f70f895/sample-kibbles/src/main/resources/META-INF/services/com.tinkerpop.rexster.extension.RexsterExtension lists each of the extensions to be made available through Rexster:
+Rexster uses @ServiceLoader@ to expose available extensions.  When developing an extension to Rexster, it is necessary to include a @com.tinkerpop.rexster.extension.RexsterExtension@ file in @META-INF/services@ of the packaged extension to include the extensions to be exposed.  In the case of the Sample Kibbles, "the file":https://github.com/tinkerpop/rexster/blob/master/rexster-kibbles/sample-kibbles/src/main/resources/META-INF/services/com.tinkerpop.rexster.extension.RexsterExtension lists each of the extensions to be made available through Rexster:
 
 ```text
 com.tinkerpop.rexster.kibbles.sample.MapConfigurationExtension
