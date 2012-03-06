@@ -1,4 +1,4 @@
-Rexster Console is a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop similar to the REPL available from "Gremlin":https://github.com/tinkerpop/gremlin/wiki/Using-gremlin-from-the-command-line.  It differs in several ways:
+Rexster Console is a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop similar to the REPL available from "Gremlin":https://github.com/tinkerpop/gremlin/wiki/Getting-Started.  It differs in several ways:
 
 * Script evaluation within Rexster Console occurs remotely on a Rexster server. 
 * Rexster Console communicates with any "Gremlin-flavored":https://github.com/tinkerpop/gremlin/wiki/JVM-Language-Implementations "JSR223":http://jcp.org/en/jsr/detail?id=223 compliant ScriptEngine hosted within the Rexster server.  (At this time, Rexster only hosts "Gremlin Groovy":https://github.com/tinkerpop/gremlin/wiki/Using-Gremlin-through-Groovy) The variable pool is shared across each engine. In this way, its possible to make use of each language’s unique expressive qualities when manipulating variables.
