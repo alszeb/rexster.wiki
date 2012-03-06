@@ -1,6 +1,6 @@
 [[http://www.wpclipart.com/animals/dogs/cartoon_dogs/cartoon_dogs_6/cartoon_dog_T.png|width=100px]]
 
-Deploying an extension is not difficult.  To demonstrate the process involved, we will use the [[Sample Kibbles|https://github.com/tinkerpop/rexster-kibbles/tree/master/sample-kibbles]].  
+Deploying an extension is not difficult.  To demonstrate the process involved, we will use the [[Sample Kibbles|https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sample-kibbles]].  
 
 After building Sample Kibbles with Maven (@mvn clean install@), copy the @sample-kibbles-*.jar@ file (where @*@ refers to the version of kibbles you are building) to the @REXSTER_HOME/ext@ directory.  
 
