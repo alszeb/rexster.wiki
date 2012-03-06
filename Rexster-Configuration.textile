@@ -108,7 +108,7 @@ The following sections define the common settings for each available graph type:
 
 h2. TinkerGraph
 
-A "TinkerGraph":http://wiki.github.com/tinkerpop/gremlin/tinkergraph would be configured as follows:
+A "TinkerGraph":https://github.com/tinkerpop/blueprints/wiki/tinkergraph would be configured as follows:
 
 ```xml
 <graph>
@@ -163,7 +163,7 @@ The @<properties>@ element contains neo4j specific configuration values.  Any en
 
 h3. Neo4j High Availability Cluster
 
-The configuration for "Neo4j HA":http://wiki.neo4j.org/content/High_Availability_Cluster is quite similar to setting up a standard Neo4j configuration within Rexster.  Once a cluster is established, there are just two exceptions to consider when doing the Rexster-side configuration.
+The configuration for "Neo4j HA":http://docs.neo4j.org/chunked/stable/ha.html is quite similar to setting up a standard Neo4j configuration within Rexster.  Once a cluster is established, there are just two exceptions to consider when doing the Rexster-side configuration.
 
 First, in the @<graph>@ element include the @<graph-high-availability>@ element to tell Rexster to use HA connectivity as follows:
 
