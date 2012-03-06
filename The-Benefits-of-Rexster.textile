@@ -6,4 +6,4 @@ Before diving into Rexster, its good to know what Rexster was designed for and w
 * Rexster allows any Blueprints-enabled graph to exist as a standalone server. Thus, multiple clients communicate with the same graph database through Rexster.
 * Rexster provides ad-hoc queries through the graph traversal language "Gremlin":http://gremlin.tinkerpop.com.
 * Rexster is extensible given the power of [[Extensions]] providing developer friendly classes that support common graph use cases such as searching, ranking, and recommendation.
-* The Rexster community provides a set of BSD-licensed extensions through the "Rexster Kibbles":http://rexster-kibbles.tinkerpop.com.
+* The Rexster community provides a set of BSD-licensed extensions through the [[Rexster Kibbles]].
