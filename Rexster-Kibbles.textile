@@ -6,7 +6,7 @@ Rexster Kibbles is a collection of general-purpose extensions for "Rexster":http
 # Drop the @jar@ into the @ext/@ directory of your Rexster server
 # Start (or restart) the server.
 
-see also "Deploying an Extension":https://github.com/tinkerpop/rexster/wiki/Deploying-an-Extension for information on configuration of rexster.xml
+See also [[Deploying an Extension]] for information on configuration of rexster.xml
 
 h1. The Kibbles
 
