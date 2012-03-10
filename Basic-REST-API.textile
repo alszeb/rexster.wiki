@@ -62,7 +62,7 @@ h1. DELETE Operations
 
 ^1^ Only applies to @SailGraph@ configurations.
 ^2^ Underlying graph database implementations must support the ability to assign the edge/vertex identifier.  In cases where the graph database does not support the identifier (ie. Neo4j), the identifier supplied with be ignored and the graph assigned identifier will be returned in the JSON after successful graph element creation.
-^3^ Note that when POSTing an index you may also pass a @params@ query string argument.  This argument allows configuration parameters to be passed into the index itself (support of this feature is specific to the graph implementation itself).  Please read the Neo4j Blueprints implementation for an "example":https://github.com/tinkerpop/blueprints/wiki/Neo4j-Implementation on how to configure an index.
+^3^ Note that when POSTing an index you may also pass a @params@ query string argument.  This argument allows configuration parameters to be passed into the index itself (support of this feature is specific to the graph implementation itself).  Please read the Neo4j Blueprints implementation for an "example":https://github.com/tinkerpop/blueprints/wiki/Neo4j-Implementation on how to configure an index.  The @params@ argument is [[parsed to JSON|Mapping a URI to JSON]] so a query string that looked like @params.to_lower_case=true&params.type=fulltext&params.provider=lucene@ would construct a map of three index parameters.
 
 In all cases, parameters may be POSTed or PUTed on the [[URI|Mapping a URI to JSON]] or as JSON using one of the [[Rexster MIME Types]].
 
