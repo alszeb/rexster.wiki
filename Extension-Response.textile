@@ -2,7 +2,7 @@ All methods to be exposed as extensions must return an @ExtensionResponse@.  The
 
 h1. ok
 
-The @ok@ method of the @ExtensionResponse@ will build a response with a 200 status code.  The following is a simple example from the "Sample Kibbles":https://github.com/tinkerpop/rexster-kibbles/tree/master/sample-kibbles project:
+The @ok@ method of the @ExtensionResponse@ will build a response with a 200 status code.  The following is a simple example from the "Sample Kibbles":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sample-kibbles project:
 
 ```java
 Map<String, String> map = new HashMap<String, String>();
