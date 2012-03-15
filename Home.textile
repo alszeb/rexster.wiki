@@ -2,7 +2,7 @@
 
 Rexster is a multi-faceted graph server that exposes any "Blueprints":http://blueprints.tinkerpop.com graph (e.g. "TinkerGraph":https://github.com/tinkerpop/blueprints/wiki/TinkerGraph, "Neo4j":http://neo4j.org, "OrientDB":http://www.orientechnologies.com/orient-db.htm, "DEX":http://www.sparsity-technologies.com/dex, and "Sail RDF Stores":http://www.openrdf.org) through several mechanisms with a general focus on "REST":http://en.wikipedia.org/wiki/Representational_State_Transfer. This "HTTP":http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol "web service":http://en.wikipedia.org/wiki/Web_service provides standard low-level GET, POST, and DELETE methods, a flexible [[extensions]] model which allows plug-in like development for external services (such as adhoc graph queries through "Gremlin":http://gremlin.tinkerpop.com), server-side "stored procedures" written in Gremlin, and a browser-based interface called [[The Dog House]]. [[Rexster Console]] makes it possible to do remote script evaluation against configured graphs inside of a Rexster Server.[1]
 
-[[Rexster-Kibbles]] is a collection of various Rexster server extensions.
+[[Rexster Kibbles]] is a collection of various Rexster server extensions.
 
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users for all "TinkerPop":http://tinkerpop.com related discussions.
 
