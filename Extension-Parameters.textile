@@ -19,7 +19,7 @@ The @@RexsterContext@ annotation tells Rexster to inject resources internal to R
 | Edge | The requested edge given a @GRAPH@ or @EDGE@ @@ExtensionPoint@. |
 | Vertex | The requested edge given a @GRAPH@ or @EDGE@ @@ExtensionPoint@. |
 
-Consider the following example taken from the @SimpleRootExtension@ extension in the "Sample Kibbles":https://github.com/tinkerpop/rexster-kibbles/blob/master/sample-kibbles project:
+Consider the following example taken from the @SimpleRootExtension@ extension in the "Sample Kibbles":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sample-kibbles project:
 
 ```java
 public ExtensionResponse doWorkOnGraph(@RexsterContext Graph graph) {
@@ -42,7 +42,7 @@ The @@ExtensionRequestParameter@ annotation tells Rexster to inject parameters f
 
 The @parseToJson@ parameter is defaulted to @true@ and when set as such, tells Rexster to inject the value of the parameter as [[mapped from JSON|Mapping a URI to JSON]].  When set to @false@, Rexster will inject the raw value of the parameter without the mapping.  This is especially useful when dealing with parameters that contain characters that incorrectly parse to JSON when a string value is really what is needed.
 
-Consider this snippet from the @PingExtension@ in the "Sample Kibbles":https://github.com/tinkerpop/rexster-kibbles/blob/master/sample-kibbles project:
+Consider this snippet from the @PingExtension@ in the "Sample Kibbles":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sample-kibbles project:
 
 ```java
 @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH)
