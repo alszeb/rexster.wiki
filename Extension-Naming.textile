@@ -34,7 +34,7 @@ http://{base}/{graph}/vertices/{id}/ns/myextension
 http://{base}/{graph}/edges/{id}/ns/myextension
 ```
 
-It is possible to apply the same @@ExtensionNaming@ annotation to multiple classes.  If this approach is taken, it is only necessary to take care in defining the extension methods to avoid naming collisions which will not be resolved in a predictable manner.  For example, the code snippets below are adapted from the Ping Extension in the "Sample Kibbles":https://github.com/tinkerpop/rexster-kibbles/tree/master/sample-kibbles project:
+It is possible to apply the same @@ExtensionNaming@ annotation to multiple classes.  If this approach is taken, it is only necessary to take care in defining the extension methods to avoid naming collisions which will not be resolved in a predictable manner.  For example, the code snippets below are adapted from the Ping Extension in the "Sample Kibbles":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sample-kibbles project:
 
 ```java
 @ExtensionNaming(namespace = "tp", name = "ping")
