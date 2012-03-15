@@ -63,8 +63,8 @@ h1. Extensions Launcher
 As the screenshot above shows, there are three configured extensions: 
 
 * @tp:gremlin@ - the built-in [[Gremlin Extension]].
-* @tp:batch-vertices@ - the "Batch Kibble":https://github.com/tinkerpop/rexster-kibbles/tree/master/batch-kibble for vertices.
-* @tp:batch-edges@ - the "Batch Kibble":https://github.com/tinkerpop/rexster-kibbles/tree/master/batch-kibble for edges.
+* @tp:batch-vertices@ - the "Batch Kibble":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/batch-kibble for vertices.
+* @tp:batch-edges@ - the "Batch Kibble":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/batch-kibble for edges.
 
 It is important to note that the extensions listed are sensitive to what is currently being browsed in Dog House.  In other words, if a graph in selected then extensions configured to the graph [[extension point|Extension Points]] are shown and if viewing a vertex or edge within a graph then extensions configured to the vertex or edge extension points are shown.  Extensions shown in Dog House are further limited to @GET@ operations that return JSON.  For example, if an extension only executes via @POST@ it will not be displayed.
 
