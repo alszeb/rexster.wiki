@@ -19,7 +19,7 @@ public ExtensionResponse doVertexToXml(@RexsterContext Vertex vertex) {
 }
 ```
 
-The code above is taken from the @ProducesXmlExtension@ in the "Sample Kibbles":https://github.com/tinkerpop/rexster-kibbles/tree/master/sample-kibbles project.
+The code above is taken from the @ProducesXmlExtension@ in the "Sample Kibbles":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sample-kibbles project.
 
 When the extension method produces JSON, Rexster tries to add some standard attributes to the response.  It will look to add the @version@ and @queryTime@ as in:
 
@@ -59,7 +59,7 @@ There are multiple types of extensions.  The type of extension is driven by a co
 
 h2. Root Extensions
 
-Consider the following code snippet from the @SimpleRootExtension@ extension class in the "Sample Kibbles":https://github.com/tinkerpop/rexster-kibbles/tree/master/sample-kibbles project:
+Consider the following code snippet from the @SimpleRootExtension@ extension class in the "Sample Kibbles":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sample-kibbles project:
 
 ```java
 ExtensionNaming(name = SimpleRootExtension.EXTENSION_NAME, namespace = SimpleRootExtension.EXTENSION_NAMESPACE)
@@ -111,7 +111,7 @@ While Rexster does not complain if it comes across the above scenario, it may no
 
 h2. Path Extensions
 
-In addition to root extensions, there are also path extensions.  Path extensions allow an extension to have multiple service methods exposed from the same namespace, extension name and extension point.  Consider the following code snippet from the @SimplePathExtension@ extension class in "Sample Kibbles":https://github.com/tinkerpop/rexster-kibbles/tree/master/sample-kibbles project:
+In addition to root extensions, there are also path extensions.  Path extensions allow an extension to have multiple service methods exposed from the same namespace, extension name and extension point.  Consider the following code snippet from the @SimplePathExtension@ extension class in "Sample Kibbles":https://github.com/tinkerpop/rexster/tree/master/rexster-kibbles/sample-kibbles project:
 
 ```java
 @ExtensionNaming(name = SimplePathExtension.EXTENSION_NAME, namespace = SimplePathExtension.EXTENSION_NAMESPACE)
