@@ -55,7 +55,6 @@ h1. DELETE Operations
 | void       | @/graphs/<graph>/vertices/<id>?<key>&<key'>@                                 | remove properties @<key>@ and @<key'>@ from vertex @<id>@ |
 | void       | @/graphs/<graph>/edges/3@                                                    | remove the edge with id @3@                               |
 | void       | @/graphs/<graph>/edges/3?<key>&<key'>@                                       | remove properties @<key>@ and @<key'>@ from edge @3@      |
-| void       | @/graphs/graph@                                                              | clear the graph of all its elements and indices           |
 | void       | @/graphs/<graph>/indices/index@                                              | drop the index named @index@                              |
 | void       | @/graphs/<graph>/indices/index?key=<key>&value=<value>&class=vertex&id=<id>@ | remove the vertex @<id>@ from @index@ at @<key>/<value>@  |
 | void ^1^   | @/graphs/<graph>/prefixes/prefix@                                            | remove the specified prefix                               |
