@@ -24,6 +24,9 @@ h1. GET Operations
 | indices      | @/graphs/<graph>/indices@                                     | get all the indices associated with the graph                                                                        |
 | elements     | @/graphs/<graph>/indices/index?key=<key>&value=<value>@       | get all elements with @<key>@ property equal to @<value>@ in @index@                                                 |
 | long         | @/graphs/<graph>/indices/index/count?key=<key>&value=<value>@ | get a count of all elements with @<key>@ property equal to @<value>@ in @index@                                      |
+| keys         | @/graphs/<graph>/keyindices/@                                  | get the combination of vertex and edge keys |
+| keys         | @/graphs/<graph>/keyindices/vertex@                           | get vertex keys |
+| keys         | @/graphs/<graph>/keyindices/edge@                           | get edge keys |
 | strings      | @/graphs/<graph>/indices/index/keys@                          | get the auto index keys of the automatic index named @index@ (@null@ means wildcard)                                 |
 | prefixes ^1^ | @/graphs/<graph>/prefixes@                                    | get the list of SailGraph prefixes                                                                                   |
 | prefix ^1^   | @/graphs/<graph>/prefixes/prefix@                             | get a specific prefix value                                                                                          |
@@ -37,8 +40,10 @@ h1. POST Operations
 | edge       | @/graphs/<graph>/edges?_outV=<id>&_label=friend&_inV=2&<key>=<key'>@            | create an out edge with no specified identifier from vertex @<id>@ to vertex @2@ labeled "friend" with provided properties. ^2^ |
 | edge       | @/graphs/<graph>/edges/3?_outV=<id>&_label=friend&_inV=2&<key>=<key'>@          | create an out edge with id @3@ from vertex @<id>@ to vertex @2@ labeled "friend" with provided properties. ^2^                  |
 | edge       | @/graphs/<graph>/edges/3?<key>=<key'>@                                          | update the properties of the edge with id @3@                                                                                   |
-| index ^3^  | @/graphs/<graph>/indices/index?class=vertex&type=manual@                        | create a new manual index named @index@                                                                                         |
-| index ^3^  | @/graphs/<graph>/indices/index?class=vertex&type=automatic&keys=[<key>,<key'>]@ | create a new automatic vertex index named @index@ with keys @<key>@ and @<key'>@                                                |
+| index ^3^  | @/graphs/<graph>/indices/index?class=vertex@                        | create a new manual index named @index@                                                                                         |
+| void | @/graphs/<graph>/keyindices/vertex/<key>@                           | create a new key index for a vertex |
+| void        | @/graphs/<graph>/keyindices/edge/<key>@                           | create a new key index for an edge |
+| void ^3^  | @/graphs/<graph>/indices/index?class=vertex&type=automatic&keys=[<key>,<key'>]@ | create a new automatic vertex index named @index@ with keys @<key>@ and @<key'>@                                                |
 | void ^1^   | @/graphs/<graph>/prefixes?namespace=http%3A%2F%2Fwww.ggl.com&prefix=pf@         | add a new SailGraph prefix with @namespace@ http://www.ggl.com and @prefix@ pf                                                  |
 
 h1. PUT Operations
