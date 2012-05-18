@@ -1,6 +1,6 @@
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/dog-on-leash.png!
 
-The Rexster distribution comes with a "Grateful Dead dataset":https://github.com/tinkerpop/gremlin/wiki/Defining-a-More-Complex-Property-Graph. The raw data is located "here":https://github.com/tinkerpop/rexster/raw/master/data/graph-example-2.xml. This section will describe the basics of loading up the Rexster web server and accessing some basic services.
+The Rexster distribution comes with a "Grateful Dead dataset":https://github.com/tinkerpop/gremlin/wiki/Defining-a-More-Complex-Property-Graph. The raw data is located "here":https://github.com/tinkerpop/rexster/raw/master/rexster-server/data/graph-example-2.xml. This section will describe the basics of loading up the Rexster web server and accessing some basic services.
 
 h1. Building and Installing Rexster
 
@@ -20,31 +20,33 @@ There is a shell script called @rexster.sh@. When that script is evaluated at th
 rexster.sh --start
 ```
 
-[[Rexster Configuration]] is handled through an XML file.  By default, Rexster looks for a file called @rexster.xml@ in the same directory as @rexster.sh@.  Please be aware sample @rexster.xml@ files are provided with the standard Rexster packaging.  If that file cannot be found, Rexster tries to load @rexster.xml@ as a "resource":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml packaged within Rexster itself.   It is possible to make use of different configuration through a different XML file by calling:
+[[Rexster Configuration]] is handled through an XML file.  By default, Rexster looks for a file called @rexster.xml@ in the root of the working directory.  Please be aware sample @rexster.xml@ files are provided with the standard Rexster packaging.  If that file cannot be found, Rexster tries to load @rexster.xml@ as a "resource":https://github.com/tinkerpop/rexster/blob/master/src/main/resources/com/tinkerpop/rexster/rexster.xml packaged within Rexster itself.   It is possible to make use of different configuration through a different XML file by calling:
 
 ```text
 rexster.sh --start -c other.xml
 ```
 
 ```text
+[INFO] WebServer - Using [\rexster\rexster-server\target\rexster-server-2.0.0-SNAPSHOT-standalone\bin\rexster.xml] as configuration source.
 [INFO] WebServer - .:Welcome to Rexster:.
-[INFO] GraphConfigurationContainer - Graph emptygraph - tinkergraph[vertices:0 edges:0] loaded
+[INFO] RexsterApplicationGraph - Graph [emptygraph] - configured with allowable namespace [tp:gremlin]
+[INFO] GraphConfigurationContainer - Graph emptygraph - mocktinkertransactionalgraph[vertices:0 edges:0] loaded
 [INFO] RexsterApplicationGraph - Graph [tinkergraph] - configured with allowable namespace [tp:gremlin]
-[INFO] GraphConfigurationContainer - Graph tinkergraph - tinkergraph[vertices:6 edges:6] loaded
+[INFO] GraphConfigurationContainer - Graph tinkergraph - mocktinkertransactionalgraph[vertices:6 edges:6 directory:data/graph-example-1] loaded
 [INFO] RexsterApplicationGraph - Graph [tinkergraph-readonly] - configured with allowable namespace [tp:gremlin]
-[INFO] GraphConfigurationContainer - Graph tinkergraph-readonly - (readonly)tinkergraph[vertices:6 edges:6] loaded
+[INFO] GraphConfigurationContainer - Graph tinkergraph-readonly - readonlyindexablegraph[tinkergraph[vertices:6 edges:6 directory:data/graph-example-1]] loaded
 [INFO] RexsterApplicationGraph - Graph [gratefulgraph] - configured with allowable namespace [tp:gremlin]
-[INFO] GraphConfigurationContainer - Graph gratefulgraph - tinkergraph[vertices:809 edges:8049] loaded
-[INFO] GraphConfigurationContainer - Graph sailgraph - sailgraph[memorystore] loaded
+[INFO] GraphConfigurationContainer - Graph gratefulgraph - tinkergraph[vertices:809 edges:8049 directory:data/graph-example-2] loaded
+[INFO] GraphConfigurationContainer - Graph emptysailgraph -  not enabled and not loaded.
+[INFO] GraphConfigurationContainer - Graph sailgraph -  not enabled and not loaded.
 [INFO] GraphConfigurationContainer - Graph orientdbsample -  not enabled and not loaded.
 [INFO] GraphConfigurationContainer - Graph neo4jsample -  not enabled and not loaded.
 [INFO] GraphConfigurationContainer - Graph dexsample -  not enabled and not loaded.
-[INFO] MapResultObjectCache - Cache constructed with a maximum size of 1000
-[INFO] WebServer - Web Server configured with com..sun..jersey..config..property..packages: com.tinkerpop.rexster
-[INFO] WebServer - No servlet initialization parameters passed for configuration: admin-server-configuration
+[INFO] GraphConfigurationContainer - Graph remotetinkergraph -  not enabled and not loaded.
 [INFO] WebServer - Rexster Server running on: [http://localhost:8182]
-[INFO] WebServer - Dog House Server running on: [http://localhost:8183]
-[INFO] ShutdownManager$ShutdownSocketListener - Bound shutdown socket to /127.0.0.1:8184. Starting listener thread for shutdown requests.
+[INFO] WebServer - Rexster configured with no security.
+[INFO] WebServer - RexPro serving on port: [8184]
+[INFO] ShutdownManager$ShutdownSocketListener - Bound shutdown socket to /127.0.0.1:8183. Starting listener thread for shutdown requests.
 ```
 
 h1. GETing the Basics
@@ -57,11 +59,16 @@ The result of GETing this base-URI should look as follows (consider using the "J
 
 ```js
 {
-    "version":"*.*",
-    "name":"Rexster: A Graph Server",
-    "graphs":["tinkergraph","gratefulgraph","sailgraph","emptygraph"],
-    "queryTime":1.82123,
-    "upTime":"0[d]:00[h]:00[m]:07[s]"
+    "version": "*.*",
+    "name": "Rexster: A Graph Server",
+    "graphs": [
+        "tinkergraph",
+        "gratefulgraph",
+        "tinkergraph-readonly",
+        "emptygraph"
+    ],
+    "queryTime": 3.480889,
+    "upTime": "0[d]:00[h]:06[m]:53[s]"
 }
 ```
 
@@ -75,11 +82,40 @@ and the result will look like:
 {
     "version": "*.*",
     "name": "tinkergraph",
-    "graph": "tinkergraph[vertices:809 edges:8049]",
-    "read_only": false,
-    "type": "com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph",
-    "queryTime": 0.623691,
-    "upTime": "0[d]:00[h]:00[m]:24[s]"
+    "graph": "mocktinkertransactionalgraph[vertices:6 edges:6 directory:data/graph-example-1]",
+    "features": {
+        "ignoresSuppliedIds": false,
+        "supportsTransactions": false,
+        "supportsSelfLoops": true,
+        "supportsBooleanProperty": true,
+        "supportsEdgeKeyIndex": true,
+        "supportsUniformListProperty": true,
+        "supportsThreadedTransactions": false,
+        "isPersistent": true,
+        "supportsVertexIndex": true,
+        "supportsStringProperty": true,
+        "supportsIntegerProperty": true,
+        "isWrapper": false,
+        "supportsMixedListProperty": true,
+        "supportsVertexKeyIndex": true,
+        "isRDFModel": false,
+        "supportsLongProperty": true,
+        "supportsVertexIteration": true,
+        "supportsKeyIndices": true,
+        "supportsEdgeIteration": true,
+        "supportsPrimitiveArrayProperty": true,
+        "supportsDoubleProperty": true,
+        "supportsSerializableObjectProperty": true,
+        "supportsIndices": true,
+        "supportsEdgeIndex": true,
+        "supportsMapProperty": true,
+        "supportsFloatProperty": true,
+        "supportsDuplicateEdges": true
+    },
+    "readOnly": false,
+    "type": "com.tinkerpop.rexster.util.MockTinkerTransactionalGraph",
+    "queryTime": 1.297372,
+    "upTime": "0[d]:00[h]:08[m]:17[s]"
 }
 ```
 
