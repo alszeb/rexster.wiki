@@ -126,7 +126,7 @@ curl -v -H "Accept:application/vnd.rexster-typed-v1+json" http://localhost:8182/
 
 ```javascript
 {
-    "version": "0.7-SNAPSHOT",
+    "version": "*.*",
     "results": {
         "weight": {
             "type": "float",
@@ -321,7 +321,6 @@ curl -v -X POST -H "Content-Type:application/vnd.rexster-typed-v1+json" -d '{"y"
     "queryTime": 1.082941
 }
 ```
-
 
 
 
