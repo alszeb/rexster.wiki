@@ -1,7 +1,7 @@
 Rexster's Dog House is a browser-based interface to Rexster and currently provides the following functions:
 
 * Vertex and Edge Browser - View vertices and edges for a selected graph.
-* Filter graph elements by index.
+* Filter graph elements by key index.
 * Basic graph visualization with "JavaScript InfoVis Toolkit":http://thejit.org.
 * Launch [[Extensions]].
 * Gremlin Console - Simulates a Gremlin console session against a selected graph.
@@ -38,11 +38,11 @@ The Vertex and Edge Browser lists the graphs that are configured within Rexster.
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-browse.png!
 
-Note the small magnifying glass button to the right of the move next button on the pager.  The button will display a filtering dialog box which allows you to select the index to search by and the key/value for the filter.
+Note the small magnifying glass button to the right of the move next button on the pager.  The button will display a filtering dialog box which allows you to select the key index to search by and the value for the filter.
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-dog-house-index.png!
 
-When you click the Filter button the vertex/edge browser will page through the results returned by the index.  To cancel the filtering, simply click the Remove button, which will appear to the right of the Filter button after a filter is created.
+When you click the Filter button the vertex/edge browser will page through the results returned by the key index.  To cancel the filtering, simply click the Remove button, which will appear to the right of the Filter button after a filter is created.
 
 The value field of the filtering dialog box allows [[Rexster typing|Property Data Types]], so if your index is an integer value, you can enter @(i,10)@ to get your results.
 
