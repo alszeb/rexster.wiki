@@ -27,7 +27,6 @@ h1. GET Operations
 | keys         | @/graphs/<graph>/keyindices/@                                  | get the combination of vertex and edge keys |
 | keys         | @/graphs/<graph>/keyindices/vertex@                           | get vertex keys |
 | keys         | @/graphs/<graph>/keyindices/edge@                           | get edge keys |
-| strings      | @/graphs/<graph>/indices/index/keys@                          | get the auto index keys of the automatic index named @index@ (@null@ means wildcard)                                 |
 | prefixes ^1^ | @/graphs/<graph>/prefixes@                                    | get the list of SailGraph prefixes                                                                                   |
 | prefix ^1^   | @/graphs/<graph>/prefixes/prefix@                             | get a specific prefix value                                                                                          |
 
