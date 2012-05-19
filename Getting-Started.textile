@@ -141,16 +141,16 @@ This will properly release resources and shutdown the server and exit.  The foll
 
 ```text
 [INFO] ShutdownManager$ShutdownSocketHandler - Received request for shutdown
-[INFO] ShutdownManager - Calling ShutdownListener: com.tinkerpop.rexster.WebServer$1@559113f8
-[INFO] RexsterApplication - Shutting down tinkergraph - tinkergraph[vertices:6 edges:6]
-[INFO] RexsterApplication - Shutting down gratefulgraph - tinkergraph[vertices:809 edges:8049]
-[INFO] RexsterApplication - Shutting down tinkergraph-readonly - (readonly)tinkergraph[vertices:6 edges:6]
-[INFO] RexsterApplication - Shutting down sailgraph - sailgraph[memorystore]
-[INFO] RexsterApplication - Shutting down emptygraph - tinkergraph[vertices:0 edges:0]
-[INFO] ShutdownManager - ShutdownListener com.tinkerpop.rexster.WebServer$1@559113f8 complete
-[INFO] ShutdownManager - Calling ShutdownListener: ShutdownListener [bindHost=/127.0.0.1, port=8184]
-[INFO] ShutdownManager - ShutdownListener ShutdownListener [bindHost=/127.0.0.1, port=8184] complete
-[INFO] ShutdownManager$ShutdownSocketListener - Caught SocketException on shutdownSocket, assuming close() was called: java.net.SocketException: Socket closed
+[INFO] ShutdownManager - Calling ShutdownListener: com.tinkerpop.rexster.WebServer$1@6437a04c
+INFO: Stopped listener bound to [0.0.0.0:8182]
+[INFO] RexsterApplicationImpl - Shutting down tinkergraph - mocktinkertransactionalgraph[vertices:6 edges:6 directory:data/graph-example-1]
+[INFO] RexsterApplicationImpl - Shutting down gratefulgraph - tinkergraph[vertices:809 edges:8049 directory:data/graph-example-2]
+[INFO] RexsterApplicationImpl - Shutting down tinkergraph-readonly - readonlyindexablegraph[tinkergraph[vertices:6 edges:6 directory:data/graph-example-1]]
+[INFO] RexsterApplicationImpl - Shutting down emptygraph - mocktinkertransactionalgraph[vertices:0 edges:0]
+[INFO] ShutdownManager - ShutdownListener com.tinkerpop.rexster.WebServer$1@6437a04c complete
+[INFO] ShutdownManager - Calling ShutdownListener: ShutdownListener [bindHost=/127.0.0.1, port=8183]
+[INFO] ShutdownManager - ShutdownListener ShutdownListener [bindHost=/127.0.0.1, port=8183] complete
 [INFO] ShutdownManager - Calling ShutdownListener: JVM Shutdown Hook Remover
+[INFO] ShutdownManager$ShutdownSocketListener - Caught SocketException on shutdownSocket, assuming close() was called: java.net.SocketException: socket closed
 [INFO] ShutdownManager - ShutdownListener JVM Shutdown Hook Remover complete
 ```
