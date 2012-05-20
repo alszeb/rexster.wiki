@@ -27,8 +27,8 @@ rexster.sh --start -c other.xml
 ```
 
 ```text
-[INFO] WebServer - Using [\rexster\rexster-server\target\rexster-server-2.0.0-SNAPSHOT-standalone\bin\rexster.xml] as configuration source.
 [INFO] WebServer - .:Welcome to Rexster:.
+[INFO] WebServer - Using [/rexster/rexster-server/rexster.xml] as configuration source.
 [INFO] RexsterApplicationGraph - Graph [emptygraph] - configured with allowable namespace [tp:gremlin]
 [INFO] GraphConfigurationContainer - Graph emptygraph - mocktinkertransactionalgraph[vertices:0 edges:0] loaded
 [INFO] RexsterApplicationGraph - Graph [tinkergraph] - configured with allowable namespace [tp:gremlin]
