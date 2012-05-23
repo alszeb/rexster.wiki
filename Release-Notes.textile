@@ -1,31 +1,40 @@
+Rexster: A Graph Server
+"http://rexster.tinkerpop.com":http://rexster.tinkerpop.com
+
+h2. Rexster 0.y.z
+
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-2.png!
+
+h3. Version 2.0.0 (May 23, 2012)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.rexster</groupId>
+  <artifactId>rexster</artifactId>
+  <version>2.0.0</version>
+</dependency>
+```
+
+* REST API for POSTing new indices supports @params@ argument which constructs a parameter map which will configure the newly created index
+* The DELETE operation for the Graph resource has been removed since Blueprints no longer supports @Graph.clear()@
+* The Index resource no longer has a @keys@ sub-resource nor the notion of "automatic" or "manual" indices due to changes in the Blueprints API
+* Add metadata from graph @Features@ to the Graph resource
+* @KeyIndexResource@ to access features of @KeyIndexableGraph@ instances
+* @VertexResource@ and @EdgeResource@ support key index filtering
+* Improved messaging to the server console regarding which @rexster.xml@ file is being loaded
+
+==<hr/>==
+
+h2. Rexster 0.x
+
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-santas-little-helper.png!
 
 h3. Version 0.8 (Santa's Little Helper -- February 28, 2012)
 
 ```xml
 <dependency>
-  <groupId>com.tinkerpop</groupId>
+  <groupId>com.tinkerpop.rexster</groupId>
   <artifactId>rexster</artifactId>
-  <version>0.8</version>
-</dependency>
-<dependency>
-  <groupId>com.tinkerpop</groupId>
-  <artifactId>batch-kibble</artifactId>
-  <version>0.8</version>
-</dependency>
-<dependency>
-  <groupId>com.tinkerpop</groupId>
-  <artifactId>frames-kibble</artifactId>
-  <version>0.8</version>
-</dependency>
-<dependency>
-  <groupId>com.tinkerpop</groupId>
-  <artifactId>sample-kibbles</artifactId>
-  <version>0.8</version>
-</dependency>
-<dependency>
-  <groupId>com.tinkerpop</groupId>
-  <artifactId>sparql-kibble</artifactId>
   <version>0.8</version>
 </dependency>
 ```
@@ -59,7 +68,7 @@ h3. Version 0.8 (Santa's Little Helper -- February 28, 2012)
 h3. Version 0.7 (Brian -- December 7, 2011)
 
 ```xml
- <dependency>
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>rexster</artifactId>
   <version>0.7</version>
@@ -83,7 +92,9 @@ h3. Version 0.7 (Brian -- December 7, 2011)
 ** Launch extensions that can be accessed with a GET and that return JSON.
 * Dog House is kinder to SailGraph implementations (generally cosmetic changes).
 * Rexster Console only hosts Gremlin-flavored script engine implementations.  Currently, that means that @gremlin-groovy@ is the only exposed language.
-
+* Upgrade all Kibbles to use GraphSON.
+* Sample Kibble
+** New Parameters Sample Kibble shows how to deal with injecting different data types into the request.
 
 ==<hr/>==
 
@@ -92,16 +103,36 @@ h3. Version 0.7 (Brian -- December 7, 2011)
 h3. Version 0.6 (Dalmatian -- September 18, 2011)
 
 ```xml
- <dependency>
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>rexster</artifactId>
+  <version>0.6</version>
+</dependency>
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>batch-kibble</artifactId>
+  <version>0.6</version>
+</dependency>
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>frames-kibble</artifactId>
+  <version>0.6</version>
+</dependency>
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>sample-kibbles</artifactId>
+  <version>0.6</version>
+</dependency>
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>sparql-kibble</artifactId>
   <version>0.6</version>
 </dependency>
 ```
 
 * Support for High Availability mode of Neo4j
 * The @rexster-stop.sh@ command is now consistent with the @rexster-stop.sh@ in terms of parameter naming and shorthand.
-* Retrieve adjacent vertices through REST API of the vertex resource.
+* Retrieve adjacency vertices through REST API of the vertex resource.
 * Filter by multiple edge labels in the REST API of the vertex resource.
 * PUT on vertex and edge resources in the REST API replaces all graph element properties with the specified set.
 * Combine rexster-start.sh and rexster-stop.sh into rexster.sh with new @-version@ and @-status@ commands.
@@ -111,6 +142,8 @@ h3. Version 0.6 (Dalmatian -- September 18, 2011)
 ** The REST URI scheme has changed slightly to include a @graphs@ segment, as in: @http://localhost:8182/graphs/tinkergraph@
 * RexPro sessions that remain idle for a configurable amount of time are destroyed.
 * Support OPTIONS HTTP method for all REST resources so that HTTP Access Control works properly when used (eg. jquery).
+* New Batch Kibble makes it possible to execute commands in a batch/transactional fashion.
+* Bring all Kibbles up to the latest version of REST API changes for the current version of Rexster.
 
 ==<hr/>==
 
