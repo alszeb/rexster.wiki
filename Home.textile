@@ -23,6 +23,8 @@ http://localhost:8182/graphs/tinkergraph/vertices/1
 }
 ```
 
+!https://secure.travis-ci.org/tinkerpop/rexster.png!:http://travis-ci.org/tinkerpop/rexster
+
 ==<hr/>==
 
 * [[Introduction]]
