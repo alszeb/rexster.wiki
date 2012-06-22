@@ -44,7 +44,6 @@ h1. POST Operations
 | index ^3^  | @/graphs/<graph>/indices/index?class=vertex@                        | create a new manual index named @index@                                                                                         |
 | void | @/graphs/<graph>/keyindices/vertex/<key>@                           | create a new key index for a vertex |
 | void        | @/graphs/<graph>/keyindices/edge/<key>@                           | create a new key index for an edge |
-| void ^3^  | @/graphs/<graph>/indices/index?class=vertex&type=automatic&keys=[<key>,<key'>]@ | create a new automatic vertex index named @index@ with keys @<key>@ and @<key'>@                                                |
 | void ^1^   | @/graphs/<graph>/prefixes?namespace=http%3A%2F%2Fwww.ggl.com&prefix=pf@         | add a new SailGraph prefix with @namespace@ http://www.ggl.com and @prefix@ pf                                                  |
 
 h1. PUT Operations
