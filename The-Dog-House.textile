@@ -98,4 +98,4 @@ gremlin> for(int i=0; i<10; i++) { println i; }
 
 h1. Limitations
 
-The Dog House works best with "Google Chrome":http://www.google.com/chrome/ 8 or better, but has been shown to work well with "Firefox":http://www.mozilla.com/ 3.6.13+/4.
+The Dog House works best with "Google Chrome":http://www.google.com/chrome/ 19.x or better, but has been shown to work well with "Firefox":http://www.mozilla.com/ 13.x.  
