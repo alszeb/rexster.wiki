@@ -75,7 +75,7 @@ h1. DELETE Operations
 
 * @_label@ filters edges by label and may be either a single value or an array of values as in @_label=[created,knows]@
 * @_limit@ limits the number of values returned.
-* @_properties@ is an array of edge properties to filter on in the following fashion: @_properties=[[weight,>,(f,0.5)],[weight,<,(f,1.0)]]@.  Note that property values respect [[Rexster Data Typing|Property Data Types]] and the following comparators: @<=, <, <>, >, >=@.
+* @_properties@ is an array of edge properties to filter on in the following fashion: @_properties=[ [weight,>,(f,0.5)], [weight,<,(f,1.0)] ]@.  Note that property values respect [[Rexster Data Typing|Property Data Types]] and the following comparators: @<=, <, <>, >, >=@.
 
 Since these REST operations are returning lists, the standard Rexster Parameters (discussed below) apply.  Choosing to use @rexster.offset.end@ to limit to the top N results, is different than using @_limit@ in that @_limit@ pushes this filtering operation down to the underlying graph making it more efficient than @rexster.offset.end@ which does that filtering within Rexster itself.
 
