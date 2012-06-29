@@ -12,17 +12,21 @@ h1. GET Operations
 | vertices     | @/graphs/<graph>/vertices@                                    | get all vertices                                                                                                     |
 | vertices     | @/graphs/<graph>/vertices?key=<key>&value=<value>@                                    | get all vertices for a key index given the specified @<key>@/@<value>@                                                                                                      |
 | vertex       | @/graphs/<graph>/vertices/<id>@                               | get vertex with id @<id>@                                                                                            |
-| vertices     | @/graphs/<graph>/vertices/<id>/out@                           | get the adjacent out vertices of vertex @<id>@                                                                       |
-| vertices     | @/graphs/<graph>/vertices/<id>/in@                            | get the adjacent in vertices of vertex @<id>@                                                                        |
-| vertices     | @/graphs/<graph>/vertices/<id>/both@                          | get the both adjacent in and out vertices of vertex @<id>@                                                           |
-| edges        | @/graphs/<graph>/vertices/<id>/<dir>?_label=written_by@       | get the adjacent vertices of @<id>@ with edge label equal to "written_by" (value may also be a comma separated list) |
+| vertices     | @/graphs/<graph>/vertices/<id>/out@                           | get the adjacent out vertices of vertex @<id>@ ^4^                                                                      |
+| vertices     | @/graphs/<graph>/vertices/<id>/in@                            | get the adjacent in vertices of vertex @<id>@ ^4^                                                                       |
+| vertices     | @/graphs/<graph>/vertices/<id>/both@                          | get the both adjacent in and out vertices of vertex @<id>@ ^4^                                                          |
+| long          | @/graphs/<graph>/vertices/<id>/outCount@ | get the number of out vertices of vertex @<id>@ ^4^ |
+| long          | @/graphs/<graph>/vertices/<id>/inCount@  | get the number of in vertices of vertex @<id>@ ^4^                                                                       |
+| long          | @/graphs/<graph>/vertices/<id>/bothCount@ | get the number of adjacent in and out vertices of vertex @<id>@ ^4^ |
+| longs          | @/graphs/<graph>/vertices/<id>/outIds@ | get the identifiers of out vertices of vertex @<id>@ ^4^ |
+| longs          | @/graphs/<graph>/vertices/<id>/inIds@  | get the identifiers of in vertices of vertex @<id>@ ^4^                                                                       |
+| longs          | @/graphs/<graph>/vertices/<id>/bothIds@ | get the identifiers of adjacent in and out vertices of vertex @<id>@ ^4^ |
 | edges        | @/graphs/<graph>/edges@                                       | get all edges                                                                                                        |
 | edges        | @/graphs/<graph>/edges?key=<key>&value=<value>@                                       | get all edges for a key index given the specified @<key>@/@<value>@                                                                                                       |
 | edge         | @/graphs/<graph>/edges/<id>@                                  | get edge with id @<id>@                                                                                              |
-| edges        | @/graphs/<graph>/vertices/<id>/outE@                          | get the out edges of vertex @<id>@                                                                                   |
-| edges        | @/graphs/<graph>/vertices/<id>/inE@                           | get the in edges of vertex @<id>@                                                                                    |
-| edges        | @/graphs/<graph>/vertices/<id>/bothE@                         | get the both in and out edges of vertex @<id>@                                                                       |
-| edges        | @/graphs/<graph>/vertices/<id>/<dir>E?_label=written_by@      | get the edges of vertex @<id>@ with edge label equal to "written_by" (value may also be a comma separated list)      |
+| edges        | @/graphs/<graph>/vertices/<id>/outE@                          | get the out edges of vertex @<id>@ ^4^                                                                                 |
+| edges        | @/graphs/<graph>/vertices/<id>/inE@                           | get the in edges of vertex @<id>@ ^4^                                                                                   |
+| edges        | @/graphs/<graph>/vertices/<id>/bothE@                         | get the both in and out edges of vertex @<id>@ ^4^                                                                      |
 | indices      | @/graphs/<graph>/indices@                                     | get all the indices associated with the graph                                                                        |
 | elements     | @/graphs/<graph>/indices/index?key=<key>&value=<value>@       | get all elements with @<key>@ property equal to @<value>@ in @index@                                                 |
 | long         | @/graphs/<graph>/indices/index/count?key=<key>&value=<value>@ | get a count of all elements with @<key>@ property equal to @<value>@ in @index@                                      |
@@ -67,6 +71,13 @@ h1. DELETE Operations
 ^1^ Only applies to @SailGraph@ configurations.
 ^2^ Underlying graph database implementations must support the ability to assign the edge/vertex identifier.  In cases where the graph database does not support the identifier (ie. Neo4j), the identifier supplied with be ignored and the graph assigned identifier will be returned in the JSON after successful graph element creation.
 ^3^ Note that when POSTing an index you may also pass a @params@ query string argument.  This argument allows configuration parameters to be passed into the index itself (support of this feature is specific to the graph implementation itself).  Please read the Neo4j Blueprints implementation for an "example":https://github.com/tinkerpop/blueprints/wiki/Neo4j-Implementation on how to configure an index.  The @params@ argument is [[parsed to JSON|Mapping a URI to JSON]] so a query string that looked like @params.to_lower_case=true&params.type=fulltext&params.provider=lucene@ would construct a map of three index parameters.
+^4^ Rexster utilizes "Vertex Query":https://github.com/tinkerpop/blueprints/wiki/Vertex-Query capabilities of Blueprints for these noted operations.  These operations accept the following parameters: @_label@, @_properties@ and @limit@.
+
+* @_label@ filters edges by label and may be either a single value or an array of values as in @_label=[created,knows]@
+* @_limit@ limits the number of values returned.
+* @_properties@ is an array of edge properties to filter on in the following fashion: @_properties=[[weight,>,(f,0.5)],[weight,<,(f,1.0)]]@.  Note that property values respect [[Rexster Data Typing|Property Data Types]] and the following comparators: @<=, <, <>, >, >=@.
+
+Since these REST operations are returning lists, the standard Rexster Parameters (discussed below) apply.  Choosing to use @rexster.offset.end@ to limit to the top N results, is different than using @_limit@ in that @_limit@ pushes this filtering operation down to the underlying graph making it more efficient than @rexster.offset.end@ which does that filtering within Rexster itself.
 
 In all cases, parameters may be POSTed or PUTed on the [[URI|Mapping a URI to JSON]] or as JSON using one of the [[Rexster MIME Types]].
 
