@@ -9,7 +9,7 @@ h1. Getting Started
 To start the console, first ensure that the Rexster server is running, then start the console from the command line (this assumes that Rexster is not [[configured|Rexster Security]] with authentication turned on):
 
 ```text
-rexster-console.sh
+./bin/rexster-console.sh
 ```
 
 ```text
@@ -82,13 +82,13 @@ The Rexster Console accepts several parameters for its initialization.
 Common usage:
 
 ```text
-rexster-console.sh -rh localhost -rp 8185
+./bin/rexster-console.sh -rh localhost -rp 8185
 ```
 
 To remotely execute a script in a file via the console:
 
 ```text
-rexster-console.sh -rh localhost -rp 8185 -e my-script.grm
+./bin/rexster-console.sh -rh localhost -rp 8185 -e my-script.grm
 ```
 
 It is important to keep in mind that Gremlin is the default language for the console, therefore if the script is a non-Gremlin script, ensure that the @-l@ parameter is passed with the language specified.  It is also worth mentioning that Rexster Console commands cannot be executed from a script.  In other words, it will not allow any of the @?@ prefixed features specific to Rexster Console to be executed.  For example, a script can not change scripting languages within the script itself.
