@@ -22,7 +22,7 @@ public class PingExtension extends AbstractRexsterExtension {
 The [[extension|Extension Naming]] is named using @@ExtensionNaming@ annotation where a namespace and name is provided. The extension must implement the @RexsterExtension@ interface (or simply extend from @AbstractRexsterExtension@ which implements it itself). A method is provided called @evaluatePing@. This method is attached to the @ExtensionPoint.GRAPH@. Thus, when 
 
 ```text
-http://localhost:8182/graphs/mygraph/ex/ping@ 
+http://localhost:8182/graphs/mygraph/ex/ping
 ```
 
 is resolved, a JSON object is returned that has the key/value ping/pong.
