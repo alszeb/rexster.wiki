@@ -2,6 +2,16 @@
 
 This section will demonstrate how to create an Extension for Rexster. Lets start by creating a @PingExtension@ and then modify it over the course of the documentation.  The code for the @PingExtension@ can be found in the Extension samples within "Rexster Kibbles":http://rexster-kibbles.tinkerpop.com.
 
+The extension will depend on classes in @rexster-core@:
+
+```xml
+<dependency>
+    <groupId>com.tinkerpop.rexster</groupId>
+    <artifactId>rexster-core</artifactId>
+    <version>??</version>
+</dependency>
+```
+
 h2. A Simple Ping Extension
 
 ```java
