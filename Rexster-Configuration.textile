@@ -105,7 +105,9 @@ The @<graphs>@ element will contain any number of @<graph>@ configurations.  Eac
 *** The @<name>@ element defines the name of the extension to be configured.
 *** The <@configuration>@ contains Extension specific configuration options (refer to the specific Extension for what the contents of this element should be.
 
-The following sections define the common settings for each available graph type:
+h1. TinkerPop Configurations
+
+The following sections define the common settings for each available graph type supported by TinkerPop.
 
 h2. TinkerGraph
 
@@ -341,3 +343,7 @@ The @<graph-type>@ could also be explicitly specified as:
 The @<graph-location>@ element contains the URI to the specific graph hosted within the remote Rexster instance.
 
 The @<graph-buffer-size>@ element defines the buffer size property for the @RexsterGraph@.
+
+h1. External Configurations
+
+In addition to graph configurations managed by TinkerPop, Rexster can also be configured for other Blueprints graph configurations such as [[Titan|https://github.com/thinkaurelius/titan/wiki/Rexster-Graph-Server]]
