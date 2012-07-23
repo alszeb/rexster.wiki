@@ -28,7 +28,7 @@ From a REST and Dog House perspective, Rexster supports "Basic Authentication":h
 curl -H "Authorization:Basic cmV4c3RlcjpyZXhzdGVy" http://localhost:8182/graphs
 ```
 
-To prepare the request above, the user name is appended with a colon and concatenated with the password. The resulting string is encoded with the Base64 algorithm. For example, given the user name 'rexster' and password 'rexster', the string 'rexster:rexster' is Base64 encoded, resulting in 'cmV4c3RlcjpyZXhzdGVy'.  In the case of Dog House, the browser will produce an authentication dialog box to capture the username and password.
+To prepare the request above, the user name is appended with a colon and concatenated with the password. The resulting string is encoded with the Base64 algorithm. For example, given the user name @rexster@ and password @rexster@, the string @rexster:rexster@ is Base64 encoded, resulting in @cmV4c3RlcjpyZXhzdGVy@.  In the case of [[Dog House|The Dog House]], the browser will produce an authentication dialog box to capture the username and password.
 
 h1. Custom Authentication
 
