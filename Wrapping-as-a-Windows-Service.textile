@@ -130,17 +130,12 @@ In order to install the service:
 
 # Open the Windows command shell
 # Go to _%%REXSTER_ROOT%%\service_, for example typing in the shell
-
-```bat
->cd D:\rexster-0.5\service
-```
-
 # Execute the _installService.bat_ specifying the _jvm.dll_ location and the Rexster Home as full paths, for example typing in the shell:
 
 ```bat
->installService.bat "C:\Program Files\Java\jdk1.6.0_26\jre\bin\server\jvm.dll" D:\rexster-0.5\target\rexster-0.5-standalone
+>installService.bat "C:\Program Files\Java\jdk1.6.0_26\jre\bin\server\jvm.dll" D:\rexster-?.?\target\rexster-?.?-standalone
 ```
 
-# Open the Windows Services Management Console - from the taskbar, click on _Start_, _Control Panel_, _Administrative Tools_ and then _Service_ - and check the existance of a service with the same name specified as value of the @--DisplayName@ parameter (in this case @Rexster@).
+Check to see that the service is running, by opening the Windows Services Management Console - from the taskbar, click on _Start_, _Control Panel_, _Administrative Tools_ and then _Service_ - and check the existance of a service with the same name specified as value of the @--DisplayName@ parameter (in this case @Rexster@).
 
 You can also use _%%REXSTER_ROOT%%\service\Rexsterw.exe_ to manage and monitor the _Rexster_ service.
