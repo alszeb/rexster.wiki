@@ -20,7 +20,7 @@ In general, using the @GremlinExtension@ provided with Rexster, various graph ma
 
 h1. Executing Scripts
 
-The Gremlin Extension is exposed on the following @ExtensionPoint@ options: graphs, vertices and edges which means it is available on the following URIs:
+The Gremlin Extension is exposed on the following [[extension point|Extension Points]] options: graphs, vertices and edges which means it is available on the following URIs:
 
 ```text
 http://localhost:8182/graphs/{graph}/tp/gremlin
@@ -273,7 +273,7 @@ curl -v -X POST -d '{"params":{"list":[1,2,3],"text":"test"},"script":"[list[0]+
 }
 ```
 
-To use the [[Rexster type system|Property Data Types]] for parameters to be placed in the bindings be sure to set @rexster.showTypes@ to @true@ as it will control that data type parsing operation.
+To use the [[Rexster type system|Property Data Types]] for parameters to be placed in the bindings be sure to set @rexster.showTypes@ to @true@, as it will control that data type parsing operation.
 
 h2. Load Parameter
 
@@ -333,27 +333,3 @@ The URI references both scripts as an array in the @load@ parameter (note that t
 h1. Using Multi-Line Scripts 
 
 For multi-line constructs, its possible to use tools like "cURL":http://en.wikipedia.org/wiki/CURL to post JSON to the traversal service instead of relying on the conversion of the URI query parameters to be mapped to JSON (see [[Mapping a URI to JSON]]). However, you can also use newline characters in your URI.
-
-h1. Troubleshooting
-
-It's important to ensure that the Gremlin Extension returns data that can be converted to valid JSON. A common case where this does not happen is when a Gremlin script returns a null value as a map key (null values as map values are OK). JSON does not support a null value in the key and therefore the Gremlin Extension will return a "Null key" error.
-
-The following is an example script that presents such a situation:
-
-```text
-http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=m=[:];g.V.age.groupCount(m).iterate();m;
-```
-
-Since @age@ is not an available property of all vertices (@V@), the script will produce a map that has a @null@ key.
-
-One way to work around this would be to filter out nulls as in:
-
-```text
-http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=m=[:];g.V.age.filter{it!=null}.groupCount(m).iterate();m;
-```
-
-Another way to work around this would be to convert null key into a string "null" key as in:
-
-```text
-http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=m=[:];g.V.age.groupCount(m).iterate();m['null']=m[null];m.remove(null);m;
-```
