@@ -10,7 +10,7 @@ Rexster supports the following data types:
 * List
 * Map
 
-Serialization of graph elements to JSON is handled by the "Blueprints GraphSONWriter":http://blueprints.tinkerpop.com/GraphSON-Reader-and-Writer-Library.
+Serialization of graph elements to JSON is handled by the "Blueprints GraphSONUtility":http://blueprints.tinkerpop.com/GraphSON-Reader-and-Writer-Library.
 
 h1. Getting Results with Data Types
 
