@@ -8,4 +8,4 @@ Extensions are identified by implementing the @RexsterExtension@ interface and a
 
 Methods marked for extension must return an @ExtensionResponse@ which is a wrapper for a a standard "Jersey":http://jersey.java.net/ @Response@ object.  The @ExtensionResponse@ has a series of helper methods for building its own instances so that the underlying details of Jersey are hidden from view.  At the same time, the option to build-you-own Jersey @Response@ object remains open for complete flexibility.
 
-Extensions are configured per graph in "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/rexster.xml.  This means that different extensions can be applied to different graphs.  Furthermore, each graph extension may be given a different configuration (to the extent that the extension allows for configuration, at least).
+Extensions are configured per graph in "rexster.xml":https://github.com/tinkerpop/rexster/blob/master/rexster-server/rexster.xml.  This means that different extensions can be applied to different graphs.  Furthermore, each graph extension may be given a different configuration (to the extent that the extension allows for configuration, at least).
