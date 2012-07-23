@@ -2,13 +2,33 @@
 
 This section will demonstrate how to create an Extension for Rexster. Lets start by creating a @PingExtension@ and then modify it over the course of the documentation.  The code for the @PingExtension@ can be found in the Extension samples within "Rexster Kibbles":http://rexster-kibbles.tinkerpop.com.
 
-The extension will depend on classes in @rexster-core@:
+h1. Dependencies
+
+To build an extension, the following dependencies are necessary:
 
 ```xml
 <dependency>
-    <groupId>com.tinkerpop.rexster</groupId>
-    <artifactId>rexster-core</artifactId>
-    <version>??</version>
+  <groupId>com.tinkerpop.rexster</groupId>
+  <artifactId>rexster-core</artifactId>
+  <version>?.?</version>
+  <scope>provided</scope>
+</dependency>
+<dependency>
+  <groupId>com.sun.jersey</groupId>
+  <artifactId>jersey-server</artifactId>
+  <version>1.11</version>
+  <scope>provided</scope>
+</dependency>
+```
+
+Note that both of these dependencies can be scoped as @provided@, as Rexster will have these dependencies available when th extension is deployed.  In addition to these dependencies, it would be difficult to build a meaningful extension without at least also including:
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.blueprints</groupId>
+  <artifactId>blueprints-core</artifactId>
+  <version>${blueprints.version}</version>
+  <scope>provided</scope>
 </dependency>
 ```
 
