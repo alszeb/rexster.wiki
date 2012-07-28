@@ -6,6 +6,8 @@ Rexster Console is a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop si
 
 h1. Getting Started
 
+Rexster Console is packaged separately from Rexster Server.  These instructions assume that commands are being executed from within the Rexster Console home directory.
+
 To start the console, first ensure that the Rexster server is running, then start the console from the command line (this assumes that Rexster is not [[configured|Rexster Security]] with authentication turned on):
 
 ```text
