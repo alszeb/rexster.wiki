@@ -23,6 +23,9 @@ http://localhost:8182/graphs/tinkergraph/vertices/1
 }
 ```
 
+Rexster JavaDoc: "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/
+Older JavaDocs (2.x): "2.0.0":http://tinkerpop.com/docs/javadocs/rexster/2.0.0/
+
 !https://secure.travis-ci.org/tinkerpop/rexster.png!:http://travis-ci.org/tinkerpop/rexster
 
 ==<hr/>==
