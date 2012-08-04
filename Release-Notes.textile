@@ -5,6 +5,26 @@ h2. Rexster 0.y.z
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-2.png!
 
+h3. Version 2.1.0 (August 4, 2012)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.rexster</groupId>
+  <artifactId>rexster</artifactId>
+  <version>2.1.0</version>
+</dependency>
+```
+
+* Added Travis continuous integration support
+* Fixed issue with POST and DELETE of key indices via REST API.
+* Configuration element of @rexster.xml@ to bind the rexpro hostname.
+* Vertex query API. 
+* Fixed issue with inconsistencies of PUT, POST, and DELETE around manual indices.
+* Restructured project to introduce rexster-core, rexster-console and rexster-protocol.
+* Integration tests now run across TinkerGraph, Neo4j, OrientDB, Titan and Dex by default (Titan is disabled by default)
+
+==<hr/>==
+
 h3. Version 2.0.0 (May 23, 2012)
 
 ```xml
