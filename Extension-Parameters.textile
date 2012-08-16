@@ -68,7 +68,7 @@ http://localhost:8182/graphs/mygraph/ex/ping?reply=ping-a-ling
 
 The value of the @reply@ URI query string parameter, "ping-a-ling" is injected into the @reply@ method parameter on the extension.
 
-The next example demonstrates usage of the @defaultValue@ parameter on the @ExtensionRequestParameter@.  This example is taken from the @ParametersExtension@ in the "Sample Kibbles": project.
+The next example demonstrates usage of the @defaultValue@ parameter on the @ExtensionRequestParameter@.  This example is taken from the @ParametersExtension@ in the Sample Kibbles project.
 
 ```java
 @ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH, path = "object-default")
