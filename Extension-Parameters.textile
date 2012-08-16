@@ -67,3 +67,61 @@ http://localhost:8182/graphs/mygraph/ex/ping?reply=ping-a-ling
 ```
 
 The value of the @reply@ URI query string parameter, "ping-a-ling" is injected into the @reply@ method parameter on the extension.
+
+The next example demonstrates usage of the @defaultValue@ parameter on the @ExtensionRequestParameter@.  This example is taken from the @ParametersExtension@ in the "Sample Kibbles": project.
+
+```java
+@ExtensionDefinition(extensionPoint = ExtensionPoint.GRAPH, path = "object-default")
+@ExtensionDescriptor(description = "pass an object parameter to be used in the response.")
+public ExtensionResponse evaluateSomeObjectWithDefaults(@RexsterContext RexsterResourceContext context,
+                                                        @RexsterContext Graph graph,
+                                                        @ExtensionRequestParameter(name = "a", defaultValue = "1", description = "an integer to reply with") Integer reply,
+                                                        @ExtensionRequestParameter(name = "b", defaultValue = "{\"a\":\"marko\",\"b\":true, \"c\": {\"a\":\"peter\"}}", description = "an object to reply with") JSONObject replyObject,
+                                                        @ExtensionRequestParameter(name = "c", defaultValue = "[\"marko\",\"povel\"]", description = "a list to reply with") JSONArray replyList) {
+    Map<String, Object> map = new HashMap<String, Object>();
+    map.put("a", reply);
+    map.put("b", replyObject);
+    map.put("c", replyList);
+    return ExtensionResponse.ok(map);
+}
+```
+
+Note that the @defaultValue@ is specified by a string for all three parameters.  Rexster will coerce those values to their appropriate data types.  So therefore resolving:
+
+```text
+http://localhost:8182/graphs/tinkergraph/tp-sample/parameters/object
+```
+
+will return:
+
+```javascript
+{
+  "a":1,
+  "b": {
+    "a":"marko",
+    "b":true,
+    "c": { "a":"peter" }
+  },
+  "c": [ "marko", "povel" ]
+}
+```
+
+or alternatively, resolving this URI:
+
+```text
+http://localhost:8182/graphs/tinkergraph/tp-sample/parameters/object?a=100
+```
+
+will return:
+
+```javascript
+{
+  "a":100,
+  "b": {
+    "a":"marko",
+    "b":true,
+    "c": { "a":"peter" }
+  },
+  "c": [ "marko", "povel" ]
+}
+```
