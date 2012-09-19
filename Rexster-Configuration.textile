@@ -73,6 +73,10 @@ The @<base-uri>@ defines the prefix for the URI that the Dog House will use for 
 
 The @<web-root>@ allows specification of the directory where the root of administration web site web site exists.  The @<character-set>@ configures the character set the request/response from Rexster REST services will support.  If it is not specified then the Rexster will revert to ISO-8859-1.  Rexster will also respect the @Accept-Charset@ request header and revert back to the value of @<character-set>@ if the header is not specified.
 
+The @<thread-pool>@ element has multiple sub-sections beneath it and allow configuration of the number of available threads in the Grizzly thread pool.  The settings are defaulted to the initial values provided by Grizzly.  The available settings and the meanings of those settings for the @<worker>@ pool and the @<kernal>@ pool are identical. In both cases, the @<core-size>@ represents the initial number of threads that will be present with the specified thread pool is created and the @<max-size> represents the maximum number threads that may be maintained by the specified thread pool (see "Grizzly User Guide":http://grizzly.java.net/nonav/docs/docbkx2.2/html/grizzly-docs.html).
+
+The @<enable-jmx>@ element can be set to @true@ or @false@ (with the default being @false@).  When set to @true@, Rexster will expose underlying Grizzly "JMX":http://en.wikipedia.org/wiki/Java_Management_Extensions MBeans in the @com.sun.grizzly@ root.
+
 [[Rexster Security]] is managed through the @<security>@ element. By default it is configured to be set to @none@ as in:
 
 ```xml
