@@ -59,7 +59,9 @@ For previous wikidocs, use the following URL schema: "http://tinkerpop.com/docs/
   ** TinkerPop Extensions
     *** [[Gremlin Extension]]
     *** [[Rexster Kibbles]]
-* Rexster Client - "Bulbflow Python Framework":http://bulbflow.com
+* Rexster Client
+  ** "Bulbflow Python Framework":http://bulbflow.com
+  ** "rexster-ruby":http://github.com/mavenik/rexster-ruby
 * Deployment
   ** [[Wrapping as a Windows Service]]
 * Conclusion
