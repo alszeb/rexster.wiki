@@ -323,6 +323,9 @@ A "DEX":http://www.sparsity-technologies.com/dex graph would be configured as fo
   <graph-name>dexsample</graph-name>
   <graph-type>dexgraph</graph-type>
   <graph-location>/tmp/graph.dex</graph-location>
+  <properties>
+    <config-file>dex-config/dex.properties</config-file>
+  </properties>
   <extensions>...</extensions>
 </graph>
 ```
@@ -333,7 +336,7 @@ The @<graph-type>@ could also be explicitly specified as:
 <graph-type>com.tinkerpop.rexster.config.DexGraphConfiguration</graph-type>
 ```
 
-The @<graph-location>@ element contains the path to the DEX file name.
+The @<graph-location>@ element contains the path to the DEX file name.  The @<properties>@ section is optional and allows for the @<config-file>@ element which should contain a pointer to a separate properties file for Dex.
 
 h2. RexsterGraph
 
