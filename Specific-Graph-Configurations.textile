@@ -1,4 +1,4 @@
-This page outlines the graph configurations for specific [[Blueprints|http://blueprints.tinkerpop.com]] implementations.  
+This page outlines the graph configurations for specific [[Blueprints|http://blueprints.tinkerpop.com]] implementations.  There are both TinkerPop Configurations and External Configurations maintained by third-parties.
 
 h1. TinkerPop Configurations
 
