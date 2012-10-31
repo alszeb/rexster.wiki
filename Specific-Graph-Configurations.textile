@@ -4,16 +4,18 @@ h1. TinkerPop Configurations
 
 The following sections define the common settings for each available graph type supported by TinkerPop.
 
-h2. TinkerGraph
+h2. DEX
 
-A "TinkerGraph":https://github.com/tinkerpop/blueprints/wiki/tinkergraph would be configured as follows:
+A "DEX":http://www.sparsity-technologies.com/dex graph would be configured as follows:
 
 ```xml
 <graph>
-  <graph-name>gratefulgraph</graph-name>
-  <graph-type>tinkergraph</graph-type>
-  <graph-location>data/graph-example-2</graph-location>
-  <graph-mock-tx>true</graph-mock-tx>
+  <graph-name>dexsample</graph-name>
+  <graph-type>dexgraph</graph-type>
+  <graph-location>/tmp/graph.dex</graph-location>
+  <properties>
+    <config-file>dex-config/dex.properties</config-file>
+  </properties>
   <extensions>...</extensions>
 </graph>
 ```
@@ -21,10 +23,10 @@ A "TinkerGraph":https://github.com/tinkerpop/blueprints/wiki/tinkergraph would b
 The @<graph-type>@ could also be explicitly specified as:
 
 ```text
-<graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>
+<graph-type>com.tinkerpop.rexster.config.DexGraphConfiguration</graph-type>
 ```
 
-The @<graph-location>@ element contains the location of the TinkerGraph.  If this value is not specified, then the TinkerGraph will behave as an in-memory graph only.  The @</graph-mock-tx>@ element allows the TinkerGraph to behave as a "mock":https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/util/MockTinkerTransactionalGraph.java @TransactionalGraph@.  This implementation is *NOT* actually transactional.  It is for testing purposes only.
+The @<graph-location>@ element contains the path to the DEX file name.  The @<properties>@ section is optional and allows for the @<config-file>@ element which should contain a pointer to a separate properties file for Dex.
 
 h2. Neo4j
 
@@ -109,6 +111,57 @@ You may need to provide the following dependencies to Rexster in the classpath:
 </dependency>
 ```
 
+h2. OrientDB
+
+An "OrientDB":http://www.orientechnologies.com/ graph would be configured as follows:
+
+```xml
+<graph>
+  <graph-name>orientdbsample</graph-name>
+  <graph-type>orientgraph</graph-type>
+  <graph-location>local:C:/data/graph/graph</graph-location>
+  <extensions>...</extensions>
+  <properties>
+    <username>admin</username>
+    <password>admin</password>
+  </properties>
+</graph>
+```
+
+The @<graph-type>@ could also be explicitly specified as:
+
+```text
+<graph-type>com.tinkerpop.rexster.config.OrientGraphConfiguration</graph-type>
+```
+
+The @<graph-location>@ element is the URI to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
+
+TinkerPop does not officially support remote connections.
+
+h2. RexsterGraph
+
+A "RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementation graph would be configured as follows:
+
+```xml
+<graph>
+  <graph-name>remotetinkergraph</graph-name>
+  <graph-type>rexstergraph</graph-type>
+  <graph-buffer-size>100</graph-buffer-size>
+  <graph-location>http://remoterexsterserver:8182/tinkergraph</graph-location>
+  <extensions>...</extensions>
+</graph>
+```
+
+The @<graph-type>@ could also be explicitly specified as:
+
+```text
+<graph-type>com.tinkerpop.rexster.config.RexsterGraphGraphConfiguration</graph-type>
+```
+
+The @<graph-location>@ element contains the URI to the specific graph hosted within the remote Rexster instance.
+
+The @<graph-buffer-size>@ element defines the buffer size property for the @RexsterGraph@.
+
 h2. Sail
 
 There are several "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html configurations available: Memory Store, Native Store and SPARQL Repository.
@@ -167,45 +220,16 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-location>@ element is URI to the SPARQL repository which will be loaded to Rexster .  This value is a required element of configuration.
 
-h2. OrientDB
+h2. TinkerGraph
 
-An "OrientDB":http://www.orientechnologies.com/ graph would be configured as follows:
-
-```xml
-<graph>
-  <graph-name>orientdbsample</graph-name>
-  <graph-type>orientgraph</graph-type>
-  <graph-location>local:C:/data/graph/graph</graph-location>
-  <extensions>...</extensions>
-  <properties>
-    <username>admin</username>
-    <password>admin</password>
-  </properties>
-</graph>
-```
-
-The @<graph-type>@ could also be explicitly specified as:
-
-```text
-<graph-type>com.tinkerpop.rexster.config.OrientGraphConfiguration</graph-type>
-```
-
-The @<graph-location>@ element is the URI to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
-
-TinkerPop does not officially support remote connections.
-
-h2. DEX
-
-A "DEX":http://www.sparsity-technologies.com/dex graph would be configured as follows:
+A "TinkerGraph":https://github.com/tinkerpop/blueprints/wiki/tinkergraph would be configured as follows:
 
 ```xml
 <graph>
-  <graph-name>dexsample</graph-name>
-  <graph-type>dexgraph</graph-type>
-  <graph-location>/tmp/graph.dex</graph-location>
-  <properties>
-    <config-file>dex-config/dex.properties</config-file>
-  </properties>
+  <graph-name>gratefulgraph</graph-name>
+  <graph-type>tinkergraph</graph-type>
+  <graph-location>data/graph-example-2</graph-location>
+  <graph-mock-tx>true</graph-mock-tx>
   <extensions>...</extensions>
 </graph>
 ```
@@ -213,35 +237,16 @@ A "DEX":http://www.sparsity-technologies.com/dex graph would be configured as fo
 The @<graph-type>@ could also be explicitly specified as:
 
 ```text
-<graph-type>com.tinkerpop.rexster.config.DexGraphConfiguration</graph-type>
+<graph-type>com.tinkerpop.rexster.config.TinkerGraphGraphConfiguration</graph-type>
 ```
 
-The @<graph-location>@ element contains the path to the DEX file name.  The @<properties>@ section is optional and allows for the @<config-file>@ element which should contain a pointer to a separate properties file for Dex.
-
-h2. RexsterGraph
-
-A "RexsterGraph":https://github.com/tinkerpop/blueprints/wiki/Rexster-Implementation graph would be configured as follows:
-
-```xml
-<graph>
-  <graph-name>remotetinkergraph</graph-name>
-  <graph-type>rexstergraph</graph-type>
-  <graph-buffer-size>100</graph-buffer-size>
-  <graph-location>http://remoterexsterserver:8182/tinkergraph</graph-location>
-  <extensions>...</extensions>
-</graph>
-```
-
-The @<graph-type>@ could also be explicitly specified as:
-
-```text
-<graph-type>com.tinkerpop.rexster.config.RexsterGraphGraphConfiguration</graph-type>
-```
-
-The @<graph-location>@ element contains the URI to the specific graph hosted within the remote Rexster instance.
-
-The @<graph-buffer-size>@ element defines the buffer size property for the @RexsterGraph@.
+The @<graph-location>@ element contains the location of the TinkerGraph.  If this value is not specified, then the TinkerGraph will behave as an in-memory graph only.  The @</graph-mock-tx>@ element allows the TinkerGraph to behave as a "mock":https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/util/MockTinkerTransactionalGraph.java @TransactionalGraph@.  This implementation is *NOT* actually transactional.  It is for testing purposes only.
 
 h1. External Configurations
 
-In addition to graph configurations managed by TinkerPop, Rexster can also be configured for other Blueprints graph configurations such as [[Titan|https://github.com/thinkaurelius/titan/wiki/Rexster-Graph-Server]]
+In addition to graph configurations managed by TinkerPop, Rexster can also be configured for other Blueprints graph configurations.  
+
+* [[FluxGraph|https://github.com/datablend/blueprints]] (coming soon)
+* [[Blueprints MongoDB|https://github.com/datablend/blueprints-mongodb-graph]] (coming soon)
+* [[Blueprints Oracle NoSQL DB|https://github.com/dwmclary/blueprints-oracle-nosqldb]]
+* [[Titan|https://github.com/thinkaurelius/titan/wiki/Rexster-Graph-Server]]
