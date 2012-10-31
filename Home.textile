@@ -35,6 +35,7 @@ For previous wikidocs, use the following URL schema: "http://tinkerpop.com/docs/
   ** [[The Benefits of Rexster]]
   ** [[Getting Started]]
   ** [[Rexster Configuration]]
+    *** [[Specific Graph Configurations]]
   ** [[Command Line]]
   ** [[The Dog House]]
   ** [[Rexster Console]]
