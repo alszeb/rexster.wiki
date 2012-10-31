@@ -84,7 +84,7 @@ The XML configuration file has a basic structure as follows:
 </rexster>
 ```
 
-h2. <http> Section
+h2. http Section
 
 The @<http>@ section of @rexster.xml@ controls REST API and Dog House configurations.  The @<server-port>@ and @<server-host>@ allows configuration of the port and host on which Rexster will serve.  
 
@@ -100,7 +100,7 @@ The @<max-header-size@ is the maximum size in bytes of the request header that R
 
 The @<upload-timeout-millis@ is the number of milliseconds the REST API will accept an upload for.  The default value is thirty seconds.
 
-h2. <rexpro> Section
+h2. rexpro Section
 
 The @<server-port>@ and @<server-host>@ represents the port and host on which the [[Rexster Console]] communicates to the Rexster server.  This port utilizes RexPro, short for Rexster Protocol, which is a binary protocol.  
 
@@ -146,7 +146,7 @@ When configured in this fashion, Rexster accepts all incoming requests.  The oth
 
 The @<users>@ element allows specification of one or more @<user>@ child elements which each must contain a @<username>@ and @<password>@ combination.  These @<user>@ elements represent the list of users that will have access to Rexster.  
 
-h2. @<graphs>@ Section 
+h2. graphs Section 
 
 The @<graphs>@ element will contain any number of @<graph>@ configurations.  Each @<graph>@ element will equate to one graph being configured within Rexster.  The exact contents of the @<graph>@ element is dependent upon the type of graph implementation ("OrientDB":http://www.orientechnologies.com/, "neo4j":http://neo4j.org/, etc.) utilized (see [[Specific Graph Configurations]]).  However, some key general rules exist for all graph configurations
 
