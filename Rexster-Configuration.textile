@@ -104,13 +104,13 @@ h2. rexpro Section
 
 The @<server-port>@ and @<server-host>@ represents the port and host on which the [[Rexster Console]] communicates to the Rexster server.  This port utilizes RexPro, short for Rexster Protocol, which is a binary protocol.  
 
-The @<session-max-idle>@ specifies the number of milliseconds that a RexPro session can stay idle before the session is destroyed.  If this value is not specified, the default value of thirty minutes is used.  The <session-check-interval> specifies the number of milliseconds between session idle checks.  If this value is not specified, the default value of 50 minutes is used.  In both cases, neither value can be set to anything less than one second.
+The @<session-max-idle>@ specifies the number of milliseconds that a RexPro session can stay idle before the session is destroyed.  If this value is not specified, the default value of thirty minutes is used.  The @<session-check-interval>@ specifies the number of milliseconds between session idle checks.  If this value is not specified, the default value of 50 minutes is used.  In both cases, neither value can be set to anything less than one second.
 
 h2. Common Sections
 
 Some elements are common to both the @<http>@ and @<rexpro>@ sections of @rexster.xml@.
 
-The @<thread-pool>@ element has multiple sub-sections beneath it and allow configuration of the number of available threads in the Grizzly thread pool.  The settings are defaulted to the initial values provided by Grizzly.  The available settings and the meanings of those settings for the @<worker>@ pool and the @<kernal>@ pool are identical. In both cases, the @<core-size>@ represents the initial number of threads that will be present with the specified thread pool is created and the @<max-size> represents the maximum number threads that may be maintained by the specified thread pool (see "Grizzly User Guide":http://grizzly.java.net/nonav/docs/docbkx2.2/html/grizzly-docs.html).
+The @<thread-pool>@ element has multiple sub-sections beneath it and allow configuration of the number of available threads in the Grizzly thread pool.  The settings are defaulted to the initial values provided by Grizzly.  The available settings and the meanings of those settings for the @<worker>@ pool and the @<kernal>@ pool are identical. In both cases, the @<core-size>@ represents the initial number of threads that will be present with the specified thread pool is created and the @<max-size>@ represents the maximum number threads that may be maintained by the specified thread pool (see "Grizzly User Guide":http://grizzly.java.net/nonav/docs/docbkx2.2/html/grizzly-docs.html).
 
 h2. Other Elements
 
