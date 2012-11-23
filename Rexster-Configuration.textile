@@ -40,6 +40,7 @@ The XML configuration file has a basic structure as follows:
     <server-host>0.0.0.0</server-host>
     <session-max-idle>1790000</session-max-idle>
     <session-check-interval>3000000</session-check-interval>
+    <enable-jmx>false</enable-jmx>
     <thread-pool>
       <worker>
           <core-size>8</core-size>
@@ -92,8 +93,6 @@ The @<base-uri>@ defines the prefix for the URI that the Dog House will use for 
 
 The @<web-root>@ allows specification of the directory where the root of administration web site web site exists.  The @<character-set>@ configures the character set the request/response from Rexster REST services will support.  If it is not specified then the Rexster will revert to ISO-8859-1.  Rexster will also respect the @Accept-Charset@ request header and revert back to the value of @<character-set>@ if the header is not specified.
 
-The @<enable-jmx>@ element can be set to @true@ or @false@ (with the default being @false@).  When set to @true@, Rexster will expose underlying Grizzly "JMX":http://en.wikipedia.org/wiki/Java_Management_Extensions MBeans in the @com.sun.grizzly@ root.
-
 The @<max-post-size>@ controls the maximum size in bytes of the data being sent in POST operations to the REST API.  The default value is about 2M.
 
 The @<max-header-size@ is the maximum size in bytes of the request header that Rexster will accept.  The default value is 8K.
@@ -120,6 +119,8 @@ The @<io-strategy>@ element offers way to configure the Grizzly threading operat
 * leader-follower
 
 Please see the "Grizzly User Guide":http://grizzly.java.net/nonav/docs/docbkx2.2/html/grizzly-docs.html) for more information on these settings.
+
+The @<enable-jmx>@ element can be set to @true@ or @false@ (with the default being @false@).  When set to @true@, Rexster will expose underlying Grizzly "JMX":http://en.wikipedia.org/wiki/Java_Management_Extensions MBeans in the @com.sun.grizzly@ root.
 
 h2. Other Elements
 
