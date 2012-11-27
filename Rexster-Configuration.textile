@@ -55,6 +55,7 @@ The XML configuration file has a basic structure as follows:
   </rexpro>
   <shutdown-port>8183</shutdown-port>
   <shutdown-host>127.0.0.1</shutdown-host>
+  <script-engine-reset-threshold>500</script-engine-reset-threshold>
   <security>
     <authentication>
         <type>default</type>
@@ -125,6 +126,8 @@ The @<enable-jmx>@ element can be set to @true@ or @false@ (with the default bei
 h2. Other Elements
 
 The @<rexster-shutdown-port>@ and @<rexster-shutdown-host>@ allows configuration of the port and host on which Rexster will accept shutdown requests.  
+
+The @<script-engine-reset-threshold>@ defines how often the Gremlin ScriptEngine should be reset.  This configuration is important when processing large numbers of ad-hoc Gremlin scripts via the Gremlin Extension.  An ad-hoc script is one that is not parameterized with script variables.  Such scripts can lead to an @OutOfMemoryException@ triggered by a bug in the Groovy script engine implementation itself (outside of the control of TinkerPop).  By resetting the script engine after the configured number of requests, this problem can be bypassed.  A good value to set this threshold is generally between 500 and 1000 depending on the memory that Rexster has available to it.  The reset does not come without a performance penalty, so it is therefore recommended to use parameterized scripts whenever possible and to turn off the reset function by setting this value to "-1".
 
 [[Rexster Security]] is managed through the @<security>@ element. By default it is configured to be set to @none@ as in:
 
