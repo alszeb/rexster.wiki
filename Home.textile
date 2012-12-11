@@ -63,8 +63,6 @@ For previous wikidocs, use the following URL schema: "http://tinkerpop.com/docs/
 * Rexster Client
   ** "Bulbflow Python Framework":http://bulbflow.com
   ** "rexster-ruby":http://github.com/mavenik/rexster-ruby
-* Deployment
-  ** [[Wrapping as a Windows Service]]
 * Conclusion
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
