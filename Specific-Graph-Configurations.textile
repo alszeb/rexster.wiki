@@ -59,13 +59,13 @@ The @<graph-type>@ could also be explicitly specified as:
 <graph-type>com.tinkerpop.rexster.config.Neo4jGraphConfiguration</graph-type>
 ```
 
-The @<properties>@ element contains neo4j specific configuration values.  Any entries placed here will be converted to name/value pairs to be passed into neo4j for its configuration.  Set any properties here as would have been done in a neo4j.properties file.
+The @<properties>@ element contains neo4j specific configuration values.  Any entries placed here will be converted to name/value pairs to be passed into Neo4j for its configuration.  Set properties here as would be done in a @neo4j.properties@ file.
 
 h3. Neo4j High Availability Cluster
 
 The configuration for "Neo4j HA":http://docs.neo4j.org/chunked/stable/ha.html is quite similar to setting up a standard Neo4j configuration within Rexster.  Once a cluster is established, there are just two exceptions to consider when doing the Rexster-side configuration.
 
-First, in the @<graph>@ element include the @<graph-high-availability>@ element to tell Rexster to use HA connectivity as follows:
+First, in the @<graph>@ element include the @<graph-high-availability>@ element to tell Rexster to use HA connectivity:
 
 ```xml
 <graph>
@@ -136,7 +136,7 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-location>@ element is the URI to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
 
-TinkerPop does not officially support remote connections.
+TinkerPop does not officially support remote connections to OrientDB.
 
 h2. RexsterGraph
 
