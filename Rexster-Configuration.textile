@@ -6,6 +6,12 @@ By default, Rexster will first try to read @rexster.xml@ from the root of the wo
 rexster.sh -s -c my-rexster.xml
 ```
 
+The source of many problems with starting Rexster can be traced to Rexster referencing the incorrect @rexster.xml file.  When Rexster starts, it outputs the path of the @rexster.xml@ file that it is using:
+
+```text
+[INFO] RexsterSettings - Using [/home/rexster/rexster.xml] resource as configuration source.
+```
+
 h1. XML Configuration
 
 The XML configuration file has a basic structure as follows:
@@ -119,7 +125,7 @@ The @<io-strategy>@ element offers way to configure the Grizzly threading operat
 * dynamic
 * leader-follower
 
-Please see the "Grizzly User Guide":http://grizzly.java.net/nonav/docs/docbkx2.2/html/grizzly-docs.html) for more information on these settings.
+Generally speaking, the @worker@ strategy and the related default settings are best applicable to most usage scenarios.  Please see the "Grizzly User Guide":http://grizzly.java.net/nonav/docs/docbkx2.2/html/grizzly-docs.html) for more information on these settings.
 
 The @<enable-jmx>@ element can be set to @true@ or @false@ (with the default being @false@).  When set to @true@, Rexster will expose underlying Grizzly "JMX":http://en.wikipedia.org/wiki/Java_Management_Extensions MBeans in the @com.sun.grizzly@ root.
 
