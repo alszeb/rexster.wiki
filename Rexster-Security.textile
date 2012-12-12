@@ -34,7 +34,7 @@ h1. Custom Authentication
 
 The default security model for Rexster that utilizes @rexster.xml@ to house the usernames and passwords may not be the right choice for every environment.  It is possible to develop a plug-in to Rexster to implement your own custom approach to validating a user's credentials.  
 
-Create a class that extends the "AbstractSecurityFilter":https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/filter/AbstractSecurityFilter.java.  This class will require the implementation of three methods:
+Create a class that extends the "AbstractSecurityFilter":https://github.com/tinkerpop/rexster/blob/master/rexster-server/src/main/java/com/tinkerpop/rexster/filter/AbstractSecurityFilter.java.  This class will require the implementation of three methods:
 
 ```java
 public boolean authenticate(final String username, final String password){
