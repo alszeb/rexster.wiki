@@ -1,5 +1,9 @@
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-logo.png!
 
+[[Release Notes]] for a versions
+
+==<hr/>==
+
 * *Rexster 2.x*
 ** Rexster 2.1.0
 *** "Rexster 2.1.0 Server":http://tinkerpop.com/downloads/rexster/rexster-server-2.1.0.zip
