@@ -1,10 +1,10 @@
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-logo.png!
 
 * *Rexster 2.x*
-** Rexster 2.1
-*** "Rexster 2.1 Server":http://tinkerpop.com/downloads/rexster/rexster-server-2.1.0.zip
-*** "Rexster 2.1 Console":http://tinkerpop.com/downloads/rexster/rexster-console-2.1.0.zip
-** "Rexster 2.0":http://tinkerpop.com/downloads/rexster/rexster-server-2.0.0.zip
+** Rexster 2.1.0
+*** "Rexster 2.1.0 Server":http://tinkerpop.com/downloads/rexster/rexster-server-2.1.0.zip
+*** "Rexster 2.1.0 Console":http://tinkerpop.com/downloads/rexster/rexster-console-2.1.0.zip
+** "Rexster 2.0.0":http://tinkerpop.com/downloads/rexster/rexster-server-2.0.0.zip
 
 * *Rexster 0.x*
 ** "Rexster 0.8":http://tinkerpop.com/downloads/rexster/rexster-0.8.zip
