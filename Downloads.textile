@@ -1,5 +1,5 @@
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-logo.png!
-[[Release Notes]] for a versions
+[[Release Notes]] for all versions
 ==<hr/>==
 
 * *Rexster 2.x*
