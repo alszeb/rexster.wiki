@@ -23,8 +23,8 @@ http://localhost:8182/graphs/tinkergraph/vertices/1
 }
 ```
 
-Rexster JavaDoc: "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/
-Older JavaDocs (2.x): "2.0.0":http://tinkerpop.com/docs/javadocs/rexster/2.0.0/
+Rexster JavaDoc: "2.2.0":http://tinkerpop.com/docs/javadocs/rexster/2.2.0/
+Older JavaDocs (2.x): "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/ - "2.0.0":http://tinkerpop.com/docs/javadocs/rexster/2.0.0/
 For previous wikidocs, use the following URL schema: "http://tinkerpop.com/docs/wikidocs/rexster/${version}/Home.html":http://tinkerpop.com/docs/wikidocs/rexster/${version}/Home.html
 
 !https://secure.travis-ci.org/tinkerpop/rexster.png!:http://travis-ci.org/tinkerpop/rexster
@@ -74,7 +74,7 @@ For previous wikidocs, use the following URL schema: "http://tinkerpop.com/docs/
 <dependency>
    <groupId>com.tinkerpop.rexster</groupId>
    <artifactId>rexster-core</artifactId>
-   <version>2.1.0</version>
+   <version>2.2.0</version>
 </dependency>
 ```
 
