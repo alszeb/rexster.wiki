@@ -80,4 +80,4 @@ For previous wikidocs, use the following URL schema: "http://tinkerpop.com/docs/
 
 Non-Maven users can get the raw jars from Apache's "Central Repository":http://search.maven.org/#browse%7C1398694123.
 
-fn1. Rexster documentation is up to date with the current Rexster "codebase":http://github.com/tinkerpop/rexster/tree/master, not with the latest Rexster "release":http://github.com/tinkerpop/rexster/downloads.
+fn1. Rexster documentation is up to date with the current Rexster "codebase":http://github.com/tinkerpop/rexster/tree/master, not with the latest Rexster "release":https://github.com/tinkerpop/rexster/wiki/Downloads.
