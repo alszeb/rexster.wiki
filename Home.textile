@@ -60,8 +60,9 @@ Older JavaDocs (2.x): "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/ 
     *** [[Gremlin Extension]]
     *** [[Rexster Kibbles]]
 * Rexster Clients
-  ** "Bulbflow Python Framework":http://bulbflow.com
-  ** "rexster-ruby":http://github.com/mavenik/rexster-ruby
+  ** "Bulbs":http://bulbflow.com (python)
+  ** "rexster-ruby":http://github.com/mavenik/rexster-ruby (ruby)
+  ** "grex":https://github.com/entrendipity/grex (javascript)
 * Conclusion
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
