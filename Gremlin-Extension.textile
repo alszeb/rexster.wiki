@@ -275,6 +275,23 @@ curl -v -X POST -d '{"params":{"list":[1,2,3],"text":"test"},"script":"[list[0]+
 
 To use the [[Rexster type system|Property Data Types]] for parameters to be placed in the bindings be sure to set @rexster.showTypes@ to @true@, as it will control that data type parsing operation.
 
+It is possible to get access to the @Bindings@ object itself by using the @ScriptContext@:
+
+```text
+curl "http://localhost:8182/graphs/tinkergraph/tp/gremlin?params.x=1&script=this.context.getBindings(javax.script.ScriptContext.ENGINE_SCOPE).containsKey('x')"
+{"results":[true],"success":true,"version":"2.3.0-SNAPSHOT","queryTime":125.693432}smallette@ubuntu:~/git/tp/rexster$ 
+curl "http://localhost:8182/graphs/tinkergraph/tp/gremlin?params.x=1&script=this.context.getBindings(javax.script.ScriptContext.ENGINE_SCOPE).containsKey('y')"
+{"results":[false],"success":true,"version":"2.3.0-SNAPSHOT","queryTime":126.561443}
+```
+
+This bit of the above script submitted to Rexster:
+
+```text
+this.context.getBindings(javax.script.ScriptContext.ENGINE_SCOPE)
+```
+
+returns the set of "Bindings":http://docs.oracle.com/javase/6/docs/api/javax/script/Bindings.html.  It is then possible to access the map of parameters sent to Rexster.  Accessing the @Bindings@ is useful when it is necessary to check if a parameter was passed in the first place.  
+
 h2. Load Parameter
 
 It is possible to execute "stored procedures" by utilizing the @load@ parameter.  The load parameter accepts an array of Gremlin script file names that must exist in the configured @scripts@ directory of @rexster.xml@ (as part of the Gremlin configuration described above).  Those script files are executed in order prior to the execution of the Gremlin script passed on the @script@ argument.  In the event that no @script@ parameter is supplied or if @<allow-client-script>@ is set to false, the return value of the Gremlin Extension ends up being the output of the final script passed to @load@ parameter.
