@@ -39,7 +39,7 @@ The XML configuration file has a basic structure as follows:
         <max-size>4</max-size>
       </kernal>
     </thread-pool>
-    <io-strategy>worker</io-strategy>
+    <io-strategy>leader-follower</io-strategy>
   </http>
   <rexpro>
     <server-port>8184</server-port>
@@ -57,7 +57,7 @@ The XML configuration file has a basic structure as follows:
         <max-size>4</max-size>
       </kernal>
     </thread-pool>
-    <io-strategy>worker</io-strategy>
+    <io-strategy>leader-follower</io-strategy>
   </rexpro>
   <shutdown-port>8183</shutdown-port>
   <shutdown-host>127.0.0.1</shutdown-host>
@@ -126,7 +126,7 @@ The @<io-strategy>@ element offers way to configure the Grizzly threading operat
 * dynamic
 * leader-follower
 
-Generally speaking, the @worker@ strategy and the related default settings are best applicable to most usage scenarios.  Please see the "Grizzly User Guide":http://grizzly.java.net/nonav/docs/docbkx2.2/html/grizzly-docs.html) for more information on these settings.
+Generally speaking, the @leader-follower@ strategy and the related default settings are best applicable to most usage scenarios.  Please see the "Grizzly User Guide":http://grizzly.java.net/nonav/docs/docbkx2.2/html/grizzly-docs.html) for more information on these settings.
 
 The @<enable-jmx>@ element can be set to @true@ or @false@ (with the default being @false@).  When set to @true@, Rexster will expose underlying Grizzly "JMX":http://en.wikipedia.org/wiki/Java_Management_Extensions MBeans in the @com.sun.grizzly@ root.
 
