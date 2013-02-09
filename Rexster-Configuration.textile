@@ -139,6 +139,8 @@ The @<script-engine-reset-threshold>@ element defines how often the Gremlin Scri
 
 The @<script-engine-init>@ element defines a script file that gets executed at start-up of Rexster.  This script file initializes the Script Engine, allowing the creation of user-defined steps and functions to be made available.  It is important to remember that these steps and functions apply across all graphs configured within Rexster.  Also, Script Engine resets do not affect the steps and functions created.  They are there for the life of Rexster.  This element is optional.
 
+The @<script-engines>@ element defines the list of Gremlin Script Engine implementations that should be available to Rexster.  Rexster is only packaged with @gremlin-groovy@ at this time and if the element is not present, Rexster will default to this setting. This configuration element allows for a comma-separated list of Script Engine names that must correspond to the name registered to any Script Engine exposed in Rexster.  Third-party Script Engine implementations for Gremlin should have their name prefixed with @gremlin-@ to be recognized by Rexster.
+
 [[Rexster Security]] is managed through the @<security>@ element. By default it is configured to be set to @none@ as in:
 
 ```xml
