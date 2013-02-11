@@ -185,3 +185,9 @@ The @<graphs>@ element will contain any number of @<graph>@ configurations.  Eac
 *** The @<namespace>@ element defines the namespace of the extension to be configured.
 *** The @<name>@ element defines the name of the extension to be configured.
 *** The <@configuration>@ contains Extension specific configuration options (refer to the specific Extension for what the contents of this element should be.
+
+h1. Logging Configuration
+
+Rexster uses "Apache log4j":http://logging.apache.org/log4j/1.2/ for logging.  By default the logger is configured by a "log4j.properties":https://github.com/tinkerpop/rexster/blob/master/rexster-server/src/main/resources/com/tinkerpop/rexster/log4j.properties deployed as a resource within Rexster.  By default this file simply writes log messages to the console in which Rexster was started and only logs messages at log level @INFO@.  This configuration can be overridden by placing a @log4net.properties@ files in the root of @REXSTER_HOME@ as Rexster will look there first prior to loading the default.
+
+Rexster has two logging states: @standard@ and @debug@.  These states are controlled by the inclusion or exclusion of the @-d@ argument to @rexster.sh@.  When @-d@ is excluded, Rexster is considered to be in @standard@ mode.  In this mode, logging is limited to log messages exclusive to the Rexster layer of the stack.  In other words, log messages from the components Rexster relies upon, such as "Jersey":http://jersey.java.net/ and "Grizzly":http://grizzly.java.net/, are suppressed.  To surface these messages from the underlying components, Rexster must be started in @debug@ mode.  Since these messages are funneled through log4j, these surfaced log messages are controlled by the @log4jnet.properties@ files.  If full logging output is desired from all components and layers of Rexster, it is important to override that file and set the log level to @TRACE@.
