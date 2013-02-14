@@ -1,0 +1,5 @@
+RexPro is a binary protocol for Rexster that can be used to send Gremlin scripts to a remote Rexster instance.   The script is processed on the server and the results serialized and returned back to the calling client.  For those familiar with the [[Gremlin Extension]] in the RESTful side of Rexster, RexPro is not so terribly different in what it does.  However, RexPro will perform better than REST as it does not bring with it the overhead that comes with the REST HTTP infrastructure.  
+
+h1. Architecture
+
+The RexPro server in Rexster utilizes "Grizzly":http://grizzly.java.net at its core, much like it's HTTP Server counterpart.  It [[configures|Rexster Configuration]] a set of messages filters over a lightweight TCP NIO Transport and begins listening on a port when the server starts.  
