@@ -2,4 +2,16 @@ RexPro is a binary protocol for Rexster that can be used to send Gremlin scripts
 
 h1. Architecture
 
-The RexPro server in Rexster utilizes "Grizzly":http://grizzly.java.net at its core, much like it's HTTP Server counterpart.  It [[configures|Rexster Configuration]] a set of messages filters over a lightweight TCP NIO Transport and begins listening on a port when the server starts.  
+The RexPro Server is embedded in Rexster and starts when Rexster itself is started.  It utilizes "Grizzly":http://grizzly.java.net at its core, much like it's HTTP Server counterpart.  It [[configures|Rexster Configuration]] a set of messages filters over a lightweight TCP NIO Transport and begins listening on a port when the server starts.  Clients send binary messages to the RexPro server, which open sessions, execute graph traversals, modify the graph or perform any other operations possible by Gremlin.
+
+h2. Modes of Operations
+
+A RexPro message can be sent in one of two modes: in the context of a session or sessionless.  
+
+h3. RexPro Sessions
+
+When using a session, the first request made to the RexPro Server must be one that asks that a session be created.  That request will return a session identifier which must be sent on future requests so that the message can be handled by the proper session on the server.  When using a session, the Gremlin Script Engine bindings are maintained for the life of the session, which simply means that a variable or transaction established in one requests is available in the next.  
+
+h3. RexPro Sessionless
+
+Sessionless RexPro messages avoid the overhead of a session.  When sending a message in a sessionless fashion, the RexPro Server assumes that the script the message contains is self-contained.  It does not maintain variable bindings from one request to the next.  Transactions should closed with each request as future requests will not know anything about previous ones.  By default, the RexPro Server will automatically close transactions, unless otherwise specified in the message itself.
