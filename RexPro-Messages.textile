@@ -39,19 +39,20 @@ h3. Session
 
 The Session Request Message is used to establish or destroy a session on the RexPro Server.  When a session is opened, future Script Request Messages can be executed within this session and variable bindings established in previous scripts can be accessed.  
 
-```text
-Map<String, Object> Meta
-byte[] Session
-byte[] Request
-byte Channel
-String Username
-String Password
- 
-Meta attributes:
-  graphName: (String) not required, the name of the graph to open a session on
-  graphObjName: (String) not required, the variable name of the graph object, defaults to 'g'
-  killSession: (Boolean) not required, if true, the given session will be destroyed, otherwise, one will be created, defaults to false
-```
+|_. field |_. type |_. description |
+| Meta | @Map<String, Object>@ | Message specific properties described below. |
+| Session | @byte(16)@ | The UUID for the Session. Set each byte to zero for an "empty" session. |
+| Request | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| Channel | @byte(1)@ | MAY BE CHANGING WHERE THIS LIVES |
+| Username | @String@ | The username to access the RexPro Server assuming Rexster authentication is turned on.  The field is ignored in cases where it is not enabled. |
+| Password | @String@ | The password to access the RexPro Server assuming Rexster authentication is turned on.  The field is ignored in cases where it is not enabled. |
+
+h4. Meta Attributes
+
+|_. field |_. type |_. description |
+| graphName | @String@ | The name of the graph to open a session on. Optional. |
+| graphObjName | @String@ | The variable name of the graph object, defaults to @g@. Optional. |
+| killSession | @Boolean@ | If true, the given session will be destroyed, otherwise, one will be created, defaults to false. |
 
 h3. Script
 
