@@ -1,6 +1,6 @@
 Communication over RexPro is achieved by sending and receiving messages that adhere to the format specified on this page.  There are several clients that communicate via RexPro that would serve as good examples for how communication over RexPro works:
 
-* Rexster Console
+* [[Rexster Console]]
 * RexsterClient - A Java language binding
 * rexpro-python - A Python languge binding
 
@@ -83,20 +83,13 @@ The response class of messages are those that are sent by the RexPro Server back
 
 h3. Session
 
-The Session Response Message is used to send a response to a Session Request Message and is sent when the session is successfully created.  The Session Response Message will contain information about the session like:
+The Session Response Message is used to send a response to a Session Request Message and is sent when the session is successfully created.  The Session Response Message will contain information about the session created by the RexPro Server.
 
-* Session Identifier - Used on future Script Request Messages that need to be made on the session.
-* Languages - The list of Gremlin flavors that are [[configured|Rexster Configuration] for Rexster.  By default the language list will just be @gremlin-groovy@.
-
-```text
-Map<String, Object> Meta
-byte[] Session
-byte[] Request
-String[] Languages
- 
-Meta attributes:
-  None
-```
+|_. field |_. type |_. description |
+| @Meta@ | @Map<String, Object>@ | Not applicable for this message |
+| @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
+| @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @Languages@ | @String[]@ | The list of Gremlin flavors that are [[configured|Rexster Configuration] for Rexster.  By default the language list will just be @groovy@. |
 
 h3. Script
 
@@ -128,12 +121,17 @@ h3. Error
 
 An Error Response Message may be returned by the RexPro Server for any request message sent.
 
-```text
-Map<String, Object> Meta
-byte[] Session
-byte[] Request
-String ErrorMessage
- 
-Meta attributes:
-  flag: (Integer) error reason {INVALID_MESSAGE:0, INVALID_SESSION:1, SCRIPT_FAILURE:2, AUTH_FAILURE:3}
-```
+|_. field |_. type |_. description |
+| @Meta@ | @Map<String, Object>@ | Not applicable for this message |
+| @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
+| @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @ErrorMessage@ | @String@ | The error message from the server. |
+
+h4. Meta Attributes
+
+|_. field |_. type |_. description |
+| @flag@ | @Integer@ | - INVALID_MESSAGE:0
+                       - INVALID_SESSION:1
+                       - SCRIPT_FAILURE:2
+                       - AUTH_FAILURE:3
+                       - GRAPH_CONFIG:3 |
