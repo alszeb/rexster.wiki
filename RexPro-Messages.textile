@@ -40,42 +40,42 @@ h3. Session
 The Session Request Message is used to establish or destroy a session on the RexPro Server.  When a session is opened, future Script Request Messages can be executed within this session and variable bindings established in previous scripts can be accessed.  
 
 |_. field |_. type |_. description |
-| Meta | @Map<String, Object>@ | Message specific properties described below. |
-| Session | @byte(16)@ | The UUID for the Session. Set each byte to zero for an "empty" session. |
-| Request | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
-| Channel | @byte(1)@ | MAY BE CHANGING WHERE THIS LIVES |
-| Username | @String@ | The username to access the RexPro Server assuming Rexster authentication is turned on.  The field is ignored in cases where it is not enabled. |
-| Password | @String@ | The password to access the RexPro Server assuming Rexster authentication is turned on.  The field is ignored in cases where it is not enabled. |
+| @Meta@ | @Map<String, Object>@ | Message specific properties described below. |
+| @Session@ | @byte(16)@ | The UUID for the Session. Set each byte to zero for an "empty" session. |
+| @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @Channel@ | @byte(1)@ | *MAY BE CHANGING WHERE THIS LIVES* |
+| @Username@ | @String@ | The username to access the RexPro Server assuming Rexster authentication is turned on.  The field is ignored in cases where it is not enabled. |
+| @Password@ | @String@ | The password to access the RexPro Server assuming Rexster authentication is turned on.  The field is ignored in cases where it is not enabled. |
 
 h4. Meta Attributes
 
 |_. field |_. type |_. description |
-| graphName | @String@ | The name of the graph to open a session on. Optional. |
-| graphObjName | @String@ | The variable name of the graph object, defaults to @g@. Optional. |
-| killSession | @Boolean@ | If true, the given session will be destroyed, otherwise, one will be created, defaults to false. |
+| @graphName@ | @String@ | The name of the graph to open a session on. Optional. |
+| @graphObjName@ | @String@ | The variable name of the graph object, defaults to @g@. Optional. |
+| @killSession@ | @Boolean@ | If true, the given session will be destroyed, otherwise, one will be created, defaults to false. |
 
 h3. Script
 
 The Script Request Message is used to send Gremlin scripts to the RexPro Server.  Script Requests can be made either in-session or sessionless.  In-session requires that a session is already established with the RexPro Server via the Session Request Message.  Sessionless Script Request Messages can be sent without the context of the session but come with the limitation that variable bindings established by a script are lost between requests.
 
-```text
+|_. field |_. type |_. description |
+| @Meta@ | @Map<String, Object>@ | Message specific properties described below. |
+| @Session@ | @byte(16)@ | The UUID for the Session. Set each byte to zero for an "empty" session. |
+| @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @LanguageName@ | @String@ | The Gremlin flavor to request the RexPro Server to process the message with.  This value is dependent upon the configured script engine languages in @rexster.xml@.  Generally speaking, this value should be set to @groovy@. |
+| @Script@ | @String@ | The Gremlin script to execute on the server. |
+| @Bindings@ | @byte(n)@ | *HOW DOES THIS WORK AGAIN?* |
 
-```text
-Map<String, Object> Meta
-byte[] Session
-byte[] Request
-String LanguageName
-String Script
-byte[] Bindings
- 
-Meta attributes:
- inSession: (Boolean) not required, indicates this requests should be executed in the supplied session, defaults to false
- isolate: (Boolean) not required prevents variables defined in this request from being accessible in later requests, defaults to true
- transaction: (Boolean) not required executes script within a transaction, committing if successful, rolling back if not. Has no effect with non transactional graph. defaults to true
- graphName: (String) not required, the name of the graph to open a session on
- graphObjName: (String) not required, the variable name of the graph object, defaults to 'g'
- *note: supplying graphName or graphObjName for a session request which already has these values defined will raise an exception
-```
+h4. Meta Attributes
+
+|_. field |_. type |_. description |
+| @inSession@ | @Boolean@ | Indicates this requests should be executed in the supplied session. Defaults to @false@. Optional. |
+| @isolate@ | @Boolean@ | Prevents variables defined in this request from being accessible in later requests. Defaults to @true@. Optional. |
+| @transaction@ | @Boolean@ | Executes script within a transaction, committing if successful, rolling back if not. Has no effect with non transactional graph. Defaults to @true@. Optional. |
+| @graphName@ | @String@ | The name of the graph to open a session on. Optional. |
+| @graphObjName@ | @String@ | The variable name of the graph object. Defaults to @g@. Optional. |
+
+*NOTE* - supplying @graphName@ or @graphObjName@ for a session request which already has these values defined will raise an exception.
 
 h2. Response Messages
 
