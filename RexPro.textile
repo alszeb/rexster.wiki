@@ -2,7 +2,7 @@ RexPro is a binary protocol for Rexster that can be used to send Gremlin scripts
 
 h1. Architecture
 
-The RexPro Server is embedded in Rexster and starts when Rexster itself is started.  It utilizes "Grizzly":http://grizzly.java.net at its core, much like it's HTTP Server counterpart.  It [[configures|Rexster Configuration]] a set of messages filters over a lightweight TCP NIO Transport and begins listening on a port when the server starts.  Clients send binary [messages|RexPro Messages] to the RexPro server, which open sessions, execute graph traversals, modify the graph or perform any other operations possible by Gremlin.
+The RexPro Server is embedded in Rexster and starts when Rexster itself is started.  It utilizes "Grizzly":http://grizzly.java.net at its core, much like it's HTTP Server counterpart.  It [[configures|Rexster Configuration]] a set of messages filters over a lightweight TCP NIO Transport and begins listening on a port when the server starts.  Clients send binary [[messages|RexPro Messages]] to the RexPro server, which open sessions, execute graph traversals, modify the graph or perform any other operations possible by Gremlin.
 
 RexPro uses "MsgPack":http://msgpack.org/ for much of its message serialization.  For those building different language bindings to RexPro, MsgPack can help greatly in that endeavor.
 
