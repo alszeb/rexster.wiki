@@ -29,21 +29,56 @@ RexPro messages are divided into those that deal with requests made from the cli
 | script | response | A response to a script request.  Script response messages actually refer to a set of response messages that are unique to each serialization channel (i.e. MsgPack, GraphSON, and Console). |
 | error | response | A response from the RexPro Server indicating a problem has occurred. |
 
+*NOTE* - The following sections describe the individual RexPro Messages in greater detail.  It is important to note that the messages are defined in terms of MsgPack serialization, so data types defined must adhere to MsgPack expectations.
+
 h2. Request Messages
 
-The following sections define the request class of messages for RexPro.  Request messages are those that are sent by the client to the RexPro Server for processing.
+The request class of messages are those that are sent by the client to the RexPro Server for processing.
 
 h3. Session
 
 The Session Request Message is used to establish or destroy a session on the RexPro Server.  When a session is opened, future Script Request Messages can be executed within this session and variable bindings established in previous scripts can be accessed.  
 
+```text
+Map<String, Object> Meta
+byte[] Session
+byte[] Request
+byte Channel
+String Username
+String Password
+ 
+Meta attributes:
+  graphName: (String) not required, the name of the graph to open a session on
+  graphObjName: (String) not required, the variable name of the graph object, defaults to 'g'
+  killSession: (Boolean) not required, if true, the given session will be destroyed, otherwise, one will be created, defaults to false
+```
+
 h3. Script
 
 The Script Request Message is used to send Gremlin scripts to the RexPro Server.  Script Requests can be made either in-session or sessionless.  In-session requires that a session is already established with the RexPro Server via the Session Request Message.  Sessionless Script Request Messages can be sent without the context of the session but come with the limitation that variable bindings established by a script are lost between requests.
 
+```text
+
+```text
+Map<String, Object> Meta
+byte[] Session
+byte[] Request
+String LanguageName
+String Script
+byte[] Bindings
+ 
+Meta attributes:
+ inSession: (Boolean) not required, indicates this requests should be executed in the supplied session, defaults to false
+ isolate: (Boolean) not required prevents variables defined in this request from being accessible in later requests, defaults to true
+ transaction: (Boolean) not required executes script within a transaction, committing if successful, rolling back if not. Has no effect with non transactional graph. defaults to true
+ graphName: (String) not required, the name of the graph to open a session on
+ graphObjName: (String) not required, the variable name of the graph object, defaults to 'g'
+ *note: supplying graphName or graphObjName for a session request which already has these values defined will raise an exception
+```
+
 h2. Response Messages
 
-The following sections define the response class of messages for RexPro.  Response messages are those that are sent by the RexPro Server back to the client, in response to a request message.
+The response class of messages are those that are sent by the RexPro Server back to the client, in response to a request message.
 
 h3. Session
 
@@ -52,6 +87,52 @@ The Session Response Message is used to send a response to a Session Request Mes
 * Session Identifier - Used on future Script Request Messages that need to be made on the session.
 * Languages - The list of Gremlin flavors that are [[configured|Rexster Configuration] for Rexster.  By default the language list will just be @gremlin-groovy@.
 
+```text
+Map<String, Object> Meta
+byte[] Session
+byte[] Request
+String[] Languages
+ 
+Meta attributes:
+  None
+```
+
 h3. Script
 
+A Script Response Message contains the results of a Gremlin script sent in a Script Request Message.
+
+```text
+ConsoleScriptResponse
+  Map<String, Object> Meta
+  byte[] Session
+  byte[] Request
+  String[] ConsoleLines
+  byte[] Bindings
+ 
+  Meta attributes:
+    None
+ 
+MsgPackScriptResponse
+  Map<String, Object> Meta
+  byte[] Session
+  byte[] Request
+  byte[] Results;
+  byte[] Bindings;
+ 
+  Meta attributes:
+    None
+```
+
 h3. Error
+
+An Error Response Message may be returned by the RexPro Server for any request message sent.
+
+```text
+Map<String, Object> Meta
+byte[] Session
+byte[] Request
+String ErrorMessage
+ 
+Meta attributes:
+  flag: (Integer) error reason {INVALID_MESSAGE:0, INVALID_SESSION:1, SCRIPT_FAILURE:2, AUTH_FAILURE:3}
+```
