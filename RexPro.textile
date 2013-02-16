@@ -24,7 +24,7 @@ RexPro does not rely on a single method for serialization of results from Gremli
 
 * *MsgPack* - Default channel and suitable for most requirements
 * *GraphSON* - Same serialization format as REST
-* *Console* - String based serialization (used by Rexster Console)
+* *Console* - String based serialization (used by [[Rexster Console]])
 
 Channels help ensure that RexPro stays extensible, as new channels can be added without breaking compatibility of the RexPro message formats.  
 
