@@ -13,10 +13,10 @@ Evern RexPro message consists of the following segments:
 ```
 
 |_. segment |_. type(bytes) |_. description |
-| protocol version | byte(1) |The version of RexPro.  Currently this value should be zero. |
+| protocol version | byte(1) |The version of RexPro.  Currently, this value should be set to zero. |
 | message type | byte(1) | The type of message as described below. |
 | message size | int(4) | The length of the message body |
-| message body | int(n) | The body of the message itself containing the instructions for the RexPro Server. |
+| message body | int(n) | The body of the message itself containing the instructions for the RexPro Server.   This portion of the message is serialized using MsgPack. |
 
 h1. Message Definitions
 
@@ -28,3 +28,30 @@ RexPro messages are divided into those that deal with requests made from the cli
 | script | request | A request to process a Gremlin script on the RexPro Server. |
 | script | response | A response to a script request.  Script response messages actually refer to a set of response messages that are unique to each serialization channel (i.e. MsgPack, GraphSON, and Console). |
 | error | response | A response from the RexPro Server indicating a problem has occurred. |
+
+h2. Request Messages
+
+The following sections define the request class of messages for RexPro.  Request messages are those that are sent by the client to the RexPro Server for processing.
+
+h3. Session
+
+The Session Request Message is used to establish or destroy a session on the RexPro Server.  When a session is opened, future Script Request Messages can be executed within this session and variable bindings established in previous scripts can be accessed.  
+
+h3. Script
+
+The Script Request Message is used to send Gremlin scripts to the RexPro Server.  Script Requests can be made either in-session or sessionless.  In-session requires that a session is already established with the RexPro Server via the Session Request Message.  Sessionless Script Request Messages can be sent without the context of the session but come with the limitation that variable bindings established by a script are lost between requests.
+
+h2. Response Messages
+
+The following sections define the response class of messages for RexPro.  Response messages are those that are sent by the RexPro Server back to the client, in response to a request message.
+
+h3. Session
+
+The Session Response Message is used to send a response to a Session Request Message and is sent when the session is successfully created.  The Session Response Message will contain information about the session like:
+
+* Session Identifier - Used on future Script Request Messages that need to be made on the session.
+* Languages - The list of Gremlin flavors that are [[configured|Rexster Configuration] for Rexster.  By default the language list will just be @gremlin-groovy@.
+
+h3. Script
+
+h3. Error
