@@ -110,7 +110,7 @@ The GraphSON Script Response Message contains the results of a Gremlin script se
 | @Meta@ | @Map<String, Object>@ | Not applicable for this message |
 | @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
 | @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
-| @Results@ | @byte[]@ | The result serialized to a JSON string. |
+| @Results@ | @String@ | The result serialized to a JSON string. |
 | @Bindings@ | @byte[]@ | *HOW DOES THIS WORK AGAIN?* |
 
 h3. MsgPack Script
