@@ -29,3 +29,9 @@ RexPro does not rely on a single method for serialization of results from Gremli
 Channels help ensure that RexPro stays extensible, as new channels can be added without breaking compatibility of the RexPro message formats.  
 
 It is important to remember that channels only affect serialization within the result body of a message.  In other words, a RexPro script result message is like an envelope for the serialized result.  The result is impacted by the channel choice, but the envelope is not.  The envelope, which contains control data for the message, is always serialized by MsgPack.  For example, sending a script request message using the GraphSON channel will return a MsgPack encoded envelope with a JSON string inside.  The envelope will tell the client how to decode that GraphSON out of the envelope (i.e. how many bytes long the GraphSON string is).
+
+h2. Gotchas and Limitations
+
+When using auto-commit operations it important to note that there are some limitations to be considered depending on the underlying database being used.  The commit occurs after the script has executed in the Script Engine.  This approach has a down-side for Blueprints implementations that assigned identifiers after the commit, such as OrientDB or Titan (when configured in this mode).  The down-side is that scripts that insert a new graph element and then try to return it in the same script will return an element with a temporary identifier and not the one assigned after the commit. 
+
+This is not a problem unique to RexPro.  The [[Gremlin Extension]] on the REST side has the same limitation.  The most straightforward solution to this problem is to simply handle transactions manually.  
