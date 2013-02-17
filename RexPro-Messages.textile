@@ -2,7 +2,7 @@ Communication over RexPro is achieved by sending and receiving messages that adh
 
 * [[Rexster Console]]
 * RexsterClient - A Java language binding
-* rexpro-python - A Python languge binding
+* "rexpro-python":https://github.com/bdeggleston/rexpro-python - A Python language binding
 
 h1. Basic Message Structure
 
@@ -141,4 +141,5 @@ h4. Meta Attributes
                        - INVALID_SESSION:1
                        - SCRIPT_FAILURE:2
                        - AUTH_FAILURE:3
-                       - GRAPH_CONFIG:3 |
+                       - GRAPH_CONFIG:4
+                       - CHANNEL_CONFIG:5 |
