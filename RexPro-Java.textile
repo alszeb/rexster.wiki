@@ -40,7 +40,7 @@ Note that @RexsterClient@ makes some assumptions about data types, as it is limi
 ```java
 List<Map<String, Object>> mapResultsObject = client.execute("[n:1+1,b:true,f:1234.56f,s:'string',a:[1,2,3],m:[one:1]]");
 Assert.assertEquals(1, mapResultsObject.size());
-final Map<String, Object> mapResultObject = mapResultsObject.get(0);
+Map<String, Object> mapResultObject = mapResultsObject.get(0);
 Assert.assertEquals(2l, mapResultObject.get("n"));
 Assert.assertEquals(true, mapResultObject.get("b"));
 Assert.assertEquals(1234.56d, (Double) mapResultObject.get("f"), 0.001d);
