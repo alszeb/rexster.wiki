@@ -1,6 +1,6 @@
 Communication over [[RexPro]] is achieved by sending and receiving messages that adhere to the format specified on this page.  There are several clients that communicate via RexPro that would serve as good examples for how communication over RexPro works:
 
-* [[Rexster Console]]
+* [[Rexster Console]] - A "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop for executing scripts on a remote Rexster server.
 * [[RexsterClient|RexPro Java]] - A Java language binding
 * "rexpro-python":https://github.com/bdeggleston/rexpro-python - A Python language binding
 
@@ -122,7 +122,7 @@ The MsgPack Script Response Message contains the results of a Gremlin script sen
 | @Meta@ | @Map@ | Not applicable for this message |
 | @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
 | @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
-| @Results@ | @byte[]@ | The result serialized by MsgPack. |
+| @Results@ | @Object@ | The result serialized by MsgPack. Any result not serializable by MsgPack is converted via @toString@. |
 | @Bindings@ | @Map@ | Once the script is executed any bindings on the Script Engine that can be serialized via MsgPack are returned.  Any that cannot be properly serialized are converted via @toString@. |
 
 h3. Error
