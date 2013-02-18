@@ -33,7 +33,7 @@ RexsterClient client = RexsterClientFactory.open("localhost", "tinkergraph");
 final List<Map<String, Object>> results = client.execute("g.v(1).map");
 final Map<String, Object> map = results.get(0);
 System.out.println(map.get("name"));
-``` 
+```
 
 Note that @RexsterClient@ makes some assumptions about data types, as it is limited by MsgPack data types:
 
