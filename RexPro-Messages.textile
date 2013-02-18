@@ -1,3 +1,5 @@
+[[https://github.com/tinkerpop/rexster/raw/master/doc/images/rexpro-logo.png|width=500px]]
+
 Communication over [[RexPro]] is achieved by sending and receiving messages that adhere to the format specified on this page.  There are several clients that communicate via RexPro that would serve as good examples for how communication over RexPro works:
 
 * [[Rexster Console]] - A "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop for executing scripts on a remote Rexster server.
