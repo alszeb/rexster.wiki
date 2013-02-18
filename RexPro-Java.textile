@@ -21,7 +21,7 @@ RexsterClient client = RexsterClientFactory.open("localhost", 8184);
 All three of the above initializations of @RexsterClient@ are equivalent.  When no arguments are specified, the factory will initialize the @RexsterClient@ to connect to @localhost@ on the standard RexPro port @8184@.  There are numerous settings and configurations for initializing a @RexsterClient@ instance which are described further below.  Once @RexsterClient@ is initialized, send a Gremlin script to the RexPro Server:
 
 ```java
-List<Map<String, Object>> results = client.execute("g=rexster.getGraph(\"tinkergraph\");g.v(1).map");
+List<Map<String, Object>> results = client.execute("g=rexster.getGraph(\\"tinkergraph\\");g.v(1).map");
 Map<String, Object> map = results.get(0);
 System.out.println(map.get("name"));
 ```
