@@ -1,4 +1,4 @@
-RexPro is designed to be language agnostic, such that virtually any programming language, especially those languages that support "MsgPack":http://msgpack.org, can connect to a RexPro Server.  Rexster comes bundled with a Java client, called @RexterClient@, that allows low-level connectivity via RexPro, sending sessionless messages.
+[[RexPro]] is designed to be language agnostic, such that virtually any programming language, especially those languages that support "MsgPack":http://msgpack.org, can connect to a RexPro Server.  Rexster comes bundled with a Java client, called @RexterClient@, that allows low-level connectivity via RexPro, sending sessionless messages.
 
 The following Maven dependency is required for accessing @RexsterClient@ classes:
 
