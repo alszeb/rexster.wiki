@@ -1,4 +1,4 @@
-RexPro is designed to be language agnostic, such that virtually any programming language, especially those languages that support MsgPack can easily connect to a RexPro Server.  Rexster comes bundled with a Java client, called @RexterClient@, that allows low-level connectivity via RexPro, sending sessionless messages.
+RexPro is designed to be language agnostic, such that virtually any programming language, especially those languages that support "MsgPack":http://msgpack.org, can connect to a RexPro Server.  Rexster comes bundled with a Java client, called @RexterClient@, that allows low-level connectivity via RexPro, sending sessionless messages.
 
 The following Maven dependency is required for accessing @RexsterClient@ classes:
 
@@ -21,10 +21,19 @@ RexsterClient client = RexsterClientFactory.open("localhost", 8184);
 All three of the above initializations of @RexsterClient@ are equivalent.  When no arguments are specified, the factory will initialize the @RexsterClient@ to connect to @localhost@ on the standard RexPro port @8184@.  There are numerous settings and configurations for initializing a @RexsterClient@ instance which are described further below.  Once @RexsterClient@ is initialized, send a Gremlin script to the RexPro Server:
 
 ```java
-final List<Map<String, Object>> results = client.execute("g=TinkerGraphFactory.createTinkerGraph();g.v(1).map");
+final List<Map<String, Object>> results = client.execute("g=rexster.getGraph("tinkergraph");g.v(1).map");
 final Map<String, Object> map = results.get(0);
 System.out.println(map.get("name"));
 ```
+
+As @RexsterClient@ uses sessionless requests, @g@ must be initialized on each request.  To get around this problem set the @graph-name@ configuration setting when instantiating @RexsterClient@ through @RexsterClientFactory@ or simply use this convenience method overload:
+
+```java
+RexsterClient client = RexsterClientFactory.open("localhost", "tinkergraph");
+final List<Map<String, Object>> results = client.execute("g.v(1).map");
+final Map<String, Object> map = results.get(0);
+System.out.println(map.get("name"));
+``` 
 
 Note that @RexsterClient@ makes some assumptions about data types, as it is limited by MsgPack data types:
 
@@ -57,3 +66,6 @@ The following settings are available when configuring a @RexsterClient@ instance
 | @deserialize-map-size-limit@ | @2097152@ | Max number of elements in a map. Default size from MsgPack. |
 | @deserialize-raw-size-limit@ | @134217728@ | Max size in bytes of a message. Default size from MsgPack. |
 | @language@ | @groovy@ | The Gremlin flavor to use to execute the script. |
+| @graph-name@ | | The name of the graph configured in Rexster to use as the subject of the script.  Typically, the graph must be retrieved in the script via @rexster.getGraph()@.  This setting in conjunction with @graph-obj-name@ help to simplify a script by putting the graph specified here in the Script Engine bindings so that it is ready for the script. |
+| @graph-obj-name | @g@ | If @graph-name@ is specified then the graph instance is assigned to the value of this setting in the bindings so that it can be instantly referenced in the script. |
+| @channel@ | @2@ | The serialization channel for RexPro. By default this value is set to MsgPack. |
