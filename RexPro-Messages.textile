@@ -1,4 +1,4 @@
-Communication over RexPro is achieved by sending and receiving messages that adhere to the format specified on this page.  There are several clients that communicate via RexPro that would serve as good examples for how communication over RexPro works:
+Communication over [[RexPro]] is achieved by sending and receiving messages that adhere to the format specified on this page.  There are several clients that communicate via RexPro that would serve as good examples for how communication over RexPro works:
 
 * [[Rexster Console]]
 * RexsterClient - A Java language binding
