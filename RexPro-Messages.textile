@@ -138,9 +138,9 @@ An Error Response Message may be returned by the RexPro Server for any request m
 h4. Meta Attributes
 
 |_. field |_. type |_. description |
-| @flag@ | @Integer@ | - INVALID_MESSAGE:0
-                       - INVALID_SESSION:1
-                       - SCRIPT_FAILURE:2
-                       - AUTH_FAILURE:3
-                       - GRAPH_CONFIG:4
-                       - CHANNEL_CONFIG:5 |
+| @flag@ | @Integer@ | - @0@ : The message sent to the RexPro Server was malformed.
+                       - @1@ : A session was requested that has either expired or no longer exists.
+                       - @2@ : A script failed to execute (likely cause is syntax error).
+                       - @3@ : Invalid username/password if authentication is turned on.
+                       - @4@ : A graph requested via @graphName@ meta attribute did not exist.
+                       - @5@ : The channel requested did not exist or the channel was changed after being established on the session. |
