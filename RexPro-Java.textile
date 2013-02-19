@@ -67,4 +67,4 @@ The following settings are available when configuring a @RexsterClient@ instance
 | @language@ | @groovy@ | The Gremlin flavor to use to execute the script. |
 | @graph-name@ | | The name of the graph configured in Rexster to use as the subject of the script.  Typically, the graph must be retrieved in the script via @rexster.getGraph()@.  This setting in conjunction with @graph-obj-name@ help to simplify a script by putting the graph specified here in the Script Engine bindings so that it is ready for the script. |
 | @graph-obj-name@ | @g@ | If @graph-name@ is specified then the graph instance is assigned to the value of this setting in the bindings so that it can be instantly referenced in the script. |
-| @channel@ | @2@ | The serialization channel for RexPro. By default this value is set to MsgPack. |
+| @channel@ | @2@ | The serialization channel for RexPro. By default this value is set to MsgPack. Values are defined as constants in "RexProChannel":https://github.com/tinkerpop/rexster/blob/master/rexster-protocol/src/main/java/com/tinkerpop/rexster/protocol/msg/RexProChannel.java |
