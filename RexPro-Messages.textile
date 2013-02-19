@@ -8,7 +8,7 @@ Communication over [[RexPro]] is achieved by sending and receiving messages that
 
 h1. Basic Message Structure
 
-Evern RexPro message consists of the following segments:
+Every RexPro message consists of the following segments:
 
 ```text
 [protocol version][message type][message size][message body]
@@ -18,7 +18,7 @@ Evern RexPro message consists of the following segments:
 | protocol version | @byte(1)@ |The version of RexPro.  Currently, this value should be set to zero. |
 | message type | @byte(1)@ | The type of message as described below. |
 | message size | @int(4)@ | The length of the message body |
-| message body | @byte(n)@ | The body of the message itself containing the instructions for the RexPro Server.   This portion of the message is serialized using MsgPack. |
+| message body | @byte(n)@ | The body of the message itself containing the instructions for or a response from the RexPro Server.   This portion of the message is serialized using MsgPack. |
 
 h1. Message Definitions
 
@@ -118,7 +118,7 @@ The GraphSON Script Response Message contains the results of a Gremlin script se
 
 h3. MsgPack Script
 
-The MsgPack Script Response Message contains the results of a Gremlin script sent in a Script Request Message, where the results are serialized by "MsgPack":http://msgpack.org to a byte array.  
+The MsgPack Script Response Message contains the results of a Gremlin script sent in a Script Request Message, where the results are serialized by "MsgPack":http://msgpack.org.  
 
 |_. field |_. type |_. description |
 | @Meta@ | @Map@ | Not applicable for this message |
