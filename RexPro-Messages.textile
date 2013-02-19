@@ -73,7 +73,7 @@ h4. Meta Attributes
 |_. field |_. type |_. description |
 | @channel@ | @Integer@ | Used where @inSession@ is @false@ and the channel of communication is established for each request.  If this value is used when @inSession@ is @true@ it must match the value established by the session. |
 | @inSession@ | @Boolean@ | Indicates this requests should be executed in the supplied session. Defaults to @false@. Optional. |
-| @isolate@ | @Boolean@ | Prevents variables defined in this request from being accessible in later requests. Defaults to @true@. Optional. |
+| @isolate@ | @Boolean@ | Bindings from previous messages are not available in subsequent requests. Defaults to @true@. Optional. |
 | @transaction@ | @Boolean@ | Executes script within a transaction, committing if successful, rolling back if not. Has no effect with non transactional graph. Defaults to @true@. Optional. |
 | @graphName@ | @String@ | The name of the graph to open a session on. Optional. |
 | @graphObjName@ | @String@ | The variable name of the graph object. Defaults to @g@. Optional. |
