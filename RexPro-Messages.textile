@@ -18,7 +18,7 @@ Every RexPro message consists of the following segments:
 | protocol version | @byte(1)@ |The version of RexPro.  Currently, this value should be set to zero. |
 | message type | @byte(1)@ | The type of message as described below. |
 | message size | @int(4)@ | The length of the message body |
-| message body | @byte(n)@ | The body of the message itself containing the instructions for or a response from the RexPro Server.   This portion of the message is serialized using MsgPack. |
+| message body | @byte(n)@ | The body of the message itself, containing the instructions for, or a response from, the RexPro Server. This portion of the message is an array of message fields serialized using MsgPack. The fields for each specific message are described below. |
 
 h1. Message Definitions
 
