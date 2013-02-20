@@ -42,9 +42,9 @@ h3. Session
 The Session Request Message is used to establish or destroy a session on the RexPro Server.  When a session is opened, future Script Request Messages can be executed within this session and variable bindings established in previous scripts can be accessed.  
 
 |_. field |_. type |_. description |
-| @Meta@ | @Map@ | Message specific properties described below. |
 | @Session@ | @byte(16)@ | The UUID for the Session. Set each byte to zero for an "empty" session. |
 | @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @Meta@ | @Map@ | Message specific properties described below. |
 | @Channel@ | @Integer@ | Defines the channel of serialization for the life of the session.  The channel cannot be changed on future requests to the session. |
 | @Username@ | @String@ | The username to access the RexPro Server assuming Rexster authentication is turned on.  The field is ignored in cases where it is not enabled. |
 | @Password@ | @String@ | The password to access the RexPro Server assuming Rexster authentication is turned on.  The field is ignored in cases where it is not enabled. |
@@ -61,9 +61,9 @@ h3. Script
 The Script Request Message is used to send Gremlin scripts to the RexPro Server.  Script Requests can be made either in-session or sessionless.  In-session requires that a session is already established with the RexPro Server via the Session Request Message.  Sessionless Script Request Messages can be sent without the context of the session but come with the limitation that variable bindings established by a script are lost between requests.
 
 |_. field |_. type |_. description |
-| @Meta@ | @Map@ | Message specific properties described below. |
 | @Session@ | @byte(16)@ | The UUID for the Session. Set each byte to zero for an "empty" session. |
 | @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @Meta@ | @Map@ | Message specific properties described below. |
 | @LanguageName@ | @String@ | The Gremlin flavor to request the RexPro Server to process the message with.  This value is dependent upon the configured script engine languages in @rexster.xml@.  Generally speaking, this value should be set to @groovy@. |
 | @Script@ | @String@ | The Gremlin script to execute on the server. |
 | @Bindings@ | @Map@ | Bindings are arguments passed with the script that become variables to the Script Engine when the script is executed.  Use bindings to parameterize scripts.  Bindings must be serializable by MsgPack. |
@@ -89,9 +89,9 @@ h3. Session
 The Session Response Message is used to send a response to a Session Request Message and is sent when the session is successfully created.  The Session Response Message will contain information about the session created by the RexPro Server.
 
 |_. field |_. type |_. description |
-| @Meta@ | @Map@ | Not applicable for this message |
 | @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
 | @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @Meta@ | @Map@ | Not applicable for this message |
 | @Languages@ | @String[]@ | The list of Gremlin flavors that are [[configured|Rexster Configuration]] for Rexster.  By default the language list will just be @groovy@. |
 
 h3. Console Script
@@ -99,9 +99,9 @@ h3. Console Script
 The Console Script Response Message contains the results of a Gremlin script sent in a Script Request Message, where the results are serialized into strings that are best displayed in a console or terminal.  [[Rexster Console]] uses this message for communication with the RexPro Server.
 
 |_. field |_. type |_. description |
-| @Meta@ | @Map@ | Not applicable for this message |
 | @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
 | @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @Meta@ | @Map@ | Not applicable for this message |
 | @ConsoleLines@ | @String[]@ | List of results serialized to strings where each string is a line that should be printed to a console output. |
 | @Bindings@ | @Map@ | Once the script is executed any bindings on the Script Engine that can be serialized via MsgPack are returned.  Any that cannot be properly serialized are converted via @toString@. |
 
@@ -110,9 +110,9 @@ h3. GraphSON Script
 The GraphSON Script Response Message contains the results of a Gremlin script sent in a Script Request Message, where the results are serialized into a JSON string by the GraphSON converter from Blueprints.  
 
 |_. field |_. type |_. description |
-| @Meta@ | @Map@ | Not applicable for this message |
 | @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
 | @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @Meta@ | @Map@ | Not applicable for this message |
 | @Results@ | @String@ | The result serialized to a JSON string. |
 | @Bindings@ | @Map@ | Once the script is executed any bindings on the Script Engine that can be serialized via MsgPack are returned.  Any that cannot be properly serialized are converted via @toString@. |
 
@@ -121,9 +121,9 @@ h3. MsgPack Script
 The MsgPack Script Response Message contains the results of a Gremlin script sent in a Script Request Message, where the results are serialized by "MsgPack":http://msgpack.org.  
 
 |_. field |_. type |_. description |
-| @Meta@ | @Map@ | Not applicable for this message |
 | @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
 | @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @Meta@ | @Map@ | Not applicable for this message |
 | @Results@ | @Object@ | The result serialized by MsgPack. Any result not serializable by MsgPack is converted via @toString@. |
 | @Bindings@ | @Map@ | Once the script is executed any bindings on the Script Engine that can be serialized via MsgPack are returned.  Any that cannot be properly serialized are converted via @toString@. |
 
@@ -132,9 +132,9 @@ h3. Error
 An Error Response Message may be returned by the RexPro Server for any request message sent.
 
 |_. field |_. type |_. description |
-| @Meta@ | @Map@ | Not applicable for this message |
 | @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
 | @Request@ | @byte(16)@ | The UUID for the request.  Uniquely identifies the request from the client.  This value gets passed back from the RexPro Server so that the response message can be mapped to a request if necessary. |
+| @Meta@ | @Map@ | Not applicable for this message |
 | @ErrorMessage@ | @String@ | The error message from the server. |
 
 h4. Meta Attributes
