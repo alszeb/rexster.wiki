@@ -146,3 +146,4 @@ h4. Meta Attributes
                        - @3@ : Invalid username/password if authentication is turned on.
                        - @4@ : A graph requested via @graphName@ meta attribute did not exist.
                        - @5@ : The channel requested did not exist or the channel was changed after being established on the session. |
+                       - @6@ : The result or an item in the bindings could not be serialized properly. |
