@@ -18,11 +18,11 @@ When using a session, the first request made to the RexPro Server must be one th
 
 h3. RexPro Sessionless
 
-Sessionless RexPro messages avoid the overhead of a session.  When sending a message in a sessionless fashion, the RexPro Server assumes that the script the message contains is self-contained.  It does not maintain variable bindings from one request to the next.  Transactions should closed with each request as future requests will not know anything about previous ones.  By default, the RexPro Server will automatically close transactions, unless otherwise specified in the message itself.  
+Sessionless RexPro messages avoid the overhead of a session.  When sending a message in a sessionless fashion, the RexPro Server assumes that the script within the message is self-contained.  It does not maintain variable bindings from one request to the next.  Transactions should be closed with each request as future requests will not know anything about previous ones.  By default, the RexPro Server will automatically close transactions, unless otherwise specified in the message itself.  
 
 h2. Channels of Serialization
 
-RexPro does not rely on a single method for serialization of results from Gremlin script requests.  Unlike the Gremlin Extension in the REST side of Rexster which only returns results as "GraphSON":https://github.com/tinkerpop/blueprints/wiki/GraphSON-Reader-and-Writer-Library (which is basically just "JSON":http://json.org), RexPro maintains different channels that return different result serialization types.  There are currently three channels:
+RexPro does not rely on a single method for result serialization from Gremlin script requests.  Unlike the Gremlin Extension in the REST side of Rexster, which only returns results as "GraphSON":https://github.com/tinkerpop/blueprints/wiki/GraphSON-Reader-and-Writer-Library (which is basically just "JSON":http://json.org), RexPro maintains different channels that return different result serialization types.  There are currently three channels:
 
 * *MsgPack* - Default channel and suitable for most requirements
 * *GraphSON* - Same serialization format as REST
@@ -34,6 +34,12 @@ It is important to remember that channels only affect serialization within the r
 
 h2. Gotchas and Limitations
 
-When using auto-commit operations it important to note that there are some limitations to be considered depending on the underlying database being used.  The commit occurs after the script has executed in the Script Engine.  This approach has a down-side for Blueprints implementations that assigned identifiers after the commit, such as OrientDB or Titan (when configured in this mode).  The down-side is that scripts that insert a new graph element and then try to return it in the same script will return an element with a temporary identifier and not the one assigned after the commit. 
+h3. Auto-commit
+
+When using auto-commit operations it important to note that there are some limitations to be considered depending on the underlying database being used.  The commit occurs after the script has executed in the Script Engine.  This approach has a down-side for Blueprints implementations that assigned identifiers after the commit, such as "OrientDB":http://code.google.com/p/orient/wiki/Transactions.  The down-side is that scripts that insert a new graph element and then try to return it in the same script will return an element with a temporary identifier and not the one assigned after the commit. 
 
 This is not a problem unique to RexPro.  The [[Gremlin Extension]] on the REST side has the same limitation.  The most straightforward solution to this problem is to simply handle transactions manually.  
+
+h3. Sessionless Requests and Bindings
+
+Sessionless requests are meant to be fast performing.  To reduce serialization time, bindings from the Script Engine are not serialized and sent back with the result message.
