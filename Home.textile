@@ -62,11 +62,14 @@ Older JavaDocs (2.x): "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/ 
 * [[RexPro]]
 ** [[Connecting via RexPro|RexPro Java]]
 ** [[RexPro Messages]]
-* Rexster Clients
-  ** "Bulbs":http://bulbflow.com (python)
-  ** "rexpro-python":https://github.com/bdeggleston/rexpro-python (python)
-  ** "rexster-ruby":http://github.com/mavenik/rexster-ruby (ruby)
-  ** "grex":https://github.com/entrendipity/grex (javascript)
+* Third-Party Rexster Clients
+  ** HTTP/Rest
+    *** "Bulbs":http://bulbflow.com (python)
+    *** "ThunderDome":https://github.com/StartTheShift/thunderdome (python)
+    *** "rexster-ruby":http://github.com/mavenik/rexster-ruby (ruby)
+    *** "grex":https://github.com/entrendipity/grex (javascript)
+  ** RexPro
+    *** "rexpro-python":https://github.com/bdeggleston/rexpro-python (python)
 * Conclusion
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
