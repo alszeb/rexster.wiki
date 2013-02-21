@@ -31,7 +31,7 @@ RexPro messages are divided into those that deal with requests made from the cli
 | script | response | A response to a script request.  Script response messages actually refer to a set of response messages that are unique to each serialization channel (i.e. MsgPack, GraphSON, and Console). |
 | error | response | A response from the RexPro Server indicating a problem has occurred. |
 
-*NOTE* - The following sections describe the individual RexPro Messages in greater detail.  It is important to note that the messages are defined in terms of MsgPack serialization, so data types defined must adhere to MsgPack expectations.
+*NOTE* - The following sections describe the individual RexPro Messages in greater detail.  It is important to note that the messages are defined in terms of MsgPack serialization, so data types defined must adhere to MsgPack expectations.   The order of fields in the sections below are important to adhering to the format.  They should be serialized to a MsgPack array.
 
 h2. Request Messages
 
