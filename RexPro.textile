@@ -46,3 +46,25 @@ This is not a problem unique to RexPro.  The [[Gremlin Extension]] on the REST s
 h3. Sessionless Requests and Bindings
 
 Sessionless requests are meant to be fast performing.  To reduce serialization time, bindings from the Script Engine are not serialized and sent back with the result message.
+
+h3. Parameterize Gremlin
+
+When possible, it is better to parameterize Gremlin sending variables as Script Engine Bindings that can be injected to the Gremlin script at evaluation time.  In other words, rather than issue a script as follows:
+
+```groovy
+g.v(1).out.has('name','vadas')
+```
+
+choose to send the script as:
+
+```groovy
+g.v(start).out.has('name',personName)
+```
+
+with a map of bindings as such as:
+
+```groovy
+[start:1,personName:'vadas']
+```
+
+By taking the parameterized approach, the frequency at which the Script Engine resets itself (to clear the script cache) will be diminished and scripts will be compiled less often leading to better overall performance.
