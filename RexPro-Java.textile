@@ -37,6 +37,18 @@ Map<String, Object> map = results.get(0);
 System.out.println(map.get("name"));
 ```
 
+When possible, parameterize Gremlin scripts, as this leads to better overall performance.  The above example can be done as a parameterized request as follows:
+
+```java
+RexsterClient client = RexsterClientFactory.open("localhost", "tinkergraph");
+List<Map<String, Object>> results = client.execute("g.v(start).map", 
+    new HashMap<String, Object>(){{
+        put("start", 1);
+    }});
+Map<String, Object> map = results.get(0);
+System.out.println(map.get("name"));
+```
+
 Note that @RexsterClient@ makes some assumptions about data types, as it is limited by MsgPack data types:
 
 ```java
