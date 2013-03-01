@@ -32,6 +32,8 @@ By default, Rexster is configured to hide Jersey-level logging.  Sometimes, this
 rexster.sh -s -d
 ```
 
+See also the Logging Configuration section in [[Rexster Configuration]].
+
 h3. Null Key Error Returned from Gremlin Extension?
 
 It's important to ensure that the Gremlin Extension returns data that can be converted to valid JSON. A common case where this does not happen is when a Gremlin script returns a null value as a map key (null values as map values are OK). JSON does not support a null value in the key and therefore the Gremlin Extension will return a "Null key" error.
