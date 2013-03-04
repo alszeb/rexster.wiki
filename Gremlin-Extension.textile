@@ -260,10 +260,10 @@ It is possible to get access to the @Bindings@ object itself by using the @Scrip
 
 ```text
 curl "http://localhost:8182/graphs/tinkergraph/tp/gremlin?params.x=1&script=this.context.getBindings(javax.script.ScriptContext.ENGINE_SCOPE).containsKey('x')"
-{"results":[true],"success":true,"version":"2.3.0-SNAPSHOT","queryTime":125.693432}
+{"results":[true],"success":true,"version":"*.*","queryTime":125.693432}
 
 curl "http://localhost:8182/graphs/tinkergraph/tp/gremlin?params.x=1&script=this.context.getBindings(javax.script.ScriptContext.ENGINE_SCOPE).containsKey('y')"
-{"results":[false],"success":true,"version":"2.3.0-SNAPSHOT","queryTime":126.561443}
+{"results":[false],"success":true,"version":"*.*","queryTime":126.561443}
 ```
 
 This bit of the above script submitted to Rexster:
@@ -324,7 +324,7 @@ The URI references both scripts as an array in the @load@ parameter (note that t
     }
   ],
   "success": true,
-  "version": "0.8-SNAPSHOT",
+  "version": "*.*",
   "queryTime": 12.299851
 }
 ```
@@ -399,7 +399,7 @@ the results look a bit different:
         }
     ],
     "success": true,
-    "version": "2.3.0-SNAPSHOT",
+    "version": "*.*",
     "queryTime": 12.599092
 }
 ```
