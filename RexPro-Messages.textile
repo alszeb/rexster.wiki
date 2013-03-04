@@ -94,7 +94,7 @@ The Session Response Message is used to send a response to a Session Request Mes
 | @Meta@ | @Map@ | Not applicable for this message |
 | @Languages@ | @String[]@ | The list of Gremlin flavors that are [[configured|Rexster Configuration]] for Rexster.  By default the language list will just be @groovy@. |
 
-h3. Console Script
+h3. Console Script Response
 
 The Console Script Response Message contains the results of a Gremlin script sent in a Script Request Message, where the results are serialized into strings that are best displayed in a console or terminal.  [[Rexster Console]] uses this message for communication with the RexPro Server.
 
@@ -105,9 +105,9 @@ The Console Script Response Message contains the results of a Gremlin script sen
 | @ConsoleLines@ | @String[]@ | List of results serialized to strings where each string is a line that should be printed to a console output. |
 | @Bindings@ | @Map@ | Once the script is executed any bindings on the Script Engine that can be serialized via MsgPack are returned.  Any that cannot be properly serialized are converted via @toString@. |
 
-h3. GraphSON Script
+h3. GraphSON Script Response
 
-The GraphSON Script Response Message contains the results of a Gremlin script sent in a Script Request Message, where the results are serialized into a JSON string by the GraphSON converter from Blueprints.  
+The "GraphSON":https://github.com/tinkerpop/blueprints/wiki/GraphSON-Reader-and-Writer-Library Script Response Message contains the results of a Gremlin script sent in a Script Request Message, where the results are serialized into a JSON string by the GraphSON converter from Blueprints.  
 
 |_. field |_. type |_. description |
 | @Session@ | @byte(16)@ | The UUID for the Session. Used on future Script Request Messages that need to be made on the session. |
@@ -116,7 +116,7 @@ The GraphSON Script Response Message contains the results of a Gremlin script se
 | @Results@ | @String@ | The result serialized to a JSON string. |
 | @Bindings@ | @Map@ | Once the script is executed any bindings on the Script Engine that can be serialized via MsgPack are returned.  Any that cannot be properly serialized are converted via @toString@. |
 
-h3. MsgPack Script
+h3. MsgPack Script Response
 
 The MsgPack Script Response Message contains the results of a Gremlin script sent in a Script Request Message, where the results are serialized by "MsgPack":http://msgpack.org.  
 
