@@ -72,4 +72,4 @@ By taking the parameterized approach, the frequency at which the Script Engine r
 
 h3. Binding Integer and Float values
 
-Internally, RexPro deserializes Integer and Float gremlin parameters/bindings as Long and Double values. This is due to a limitation of the msgpack format.
+Internally, RexPro deserializes Integer and Float bindings as Long and Double values. This is due to a limitation of the msgpack format.
