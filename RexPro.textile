@@ -43,6 +43,7 @@ When using auto-commit operations it important to note that there are some limit
 
 This is not a problem unique to RexPro.  The [[Gremlin Extension]] on the REST side has the same limitation.  The most straightforward solution to this problem is to simply handle transactions manually.  
 
+
 h3. Sessionless Requests and Bindings
 
 Sessionless requests are meant to be fast performing.  To reduce serialization time, bindings from the Script Engine are not serialized and sent back with the result message.
@@ -68,3 +69,7 @@ with a map of bindings as such as:
 ```
 
 By taking the parameterized approach, the frequency at which the Script Engine resets itself (to clear the script cache) will be diminished and scripts will be compiled less often leading to better overall performance.
+
+h3. Binding Integer and Float values
+
+Internally, RexPro deserializes Integer and Float gremlin parameters/bindings as Long and Double values. This is due to a limitation of the msgpack format.
