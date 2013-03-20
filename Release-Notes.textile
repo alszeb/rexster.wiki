@@ -5,12 +5,38 @@ h2. Rexster 2.y.z
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-2.png!
 
+h3. Version 2.3.0 (March 20, 2013)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.rexster</groupId>
+  <artifactId>rexster-core</artifactId>
+  <version>2.3.0</version>
+</dependency>
+```
+
+* Both RexPro and HTTP Server can be started independently with out configuration parameters, as all now have default values.
+* OPTIONS for extensions returns a default response.
+* Batch Kibble allows for multiple lookups within an manual or key index.
+* Rexster can initialize the Gremlin Script Engine with a script file referenced in @rexster.xml@.
+* More convenience methods for @ExtensionResponse@ to help simplify writing extensions.
+* Change default IO strategy to @leader-follower@.
+* Prevent Rexster's forced Gremlin Script Engine reset as it is now handled by the Script Engine itself.
+* Configuration in @rexster.xml@ for allowing other Script Engine flavors of Gremlin to be exposed.
+* Remove @rexster.xml@ embedded as a resource as the final fallback for configuring Rexster at startup.
+* Allow override of default embedded @log4j.properties@ file with one in the root of @REXSTER_HOME@.
+* Improve logging configurability.
+* @RexsterClient@ for Java connectivity to Rexster through RexPro.
+* Enable or disable Dog House through @rexster.xml@
+* Fix JSON serialization of @Row@ results as a @Map@ from the Gremlin Extension.
+* Improved JSON serialization for Map that uses a graph element as the key.
+
 h3. Version 2.2.0 (December 19, 2012)
 
 ```xml
 <dependency>
   <groupId>com.tinkerpop.rexster</groupId>
-  <artifactId>rexster</artifactId>
+  <artifactId>rexster-core</artifactId>
   <version>2.2.0</version>
 </dependency>
 ```
@@ -36,7 +62,7 @@ h3. Version 2.1.0 (August 4, 2012)
 ```xml
 <dependency>
   <groupId>com.tinkerpop.rexster</groupId>
-  <artifactId>rexster</artifactId>
+  <artifactId>rexster-core</artifactId>
   <version>2.1.0</version>
 </dependency>
 ```
