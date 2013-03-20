@@ -22,7 +22,7 @@ http://localhost:8182/graphs/tinkergraph/vertices/1
   "queryTime":0.12351 
 }
 ```
-Rexster JavaDoc: "2.3.0":http://tinkerpop.com/docs/javadocs/rexster/2.3.0/ - "2.2.0":http://tinkerpop.com/docs/javadocs/rexster/2.2.0/ - "2.0.0":http://tinkerpop.com/docs/javadocs/rexster/2.0.0/ - "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/
+Rexster JavaDoc: "2.3.0":http://tinkerpop.com/docs/javadocs/rexster/2.3.0/ - "2.2.0":http://tinkerpop.com/docs/javadocs/rexster/2.2.0/ - "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/ - "2.0.0":http://tinkerpop.com/docs/javadocs/rexster/2.0.0/
 Rexster WikiDoc: "2.3.0":http://tinkerpop.com/docs/wikidocs/rexster/2.3.0/Home.html - "2.2.0":http://tinkerpop.com/docs/wikidocs/rexster/2.2.0/Home.html - "2.1.0":http://tinkerpop.com/docs/wikidocs/rexster/2.1.0/Home.html - "2.0.0":http://tinkerpop.com/docs/wikidocs/rexster/2.0.0/Home.html
 
 ==<hr/>==
