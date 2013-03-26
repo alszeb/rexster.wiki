@@ -7,7 +7,7 @@ Configuration of an extension is supplied within the @<configuration>@ component
 
 ```xml
 <extension>
-  <namespace>tp</namespace>
+  <namespace>tp-sample</namespace>
   <name>map-config</name>
   <configuration>
     <some-key>some-value</some-key>
