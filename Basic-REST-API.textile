@@ -1,4 +1,4 @@
-!https://github.com/tinkerpop/rexster/raw/master/doc/images/dog-reading.png!
+[[https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-character-2.png|width=100px|float|align=left]]
 
 This cheat sheet provides a review of the RESTful API for Rexster. Note that beyond the query parameters provided in the table below, the standard Rexster parameters @rexster.offset.start@, @rexster.offset.end@, and @rexster.returnKeys@ also work in cases where it makes sense. The @<graph>@ is the unique name of a graph configured within Rexster. The base of the URI, when running locally, is generally @localhost:8182@.
 
