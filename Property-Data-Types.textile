@@ -3,6 +3,7 @@ Rexster allows manipulation of property values on @Vertex@ and @Edge@ objects (i
 Rexster supports the following data types:
 
 * String
+* Boolean
 * Integer
 * Long
 * Float 
