@@ -16,7 +16,7 @@ Every RexPro message consists of the following segments:
 
 |_. segment |_. type(bytes) |_. description |
 | protocol version | @byte(1)@ |The version of RexPro.  Currently, this value should be set to zero. |
-| message type | @byte(1)@ | The type of message as described below. |
+| message type | @byte(1)@ | The type of message as described below. See the value column. |
 | message size | @int(4)@ | The length of the message body |
 | message body | @byte(n)@ | The body of the message itself, containing the instructions for, or a response from, the RexPro Server. This portion of the message is an array of message fields serialized using MsgPack. The fields for each specific message are described below. |
 
@@ -24,12 +24,12 @@ h1. Message Definitions
 
 RexPro messages are divided into those that deal with requests made from the client and those that involved a response from the server.  The following table represents an overview of the basic message set:
 
-|_. message |_. type |_. description |
-| session | request | A request to open or close the session with the RexPro Server. |
-| session | response | The response from the RexPro Server to a session request containing session information. |
-| script | request | A request to process a Gremlin script on the RexPro Server. |
-| script | response | A response to a script request.  Script response messages actually refer to a set of response messages that are unique to each serialization channel (i.e. MsgPack, GraphSON, and Console). |
-| error | response | A response from the RexPro Server indicating a problem has occurred. |
+|_. message |_. type |_. value |_. description |
+| session | request | 1 | A request to open or close the session with the RexPro Server. |
+| session | response | 2 | The response from the RexPro Server to a session request containing session information. |
+| script | request | 3 | A request to process a Gremlin script on the RexPro Server. |
+| script | response | 5 | A response to a script request.  Script response messages actually refer to a set of response messages that are unique to each serialization channel (i.e. MsgPack, GraphSON, and Console). |
+| error | response | 0 | A response from the RexPro Server indicating a problem has occurred. |
 
 *NOTE* - The following sections describe the individual RexPro Messages in greater detail.  It is important to note that the messages are defined in terms of MsgPack serialization, so data types defined must adhere to MsgPack expectations.   The order of fields in the sections below are important to adhering to the format.  They should be serialized to a MsgPack array.
 
