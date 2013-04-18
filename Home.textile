@@ -67,6 +67,7 @@ Rexster WikiDoc: "2.3.0":http://tinkerpop.com/docs/wikidocs/rexster/2.3.0/Home.h
     *** "grex":https://github.com/entrendipity/grex (javascript)
   ** RexPro
     *** "rexpro-python":https://github.com/bdeggleston/rexpro-python (python)
+    *** "rexpro-client":https://github.com/dkuppitz/rexpro-client (.NET/C#)
 * Conclusion
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
