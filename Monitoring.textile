@@ -1,0 +1,47 @@
+Rexster comes with a variety of options for monitoring given its integration with [[Metrics|http://metrics.codahale.com/]].  Rexster continually gathers information about itself as it is accepting requests and sending back responses.  This information is then periodically sent to the reporters configured in @rexster.xml@.  Rexster supports the following reporters:
+
+* Console
+* JSON-based web service via HTTP
+* [[JMX|http://www.oracle.com/technetwork/java/javase/tech/javamanagement-140525.html]]
+* [[Ganglia|http://ganglia.sourceforge.net/]]
+* [[Graphite|http://graphite.wikidot.com/]]
+
+The metrics provided by Rexster can help inform administrators of Rexster's health and include things like:
+
+* Gremlin script engine processing times
+* RESTful endpoint request/response times
+* Underlying JMX attributes from Grizzly and Jersey
+
+h1. Configuration
+
+All configuration of metrics reporting is handled through @rexster.xml@.  With in that file, there is a @<metrics>@ element, which contains one or more @<reporter>@ elements.  These @<reporter>@ elements represent places where Rexster will make gathered metrics available.
+
+h2. Reporters
+
+Rexster provides configuration options for several different reporters.
+
+h3. Console
+
+When the Console Reporter is configured, Rexster will periodically send its metrics to the console output.  
+
+```xml
+<reporter>
+  <type>console</type>
+</reporter>
+```
+
+h3. HTTP
+
+h3. JMX
+
+h3. Ganglia
+
+h3. Graphite
+
+h2. Common Configurations
+
+h3. Timing
+
+h3. Filtering Metrics
+
+h2. Metrics in Extensions
