@@ -30,6 +30,7 @@ When the Console Reporter is configured, Rexster will periodically send its metr
 </reporter>
 ```
 
+
 h3. HTTP
 
 h3. JMX
@@ -39,6 +40,8 @@ h3. Ganglia
 h3. Graphite
 
 h2. Common Configurations
+
+h3. Default Settings
 
 h3. Timing
 
