@@ -134,11 +134,11 @@ Reporters that "push" metrics on a schedule have common configuration and defaul
     <duration-time-unit>SECONDS</duration-time-unit>
     <report-period>60</report-period>
     <report-time-unit>SECONDS</report-time-unit>
+    <includes>http.rest.*</includes>
+    <excludes>http.rest.*.delete</excludes>
    </properties>
 </reporter>
 ```
-
-The example above also represents the default settings assigned when none of these values are supplied in configuration.  
 
 The time unit values correspond to the @java.util.concurrent.TimeUnit@ enum values of:
 
@@ -150,8 +150,8 @@ The time unit values correspond to the @java.util.concurrent.TimeUnit@ enum valu
 * HOURS
 * DAYS
 
-The @<rate-time-unit>@ and @<duration-time-unit@ determine the unit of time at which data will be formatted when reported.  The @<report-period>@ and @<report-time-unit@ determine how often the data will be sent out via the reporter.
+The @<rate-time-unit>@ and @<duration-time-unit@ determine the unit of time at which data will be formatted when reported.  The @<report-period>@ and @<report-time-unit@ determine how often the data will be sent out via the reporter.  The default settings for these values are shown above in the sample configuration.
 
-h3. Filtering Metrics
+Rexster generates many metrics and not all may be useful.  It is possible to filter these metrics with the @<includes>@ and @<excludes>@ elements.  Both take a regex statement to filter metric keys in or out of the reported set.
 
 h2. Metrics in Extensions
