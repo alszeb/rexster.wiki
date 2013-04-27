@@ -67,7 +67,27 @@ rexpro.script-engine
 
 h3. HTTP
 
+The HTTP Reporter configures a servlet that converts metrics to JSON and serves them on request. After starting Rexster, metrics can be accessed at:
 
+```text
+http://localhost:8182/metrics
+```
+
+```js
+{
+    "name": "rexster",
+    "version": "3.0.0",
+    "counters": {
+        "rexpro.script-engine.fail": {
+            "count": 0
+        },
+        "rexpro.script-engine.success": {
+            "count": 359677
+        }
+    }, 
+    ...
+}
+```
 
 h3. JMX
 
