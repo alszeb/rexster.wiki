@@ -39,6 +39,8 @@ The @<type>@ may be one of the following options: @console@, @http@, @jmx@, @gan
 
 ^1^ - Uses Common Configuration settings explained below.
 
+To include Grizzly-level JMX attributes in reported metrics, ensure that the @<enable-jmx>@ option is set to @true@ for either the @<http>@ and/or @<rexpro>@ configuration elements.
+
 h2. Reporters
 
 Rexster provides configuration options for several different reporters.
@@ -91,9 +93,34 @@ http://localhost:8182/metrics
 
 h3. JMX
 
+When JMX is configured as a reporter, it is possible to use a tool like VisualVM to connect to the running JVM process.  There is a @rexster@ MBean that contains the metrics:
+
+[need screenshot here]
+
 h3. Ganglia
 
+Ganglia is a scalable distributed monitoring system for high-performance computing systems. When Ganglia is configured as a reporter, Rexster will periodically send metrics to a Ganglia server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
+
+```xml
+<properties>
+  <hosts>localhost:8649</hosts>
+</properties>
+```
+
+The @<hosts>@ property tells the reporter the server to send the metrics to and the example value supplied above is the default value for the configuration if none is specified.  The metrics are sent via UDP multicast addressing.
+
 h3. Graphite
+
+Graphite is a highly scalable real-time graphing system.  When Graphite is configured as a reporter, Rexster will periodically send metrics to a Graphite server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
+
+```xml
+<properties>
+  <hosts>localhost:2003</hosts>
+  <prefix></prefix>
+</properties>
+```
+
+The @<hosts>@ property tells the reporter the server to send the metrics to and the example value supplied above is the default value for the configuration if none is specified.  The @<prefix>@ represents an additional user-defined key to append to the front of metrics reported.  By default this value is an empty string.
 
 h2. Common Configurations and Defaults
 
@@ -111,7 +138,19 @@ Reporters that "push" metrics on a schedule have common configuration and defaul
 </reporter>
 ```
 
-The example above also represents the default settings assigned when none of these values are supplied in configuration.
+The example above also represents the default settings assigned when none of these values are supplied in configuration.  
+
+The time unit values correspond to the @java.util.concurrent.TimeUnit@ enum values of:
+
+* NANOSECONDS
+* MICROSECONDS
+* MILLISECONDS
+* SECONDS
+* MINUTES
+* HOURS
+* DAYS
+
+The @<rate-time-unit>@ and @<duration-time-unit@ determine the unit of time at which data will be formatted when reported.  The @<report-period>@ and @<report-time-unit@ determine how often the data will be sent out via the reporter.
 
 h3. Filtering Metrics
 
