@@ -97,7 +97,7 @@ When JMX is configured as a reporter, it is possible to use a tool like VisualVM
 
 h3. Ganglia
 
-[[https://raw.github.com/tinkerpop/rexster/master/doc/images/ganglia-logo.jpg|align=left|float]]
+[[https://raw.github.com/tinkerpop/rexster/master/doc/images/ganglia-logo.jpg|width=166px|align=left|float]]
 
 Ganglia is a scalable distributed monitoring system for high-performance computing systems. When Ganglia is configured as a reporter, Rexster will periodically send metrics to a Ganglia server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
 
@@ -111,7 +111,7 @@ The @<hosts>@ property tells the reporter the server to send the metrics to and 
 
 h3. Graphite
 
-[[https://raw.github.com/tinkerpop/rexster/master/doc/images/graphite-logo.png|align=left|float]]
+[[https://raw.github.com/tinkerpop/rexster/master/doc/images/graphite-logo.png|width=166px|align=left|float]]
 
 Graphite is a highly scalable real-time graphing system.  When Graphite is configured as a reporter, Rexster will periodically send metrics to a Graphite server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
 
