@@ -67,7 +67,11 @@ rexpro.script-engine
 
 h3. HTTP
 
-The HTTP Reporter configures a servlet that converts metrics to JSON and serves them on request. After starting Rexster, metrics can be accessed at:
+<a href="http://json.org">[[https://github.com/tinkerpop/rexster/raw/master/doc/images/json-logo.png|width=166px|align=left|float]]</a>
+
+The HTTP Reporter configures a servlet that converts metrics to "JSON":http://json.org and serves them on request. 
+
+After starting Rexster, metrics can be accessed at:
 
 ```text
 http://localhost:8182/metrics
@@ -97,9 +101,10 @@ When JMX is configured as a reporter, it is possible to use a tool like VisualVM
 
 h3. Ganglia
 
-[[https://raw.github.com/tinkerpop/rexster/master/doc/images/ganglia-logo.jpg|width=166px|align=left|float]]
+<a href="http://ganglia.sourceforge.net/">
+[[https://raw.github.com/tinkerpop/rexster/master/doc/images/ganglia-logo.jpg|width=166px|align=left|float]]</a>
 
-Ganglia is a scalable distributed monitoring system for high-performance computing systems. When Ganglia is configured as a reporter, Rexster will periodically send metrics to a Ganglia server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
+[[Ganglia|http://ganglia.sourceforge.net/]] is a scalable distributed monitoring system for high-performance computing systems. When Ganglia is configured as a reporter, Rexster will periodically send metrics to a Ganglia server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
 
 ```xml
 <properties>
@@ -111,9 +116,10 @@ The @<hosts>@ property tells the reporter the server to send the metrics to and 
 
 h3. Graphite
 
-[[https://raw.github.com/tinkerpop/rexster/master/doc/images/graphite-logo.png|width=166px|align=left|float]]
+<a href="http://graphite.wikidot.com/">
+[[https://raw.github.com/tinkerpop/rexster/master/doc/images/graphite-logo.png|width=166px|align=left|float]]</a>
 
-Graphite is a highly scalable real-time graphing system.  When Graphite is configured as a reporter, Rexster will periodically send metrics to a Graphite server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
+[[Graphite|http://graphite.wikidot.com/]] is a highly scalable real-time graphing system.  When Graphite is configured as a reporter, Rexster will periodically send metrics to a Graphite server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
 
 ```xml
 <properties>
