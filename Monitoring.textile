@@ -95,7 +95,7 @@ http://localhost:8182/metrics
 
 h3. JMX
 
-When [[JMX|http://www.oracle.com/technetwork/java/javase/tech/javamanagement-140525.html]] is configured as a reporter, it is possible to use a tool like VisualVM to connect to the running JVM process.  There is a @rexster@ MBean that contains the metrics:
+When [[JMX|http://www.oracle.com/technetwork/java/javase/tech/javamanagement-140525.html]] is configured as a reporter, it is possible to use a tool like [[VisualVM|https://visualvm.java.net/]] to connect to the running JVM process.  There is a @rexster@ MBean that contains the metrics:
 
 <a href="https://raw.github.com/tinkerpop/rexster/master/doc/images/visualvm-jmx.png">[[https://raw.github.com/tinkerpop/rexster/master/doc/images/visualvm-jmx.png|width=434px]]</a>
 
