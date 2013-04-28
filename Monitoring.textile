@@ -160,6 +160,18 @@ The @<rate-time-unit>@ and @<duration-time-unit@ determine the unit of time at w
 
 Rexster generates many metrics and not all may be useful.  It is possible to filter these metrics with the @<includes>@ and @<excludes>@ elements.  Both take a regex statement to filter metric keys in or out of the reported set.
 
-h2. Metrics in Extensions
+h1. Metrics Gathered
+
+This section outlines the metrics that are gathered by Rexster.  All keys are prefixed with @rexster@ when reported.
+
+|_. type |_. key |_. description |
+| timer | http.script-engine | A timer on script execution and results serialization on the [[Gremlin Extension]]. |
+| counter | http.script-engine.success | Number of successfully executed scripts on the [[Gremlin Extension]].  Incremented after successful serialization of results. |
+| counter | http.script-engine.fail | Number of script execution failures on the [[Gremlin Extension]].  Incremented if failure occurs on or during script evaluation or result serialization. |
+| timer | http.rest._resource_._type_._method_ ^1^ | A timer on the request/response for a given RESTful endpoint.|
+
+^1^ - The key for RESTful endpoints is made up of several elements.  The @resource@ is the name of the resources and will be one of the following: @graphs@, @edges@, @indices@, @key-indices@, @prefix@ or @vertices@.  The @type@ determines whether the service returns a @collection@, a single @object@, or is the start point for an @extension@ (e.g. a set of vertices, single vertex, or an extension that triggers from a vertex).  The @method@ is the HTTP verb that was executed on the endpoint.  There are some cases where additional @resource@.@type@ combinations will follow that basic pattern where the hierarchy allows (e.g. @http.rest.vertices.object.edges.collection.get@ which is the key for @GET http://server/graphs/graph/vertices/1/out@.
+
+h1. Metrics in Extensions
 
 Rexster [[Extensions]] make it possible to plug-in new features as RESTful endpoints.  While the prefixes for extension endpoints are monitored by default, there is no specific metric for individual extensions themselves.  To get a more granular view of extension operations, it is possible to register custom metrics using the @MetricsRegistry@ on the @RexsterResourceContext@.  For more information on how to create custom metrics, see the "Metrics documentation":http://metrics.codahale.com/ and the "Sample Kibbles":https://github.com/tinkerpop/rexster/blob/master/rexster-kibbles/sample-kibbles/src/main/java/com/tinkerpop/rexster/kibbles/sample/MetricExtension.java.
