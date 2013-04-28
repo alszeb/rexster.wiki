@@ -168,7 +168,10 @@ This section outlines the metrics that are gathered by Rexster.  All keys are pr
 | timer | http.script-engine | A timer on script execution and results serialization on the [[Gremlin Extension]]. |
 | counter | http.script-engine.success | Number of successfully executed scripts on the [[Gremlin Extension]].  Incremented after successful serialization of results. |
 | counter | http.script-engine.fail | Number of script execution failures on the [[Gremlin Extension]].  Incremented if failure occurs on or during script evaluation or result serialization. |
-| timer | http.rest._resource_._type_._method_ ^1^ | A timer on the request/response for a given RESTful endpoint.|
+| timer | http.rest. _resource_. _type_ . _method_ ^1^ | A timer on the request/response for a given RESTful endpoint.|
+| timer | rexpro.script-engine | A timer on script execution and results serialization via [[RexPro]]. |
+| counter | rexpro.script-engine.success | Number of successfully executed scripts via [[RexPro]].  Incremented after successful serialization of results. |
+| counter | rexpro.script-engine.fail | Number of script execution failures via [[RexPro]].  
 
 ^1^ - The key for RESTful endpoints is made up of several elements.  The @resource@ is the name of the resources and will be one of the following: @graphs@, @edges@, @indices@, @key-indices@, @prefix@ or @vertices@.  The @type@ determines whether the service returns a @collection@, a single @object@, or is the start point for an @extension@ (e.g. a set of vertices, single vertex, or an extension that triggers from a vertex).  The @method@ is the HTTP verb that was executed on the endpoint.  There are some cases where additional @resource@.@type@ combinations will follow that basic pattern where the hierarchy allows (e.g. @http.rest.vertices.object.edges.collection.get@ which is the key for @GET http://server/graphs/graph/vertices/1/out@.
 
