@@ -2,7 +2,7 @@ Rexster is a graph server with direct support for searching, "ranking":http://en
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-system-arch.png!
 
-Rexster makes extensive use of "Blueprints":http://blueprints.tinkerpop.com. Blueprints, which among other things, is a collection of graph-based interfaces (e.g. graph, vertex, edge, etc.) and their implementations (e.g. "Neo4j":http://www.neo4j.org, "OpenRDF":http://www.openrdf.org, etc.). The benefit is that Rexster can be used with various graph backends by providing "plug and play" support. Two useful "TinkerPop":http://www.tinkerpop.com products that make use of Blueprints are:
+Rexster makes extensive use of "Blueprints":http://blueprints.tinkerpop.com. Blueprints, which among other things, is a collection of graph-based interfaces (e.g. graph, vertex, edge, etc.) and their implementations (e.g. "Titan":http://titan.thinkaurelius.com, "OrientDB":http://orientdb.org, "Neo4j":http://www.neo4j.org, "OpenRDF":http://www.openrdf.org, etc.). The benefit is that Rexster can be used with various graph backends by providing "plug and play" support. Two useful "TinkerPop":http://www.tinkerpop.com products that make use of Blueprints are:
 
   * "Gremlin":http://gremlin.tinkerpop.com is a general-purpose, graph-based programming language
   * "Pipes":http://pipes.tinkerpop.com is a data processing framework that has support for processing Blueprints-based graphs. 
