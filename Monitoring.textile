@@ -1,3 +1,5 @@
+<a href="https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-metrics-logo.png">[[https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-metrics-logo.png|width=166px]]</a>
+
 Rexster comes with a variety of options for monitoring given its integration with [[Metrics|http://metrics.codahale.com/]].  Rexster continually gathers information about itself as it is accepting requests and sending back responses.  This information is then periodically sent to the reporters configured in @rexster.xml@.  Rexster supports the following reporters:
 
 * Console
@@ -95,9 +97,11 @@ h3. JMX
 
 When JMX is configured as a reporter, it is possible to use a tool like VisualVM to connect to the running JVM process.  There is a @rexster@ MBean that contains the metrics:
 
-[need screenshot here]
+<a href="https://raw.github.com/tinkerpop/rexster/master/doc/images/visualvm-jmx.png">[[https://raw.github.com/tinkerpop/rexster/master/doc/images/visualvm-jmx.png|width=434px]]</a>
 
 h3. Ganglia
+
+!https://raw.github.com/tinkerpop/rexster/master/doc/images/ganglia-logo.jpg(Ganglia Logo)!
 
 Ganglia is a scalable distributed monitoring system for high-performance computing systems. When Ganglia is configured as a reporter, Rexster will periodically send metrics to a Ganglia server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
 
@@ -110,6 +114,8 @@ Ganglia is a scalable distributed monitoring system for high-performance computi
 The @<hosts>@ property tells the reporter the server to send the metrics to and the example value supplied above is the default value for the configuration if none is specified.  The metrics are sent via UDP multicast addressing.
 
 h3. Graphite
+
+!https://raw.github.com/tinkerpop/rexster/master/doc/images/graphite-logo.png(Graphite Logo)!
 
 Graphite is a highly scalable real-time graphing system.  When Graphite is configured as a reporter, Rexster will periodically send metrics to a Graphite server.  In addition to the Common Configurations (described below), the Ganglia @<properties>@ can include:
 
