@@ -6,6 +6,8 @@ Rexster is a graph server that exposes any "Blueprints":http://blueprints.tinker
 
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users for all "TinkerPop":http://tinkerpop.com related discussions.
 
+Access graphs via the [[Basic REST API]]:
+
 ```text
 http://localhost:8182/graphs/tinkergraph/vertices/1
 ```
@@ -22,6 +24,14 @@ http://localhost:8182/graphs/tinkergraph/vertices/1
   "queryTime":0.12351 
 }
 ```
+
+or through [[RexPro]]: 
+
+```java
+RexsterClient client = RexsterClientFactory.open("localhost", "tinkergraph");
+List<Map<String, Object>> results = client.execute("g.v(1).map");
+```
+
 Rexster JavaDoc: "2.3.0":http://tinkerpop.com/docs/javadocs/rexster/2.3.0/ - "2.2.0":http://tinkerpop.com/docs/javadocs/rexster/2.2.0/ - "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/ - "2.0.0":http://tinkerpop.com/docs/javadocs/rexster/2.0.0/
 Rexster WikiDoc: "2.3.0":http://tinkerpop.com/docs/wikidocs/rexster/2.3.0/Home.html - "2.2.0":http://tinkerpop.com/docs/wikidocs/rexster/2.2.0/Home.html - "2.1.0":http://tinkerpop.com/docs/wikidocs/rexster/2.1.0/Home.html - "2.0.0":http://tinkerpop.com/docs/wikidocs/rexster/2.0.0/Home.html
 
