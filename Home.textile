@@ -36,6 +36,7 @@ Rexster WikiDoc: "2.3.0":http://tinkerpop.com/docs/wikidocs/rexster/2.3.0/Home.h
   ** [[The Dog House]]
   ** [[Rexster Console]]
   ** [[Basic REST API]] (*Cheat Sheet*)
+  ** [[Monitoring]]
 * HTTP REST
   ** [[Mapping a URI to JSON]]
   ** [[Property Data Types]]
