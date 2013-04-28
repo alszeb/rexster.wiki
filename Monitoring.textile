@@ -161,3 +161,5 @@ The @<rate-time-unit>@ and @<duration-time-unit@ determine the unit of time at w
 Rexster generates many metrics and not all may be useful.  It is possible to filter these metrics with the @<includes>@ and @<excludes>@ elements.  Both take a regex statement to filter metric keys in or out of the reported set.
 
 h2. Metrics in Extensions
+
+Rexster [[Extensions]] make it possible to plug-in new features as RESTful endpoints.  While the prefixes for extension endpoints are monitored by default, there is no specific metric for individual extensions themselves.  To get a more granular view of extension operations, it is possible to register custom metrics using the @MetricsRegistry@ on the @RexsterResourceContext@.  For more information on how to create custom metrics, see the "Metrics documentation":http://metrics.codahale.com/ and the "Sample Kibbles":https://github.com/tinkerpop/rexster/blob/master/rexster-kibbles/sample-kibbles/src/main/java/com/tinkerpop/rexster/kibbles/sample/MetricExtension.java.
