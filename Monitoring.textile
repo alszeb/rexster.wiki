@@ -114,6 +114,8 @@ h3. Ganglia
 
 The @<hosts>@ property tells the reporter the server to send the metrics to and the example value supplied above is the default value for the configuration if none is specified.  The metrics are sent via UDP multicast addressing.
 
+<a href="https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-ganglia-1.png">[[https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-ganglia-1.png|width=434px]]</a> <a href="https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-ganglia-2.png">[[https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-ganglia-2.png|width=450px]]</a>
+
 h3. Graphite
 
 <a href="http://graphite.wikidot.com/">
