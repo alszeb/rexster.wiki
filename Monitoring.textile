@@ -7,8 +7,47 @@ Rexster supports the following reporters: Console, JSON-based web service via HT
 The metrics provided by Rexster can help inform administrators of Rexster's health and include things like:
 
 * Gremlin script engine processing times
-* RESTful endpoint request/response times
+* REST endpoint request/response times
 * Underlying JMX attributes from Grizzly and Jersey
+
+h1. Getting Started
+
+Rexster comes with a pre-configured through @rexster.xml@ to report metrics through several reporters.  The easiest one to get started with is the REST endpoint.  [[Start Rexster|Getting Started]] and issue a query such as:
+
+```text
+curl http://localhost:8182/graphs/tinkergraph
+```
+then resolve the following URL to get a current snapshot of the metrics gathered by Rexster:
+
+```text
+http://localhost:8182/metrics
+```
+
+Look for this particular key in the returned JSON: @http.rest.graphs.object.get@ and it will look something like this:
+
+```js
+...
+http.rest.graphs.object.get: {
+  count: 1,
+  max: 0.0013546230000000001,
+  mean: 0.0013546230000000001,
+  min: 0.0013546230000000001,
+  p50: 0.0013546230000000001,
+  p75: 0.0013546230000000001,
+  p95: 0.0013546230000000001,
+  p98: 0.0013546230000000001,
+  p99: 0.0013546230000000001,
+  p999: 0.0013546230000000001,
+  stddev: 0,
+  m15_rate: 0.006394042634681005,
+  m1_rate: 0.0010423449272394232,
+  m5_rate: 0.002751971906724164,
+  mean_rate: 0.01219546753135717,
+  duration_units: "seconds",
+  rate_units: "calls/second"
+},
+...
+```
 
 h1. Configuration
 
