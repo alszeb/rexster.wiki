@@ -173,6 +173,24 @@ The @<hosts>@ property tells the reporter the server to send the metrics to and 
 
 <a href="https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-graphite.png">[[https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-graphite.png|width=434px]]</a>
 
+Getting started with Graphite is easy to do when using a hosted solution such as [[Hosted Graphite|https://www.hostedgraphite.com/]].  First, create an account and make note of the provided API key.  Second, add the following to @rexster.xml@ where the @<prefix>@ element must contain the API key:
+
+```xml
+<properties>
+  <hosts>carbon.hostedgraphite.com:2003</hosts>
+  <prefix>api-key-goes-here</prefix>
+  <properties>
+    <rates-time-unit>SECONDS</rates-time-unit>
+    <duration-time-unit>SECONDS</duration-time-unit>
+    <report-period>10</report-period>
+    <report-time-unit>SECONDS</report-time-unit>
+    <includes>rexpro.*</includes>
+   </properties>
+</properties>
+```
+
+If using a trial account, be sure to filter metrics sent to Hosted Graphite as it only allows 100 metrics to be consumed and by default Rexster will send many more than that.  In the above configuration, Rexster will only send RexPro-based metrics which is far fewer than 100.  After starting Rexster and issuing a few RexPro based commands (e.g. connecting [[Rexster Console]] and issuing some commands), log-in to Hosted Graphite and view the metrics collected.
+
 h2. Common Configurations and Defaults
 
 Reporters that "push" metrics on a schedule have common configuration and default settings as set through the @<properties>@ element of the @<reporter>@.  The common configuration looks like this:
