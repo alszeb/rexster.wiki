@@ -132,6 +132,8 @@ h3. Graphite
 
 The @<hosts>@ property tells the reporter the server to send the metrics to and the example value supplied above is the default value for the configuration if none is specified.  The @<prefix>@ represents an additional user-defined key to append to the front of metrics reported.  By default this value is an empty string.
 
+<a href="https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-graphite.png">[[https://raw.github.com/tinkerpop/rexster/master/doc/images/rexster-graphite.png|width=434px]]</a>
+
 h2. Common Configurations and Defaults
 
 Reporters that "push" metrics on a schedule have common configuration and default settings as set through the @<properties>@ element of the @<reporter>@.  The common configuration looks like this:
