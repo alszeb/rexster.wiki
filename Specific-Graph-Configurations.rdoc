@@ -230,6 +230,7 @@ A "TinkerGraph":https://github.com/tinkerpop/blueprints/wiki/tinkergraph would b
   <graph-type>tinkergraph</graph-type>
   <graph-location>data/graph-example-2</graph-location>
   <graph-mock-tx>true</graph-mock-tx>
+  <graph-storage>graphson</graph-storage>
   <extensions>...</extensions>
 </graph>
 ```
@@ -241,6 +242,15 @@ The @<graph-type>@ could also be explicitly specified as:
 ```
 
 The @<graph-location>@ element contains the location of the TinkerGraph.  If this value is not specified, then the TinkerGraph will behave as an in-memory graph only.  The @</graph-mock-tx>@ element allows the TinkerGraph to behave as a "mock":https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/util/MockTinkerTransactionalGraph.java @TransactionalGraph@.  This implementation is *NOT* actually transactional.  It is for testing purposes only.
+
+The @<graph-storage>@ element maybe one of the following:
+
+* @gml@
+* @graphml@
+* @graphson@
+* @java@
+
+and corresponds to the different graph [[serialization types|https://github.com/tinkerpop/blueprints/wiki/TinkerGraph#configurable-storage]] that TinkerGraph has.  If the value is not present or otherwise not recognized, the graph will be configured for Java serialization.
 
 h1. External Configurations
 
