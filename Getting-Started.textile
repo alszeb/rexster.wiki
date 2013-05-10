@@ -4,7 +4,7 @@ The Rexster distribution comes configured with the "TinkerPop Toy Graph":https:/
 
 h1. Building and Installing Rexster
 
-There are two ways to start working with Rexster: building the latest from source or "downloading":https://github.com/tinkerpop/rexster/downloads a pre-built version.  Building Rexster from the latest source code, assumes that you have "Git":http://git-scm.com/ installed and "Maven":http://maven.apache.org/ and can be accomplished with the following commands:
+There are two ways to start working with Rexster: building the latest from source or "downloading":https://github.com/tinkerpop/rexster/wiki/Downloads a pre-built version.  Building Rexster from the latest source code, assumes that you have "Git":http://git-scm.com/ installed and "Maven":http://maven.apache.org/ and can be accomplished with the following commands:
 
 ```text
 git clone https://github.com/tinkerpop/rexster.git
