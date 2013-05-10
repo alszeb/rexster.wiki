@@ -79,6 +79,7 @@ Rexster WikiDoc: "2.3.0":http://tinkerpop.com/docs/wikidocs/rexster/2.3.0/Home.h
   ** RexPro
     *** "rexpro-python":https://github.com/bdeggleston/rexpro-python (python)
     *** "rexpro-client":https://github.com/dkuppitz/rexpro-client (.NET/C#)
+    *** "rexpro-ruby":https://github.com/lann/rexpro-ruby (ruby)
     *** "RexConnect":https://github.com/inthefabric/RexConnect (TCP)
 * Conclusion
   ** [[Troubleshooting]]
