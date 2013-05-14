@@ -4,6 +4,8 @@ Rexster Console is a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop si
 * Rexster Console communicates with any "Gremlin-flavored":https://github.com/tinkerpop/gremlin/wiki/JVM-Language-Implementations "JSR223":http://jcp.org/en/jsr/detail?id=223 compliant ScriptEngine hosted within the Rexster server.  (At this time, Rexster only hosts "Gremlin Groovy":https://github.com/tinkerpop/gremlin/wiki/Using-Gremlin-through-Groovy) The variable pool is shared across each engine. In this way, its possible to make use of each language’s unique expressive qualities when manipulating variables.
 * Rexster Console provides access to configured graphs within Rexster server through the @rexster@ variable that is injected into the variable pool on the server.
 
+Rexster Console is downloaded separately from Rexster Server and can be found "here":https://github.com/tinkerpop/rexster/wiki/Downloads.
+
 h1. Getting Started
 
 Rexster Console is packaged separately from Rexster Server.  These instructions assume that commands are being executed from within the Rexster Console home directory.
