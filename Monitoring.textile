@@ -132,6 +132,8 @@ http://localhost:8182/metrics
 }
 ```
 
+The HTTP Reporter configuration does not support the @<includes>@ or @<excludes>@ elements.
+
 h3. JMX
 
 When [[JMX|http://www.oracle.com/technetwork/java/javase/tech/javamanagement-140525.html]] is configured as a reporter, it is possible to use a tool like [[VisualVM|https://visualvm.java.net/]] to connect to the running JVM process.  There is a @rexster@ MBean that contains the metrics:
@@ -221,7 +223,7 @@ The time unit values correspond to the @java.util.concurrent.TimeUnit@ enum valu
 
 The @<rate-time-unit>@ and @<duration-time-unit@ determine the unit of time at which data will be formatted when reported.  The @<report-period>@ and @<report-time-unit@ determine how often the data will be sent out via the reporter.  The default settings for these values are shown above in the sample configuration.
 
-Rexster generates many metrics and not all may be useful.  It is possible to filter these metrics with the @<includes>@ and @<excludes>@ elements.  Both take a regex statement to filter metric keys in or out of the reported set.
+Rexster generates many metrics and not all may be useful.  It is possible to filter these metrics with the @<includes>@ and @<excludes>@ elements.  Both take a regex statement to filter metric keys in or out of the reported set.  The HTTP Reporter does not support these attributes.
 
 h1. Metrics Gathered
 
