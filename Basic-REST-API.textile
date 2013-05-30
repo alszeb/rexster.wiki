@@ -74,10 +74,11 @@ h1. DELETE Operations
 ^4^ Rexster utilizes "Vertex Query":https://github.com/tinkerpop/blueprints/wiki/Vertex-Query capabilities of Blueprints for these noted operations.  These operations accept the following parameters: @_label@, @_properties@ and @limit@.
 
 * @_label@ filters edges by label and may be either a single value or an array of values as in @_label=[created,knows]@
-* @_limit@ limits the number of values returned.
-* @_properties@ is an array of edge properties to filter on in the following fashion: @_properties=[ [weight,>,(f,0.5)], [weight,<,(f,1.0)] ]@.  Note that property values respect [[Rexster Data Typing|Property Data Types]] and the following comparators: @<=, <, <>, >, >=@.
+* @_skip@ the number of elements to ignore before taking results
+* @_take@ the number of elements to take from the returned set
+* @_properties@ is an array of edge properties to filter on in the following fashion: @_properties=[ [weight,>,(f,0.5)], [weight,<,(f,1.0)] ]@.  Note that property values respect [[Rexster Data Typing|Property Data Types]] and the following comparators: @<=, <, <>, >, >=@. 
 
-Since these REST operations are returning lists, the standard Rexster Parameters (discussed below) apply.  Choosing to use @rexster.offset.end@ to limit to the top N results, is different than using @_limit@ in that @_limit@ pushes this filtering operation down to the underlying graph making it more efficient than @rexster.offset.end@ which does that filtering within Rexster itself.
+Since these REST operations are returning lists, the standard Rexster Parameters (discussed below) apply.  Choosing to use @rexster.offset.end@ to limit to the top N results, is different than using @_take@ in that @_take@ pushes this filtering operation down to the underlying graph making it more efficient than @rexster.offset.end@ which does that filtering within Rexster itself.  The same can be said of the use of @_skip@ and @rexster.offset.start@.  This approach also helps those buffering large results sets from Rexster, where the @_take@ size greater than the the desired buffer.
 
 In all cases, parameters may be POSTed or PUTed on the [[URI|Mapping a URI to JSON]] or as JSON using one of the [[Rexster MIME Types]].
 
