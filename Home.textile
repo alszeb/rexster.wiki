@@ -97,6 +97,6 @@ Rexster WikiDoc: "2.3.0":http://tinkerpop.com/docs/wikidocs/rexster/2.3.0/Home.h
 </dependency>
 ```
 
-Non-Maven users can get the raw jars from Apache's "Central Repository":http://search.maven.org/#browse%7C1398694123.
+Non-Maven users can get the raw release jars from Apache's "Central Repository":http://maven.org.  Snapshots can be obtained from "Sonatype":https://oss.sonatype.org/content/repositories/snapshots/  (see "Maven Repositories":https://github.com/tinkerpop/homepage/wiki/Maven-Repositories for more information).
 
 fn1. Rexster documentation is up to date with the current Rexster "codebase":http://github.com/tinkerpop/rexster/tree/master, not with the latest Rexster "release":https://github.com/tinkerpop/rexster/wiki/Downloads.
