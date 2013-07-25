@@ -58,6 +58,10 @@ Another way to work around this would be to convert null key into a string "null
 http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=m=[:];g.V.age.groupCount(m).iterate();m['null']=m[null];m.remove(null);m;
 ```
 
+h3. Trouble with Red Hat?
+
+When using Rexster on the Red Hat flavor of Linux, it has been noted that Rexster requires significantly higher thread pool settings than other operating systems. Consider a maximum kernel thread pool size of 32 and maximum worker thread pool size of 128 when using Red Hat.
+
 h3. "Too many open files" when running integration tests?
 
 When running integration tests for Rexster using:
