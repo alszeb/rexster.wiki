@@ -155,7 +155,7 @@ The @<io-strategy>@ element offers way to configure the Grizzly threading operat
 
 Generally speaking, the @leader-follower@ strategy and the related default settings are best applicable to most usage scenarios.  Please see the "Grizzly User Guide":http://grizzly.java.net/nonav/docs/docbkx2.2/html/grizzly-docs.html) for more information on these settings.
 
-*Note* - When using Rexster on the Red Hat flavor of Linux, it has been noted that Rexster requires significantly higher thread pool settings than other operating systems.  Consider a maximum kernel thread pool size of 32 and maximum worker thread pool size of 128 when using Red Hat.
+*Note* - If using Red Hat Linux see this [[section|Troubleshooting#trouble-with-red-hat]] in Troubleshooting.
 
 The @<enable-jmx>@ element can be set to @true@ or @false@ (with the default being @false@).  When set to @true@, Rexster will expose underlying Grizzly "JMX":http://en.wikipedia.org/wiki/Java_Management_Extensions MBeans in the @com.sun.grizzly@ root.
 
