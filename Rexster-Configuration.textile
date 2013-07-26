@@ -6,7 +6,7 @@ By default, Rexster will first try to read @config/rexster.xml@ of the working d
 rexster.sh -s -c my-rexster.xml
 ```
 
-The source of many problems with starting Rexster can be traced to Rexster referencing the incorrect @rexster.xml file.  When Rexster starts, it outputs the path of the @rexster.xml@ file that it is using:
+The source of many problems with starting Rexster can be traced to Rexster referencing the incorrect @rexster.xml@ file.  When Rexster starts, it outputs the path of the @rexster.xml@ file that it is using:
 
 ```text
 [INFO] RexsterSettings - Using [/home/rexster/config/rexster.xml] resource as configuration source.
