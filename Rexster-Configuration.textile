@@ -66,7 +66,7 @@ The XML configuration file has a basic structure as follows:
     <script-engine>
       <name>gremlin-groovy</name>
       <reset-threshold>-1</reset-threshold>
-      <init-script>config/init.groovy</init-script>
+      <init-scripts>config/init.groovy</init-scripts>
       <imports>com.tinkerpop.rexster.client.*</imports>
       <static-imports>java.lang.Math.PI</static-imports>
     </script-engine>
@@ -168,7 +168,7 @@ The @<script-engines>@ section allows for the configuration of the Script Engine
 * The @<name>@ refers to the name of the Script Engine as defined by the implementation itself.  It is expected that those Script Engines that are Gremln flavors will be prefixed with "gremlin-" (i.e. @gremlin-groovy@, @gremlin-scala@, etc.). Rexster is only packaged with @gremlin-groovy@ at this time.
 * The @<reset-threshold>@ element defines how often the Gremlin ScriptEngine should be reset.  This configuration is important when processing large numbers of ad-hoc Gremlin scripts via the Gremlin Extension.  An ad-hoc script is one that is not parameterized with script variables.  Such scripts can lead to an @OutOfMemoryException@ triggered by a bug in the Groovy script engine implementation itself (outside of the control of TinkerPop).  By resetting the script engine after the configured number of requests, this problem can be bypassed.  A good value to set this threshold is generally between 500 and 1000 depending on the memory that Rexster has available to it.  The reset does not come without a performance penalty, so it is therefore recommended to use parameterized scripts whenever possible and to turn off the reset function by setting this value to "-1".
 * The @<init-scripts>@ element defines one or more comma-separated script files that gets executed at the initialization of a Gremlin Script Engine.  The initialization allows for the creation of user-defined steps and functions to be made available.  It is important to remember that these steps and functions apply across all graphs configured within Rexster.  Also, Script Engine resets do not affect the steps and functions created.  They are there for the life of Rexster.  This element is optional.
-* The @<imports>@ and @<static-imports>@ is a comma-separated list of additional imports that are applied to the Script Engines.  Only @gremlin-groovy@ supports this setting at this time.
+* The @<imports>@ and @<static-imports>@ is a comma-separated list of additional imports that are applied to the Script Engines.  Classes referenced by the imports must be in Rexster's classpath (i.e. copy the JAR files to the @$REXSTER_HOME/ext@ directory). Only @gremlin-groovy@ supports this setting at this time.
 
 [[Rexster Security]] is managed through the @<security>@ element. By default it is configured to be set to @none@ as in:
 
