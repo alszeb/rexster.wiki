@@ -32,8 +32,8 @@ RexsterClient client = RexsterClientFactory.open("localhost", "tinkergraph");
 List<Map<String, Object>> results = client.execute("g.v(1).map");
 ```
 
-Rexster JavaDoc: "2.3.0":http://tinkerpop.com/docs/javadocs/rexster/2.3.0/ - "2.2.0":http://tinkerpop.com/docs/javadocs/rexster/2.2.0/ - "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/ - "2.0.0":http://tinkerpop.com/docs/javadocs/rexster/2.0.0/
-Rexster WikiDoc: "2.3.0":http://tinkerpop.com/docs/wikidocs/rexster/2.3.0/Home.html - "2.2.0":http://tinkerpop.com/docs/wikidocs/rexster/2.2.0/Home.html - "2.1.0":http://tinkerpop.com/docs/wikidocs/rexster/2.1.0/Home.html - "2.0.0":http://tinkerpop.com/docs/wikidocs/rexster/2.0.0/Home.html
+Rexster JavaDoc: "2.4.0":http://tinkerpop.com/docs/javadocs/rexster/2.4.0/ - "2.3.0":http://tinkerpop.com/docs/javadocs/rexster/2.3.0/ - "2.2.0":http://tinkerpop.com/docs/javadocs/rexster/2.2.0/ - "2.1.0":http://tinkerpop.com/docs/javadocs/rexster/2.1.0/ - "2.0.0":http://tinkerpop.com/docs/javadocs/rexster/2.0.0/
+Rexster WikiDoc: "2.4.0":http://tinkerpop.com/docs/wikidocs/rexster/2.4.0/Home.html - "2.3.0":http://tinkerpop.com/docs/wikidocs/rexster/2.3.0/Home.html - "2.2.0":http://tinkerpop.com/docs/wikidocs/rexster/2.2.0/Home.html - "2.1.0":http://tinkerpop.com/docs/wikidocs/rexster/2.1.0/Home.html - "2.0.0":http://tinkerpop.com/docs/wikidocs/rexster/2.0.0/Home.html
 
 ==<hr/>==
 
