@@ -5,6 +5,38 @@ h2. Rexster 2.y.z
 
 !https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-2.png!
 
+h3. Version 2.4.0 (August 4, 2013)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.rexster</groupId>
+  <artifactId>rexster-core</artifactId>
+  <version>2.4.0</version>
+</dependency>
+```
+
+* Support server monitoring features via "Metrics":http://metrics.codahale.com/
+* Add performance testing.
+* The port rexster serves HTTP/REST on can no longer be overriden from @rexster.sh@.
+* Moved ==rexster-*.sh and rexster-*.bat== to bin/ (noticeable to developers of source only)
+* The @_limit@ query string argument for vertex queries is split into @_skip@ and @_take@ to better match the new limit API in Blueprints.
+* Changes to @rexster.xml@ no longer require a restart of Rexster to become available.
+* Allow multiple and separate Script Engine configurations with the addition of the @<script-engines>@ element in @rexster.xml@
+** Configuration of multiple Script Engine initialization files in @rexster.xml@.
+** Configuration of additional imports to the Script Engine.
+* Property data types in REST now properly support @boolean@ values.
+* Serialize RexPro in the same thread that mutates the graph to prevent partial serialization of property values with Neo4j.
+* Improve logging for
+** Graph configuration errors
+** Bad/missing Gremlin intialization scripts.
+** Incoming RexPro messages
+* Changed `keys` for root of results in key indices REST API to `results` to be more consistent with the rest of the API.
+* Frames Kibble uses @FramedGraphFactory@ to create graphs.
+* Updating rexpro version to v1
+** Added JSON serializer option to rexpro
+
+==<hr/>==
+
 h3. Version 2.3.0 (March 20, 2013)
 
 ```xml
