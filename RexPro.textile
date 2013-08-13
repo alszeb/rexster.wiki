@@ -28,12 +28,10 @@ h2. Channels of Serialization
 RexPro does not rely on a single method for result serialization from Gremlin script requests.  Unlike the Gremlin Extension in the REST side of Rexster, which only returns results as "GraphSON":https://github.com/tinkerpop/blueprints/wiki/GraphSON-Reader-and-Writer-Library (which is basically just "JSON":http://json.org), RexPro maintains different channels that return different result serialization types.  There are currently three channels:
 
 * *MsgPack* - Default channel and suitable for most requirements
-* *GraphSON* - Same serialization format as REST
+* *JSON*
 * *Console* - String based serialization (used by [[Rexster Console]])
 
 Channels help ensure that RexPro stays extensible, as new channels can be added without breaking compatibility of the RexPro message formats.  
-
-It is important to remember that channels only affect serialization within the result body of a message.  In other words, a RexPro script result message is like an envelope for the serialized result.  The result is impacted by the channel choice, but the envelope is not.  The envelope, which contains control data for the message, is always serialized by MsgPack.  For example, sending a script request message using the GraphSON channel will return a MsgPack encoded envelope with a JSON string inside.  The envelope will tell the client how to decode that GraphSON out of the envelope (i.e. how many bytes long the GraphSON string is).
 
 h2. Gotchas and Limitations
 
