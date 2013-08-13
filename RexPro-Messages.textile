@@ -128,4 +128,4 @@ h4. Meta Attributes
 
 h2. Previous Versions
 
-For RexPro formats for rexster versions earlier than 2.4: https://github.com/tinkerpop/rexster/wiki/RexPro-Messages/46f76da31149b2a3a68fb470d28157e23739a66d
+For RexPro formats for Rexster versions prior to 2.4.0, see "here":https://github.com/tinkerpop/rexster/wiki/RexPro-Messages/46f76da31149b2a3a68fb470d28157e23739a66d
