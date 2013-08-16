@@ -74,6 +74,7 @@ Rexster WikiDoc: "2.4.0":http://tinkerpop.com/docs/wikidocs/rexster/2.4.0/Home.h
   ** HTTP/REST
     *** "Bulbs":http://bulbflow.com (python)
     *** "ThunderDome":https://github.com/StartTheShift/thunderdome (python)
+    *** "GraphAlchemy":https://github.com/chefjerome/graphalchemy (python)
     *** "rexster-ruby":http://github.com/mavenik/rexster-ruby (ruby)
     *** "grex":https://github.com/entrendipity/grex (javascript)
   ** RexPro
