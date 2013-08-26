@@ -1,7 +1,7 @@
 Rexster Console is a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop similar to the REPL available from "Gremlin":https://github.com/tinkerpop/gremlin/wiki/Getting-Started.  It differs in several ways:
 
 * Script evaluation within Rexster Console occurs remotely on a Rexster server. It communicates with Rexster over [[RexPro]], Rexster's binary protocol.
-* Rexster Console communicates with any "Gremlin-flavored":https://github.com/tinkerpop/gremlin/wiki/JVM-Language-Implementations "JSR223":http://jcp.org/en/jsr/detail?id=223 compliant ScriptEngine hosted within the Rexster server.  (At this time, Rexster only hosts "Gremlin Groovy":https://github.com/tinkerpop/gremlin/wiki/Using-Gremlin-through-Groovy) The variable pool is shared across each engine. In this way, its possible to make use of each language’s unique expressive qualities when manipulating variables.
+* Rexster Console communicates with any "Gremlin-flavored":https://github.com/tinkerpop/gremlin/wiki/JVM-Language-Implementations "JSR223":http://jcp.org/en/jsr/detail?id=223 compliant ScriptEngine hosted within the Rexster server. The variable pool is shared across each engine. In this way, its possible to make use of each language’s unique expressive qualities when manipulating variables.
 * Rexster Console provides access to configured graphs within Rexster server through the @rexster@ variable that is injected into the variable pool on the server.
 
 Rexster Console is downloaded separately from Rexster Server and can be found "here":https://github.com/tinkerpop/rexster/wiki/Downloads.
@@ -38,7 +38,7 @@ rexster[groovy]> ?l
 
 It is important to note that Rexster abbreviates the script engine language names.  For example, @groovy@ is really @gremlin-groovy@.  As Rexster only deals with gremlin-flavored script engines and all script engines to be developed in the future will be prefixed with @gremlin-@, Rexster simply ignores that prefix to make things more succinct.
 
-To change languages simply type one of those languages (case sensitive) into the command-line *(The following examples are for demonstration purposes only as Gremlin Scala does not yet have a script engine implementation)*:
+To change languages simply type one of those languages (case sensitive) into the command-line *(The following examples require that you install "gremlin-scala":https://github.com/mpollmeier/gremlin-scala per these instructions)*:
 
 ```text
 rexster[groovy]> ?scala
