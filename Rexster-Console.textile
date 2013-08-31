@@ -38,7 +38,7 @@ rexster[groovy]> ?l
 
 It is important to note that Rexster abbreviates the script engine language names.  For example, @groovy@ is really @gremlin-groovy@.  As Rexster only deals with gremlin-flavored script engines and all script engines to be developed in the future will be prefixed with @gremlin-@, Rexster simply ignores that prefix to make things more succinct.
 
-To change languages simply type one of those languages (case sensitive) into the command-line *(The following examples require that you install "gremlin-scala":https://github.com/mpollmeier/gremlin-scala per these instructions)*:
+To change languages simply type one of those languages (case sensitive) into the command-line(*NOTE:* The following examples require that you install "gremlin-scala":https://github.com/mpollmeier/gremlin-scala per these "instructions":https://github.com/mpollmeier/gremlin-scala#using-gremlin-scala-in-rexster):
 
 ```text
 rexster[groovy]> ?scala
