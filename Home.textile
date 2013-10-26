@@ -70,19 +70,21 @@ Rexster WikiDoc: "2.4.0":http://tinkerpop.com/docs/wikidocs/rexster/2.4.0/Home.h
 * [[RexPro]]
 ** [[Connecting via RexPro|RexPro Java]]
 ** [[RexPro Messages]]
-* Third-Party Rexster Clients
-  ** HTTP/REST
+* Third-Party Related Projects
+  ** HTTP/REST Clients
     *** "Bulbs":http://bulbflow.com (python)
     *** "ThunderDome":https://github.com/StartTheShift/thunderdome (python)
     *** "GraphAlchemy":https://github.com/chefjerome/graphalchemy (python)
     *** "rexster-ruby":http://github.com/mavenik/rexster-ruby (ruby)
     *** "grex":https://github.com/entrendipity/grex (javascript)
-  ** RexPro
+  ** RexPro Clients
     *** "rexpro-python":https://github.com/bdeggleston/rexpro-python (python)
     *** "rexpro-client":https://github.com/dkuppitz/rexpro-client (.NET/C#)
     *** "rexpro-php":https://github.com/PommeVerte/rexpro-php (PHP)
     *** "rexpro-ruby":https://github.com/lann/rexpro-ruby (ruby)
     *** "RexConnect":https://github.com/inthefabric/RexConnect (TCP)
+  ** Other
+    *** "Giraph Connector":http://giraph.apache.org/rexster.html
 * Conclusion
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
