@@ -83,6 +83,7 @@ Rexster WikiDoc: "2.4.0":http://tinkerpop.com/docs/wikidocs/rexster/2.4.0/Home.h
     *** "rexpro-php":https://github.com/PommeVerte/rexpro-php (PHP)
     *** "rexpro-ruby":https://github.com/lann/rexpro-ruby (ruby)
     *** "RexConnect":https://github.com/inthefabric/RexConnect (TCP)
+    *** "gprexpro":https://github.com/philipsoutham/gorexpro (Go)
   ** Other
     *** "Giraph Connector":http://giraph.apache.org/rexster.html
 * Conclusion
