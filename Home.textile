@@ -76,7 +76,7 @@ Rexster WikiDoc: "2.4.0":http://tinkerpop.com/docs/wikidocs/rexster/2.4.0/Home.h
     *** "ThunderDome":https://github.com/StartTheShift/thunderdome (python)
     *** "GraphAlchemy":https://github.com/chefjerome/graphalchemy (python)
     *** "rexster-ruby":http://github.com/mavenik/rexster-ruby (ruby)
-    *** "grex":https://github.com/entrendipity/grex (javascript)
+    *** "grex":https://github.com/gulthor/grex (javascript)
   ** RexPro Clients
     *** "rexpro-python":https://github.com/bdeggleston/rexpro-python (python)
     *** "rexpro-client":https://github.com/dkuppitz/rexpro-client (.NET/C#)
