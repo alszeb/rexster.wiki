@@ -63,6 +63,7 @@ The XML configuration file has a basic structure as follows:
   </rexpro>
   <shutdown-port>8183</shutdown-port>
   <shutdown-host>127.0.0.1</shutdown-host>
+  <config-check-interval>10000</config-check-interval>
   <script-engines>
     <script-engine>
       <name>gremlin-groovy</name>
@@ -162,7 +163,9 @@ The @<enable-jmx>@ element can be set to @true@ or @false@ (with the default bei
 
 h2. Other Elements
 
-The @<rexster-shutdown-port>@ and @<rexster-shutdown-host>@ allows configuration of the port and host on which Rexster will accept shutdown requests.  
+The @<rexster-shutdown-port>@ and @<rexster-shutdown-host>@ allows configuration of the port and host on which Rexster will accept shutdown requests. 
+
+The @<config-check-interval>@ allows for configuration of the interval of time (in milliseconds) that Rexster should use when checking @rexster.xml@ for changes.
 
 The @<script-engines>@ section allows for the configuration of the Script Engines to be made available through Rexster. A Script Engine configuration must be wrapped in a @<script-engine>@ element.  They have the following available settings:
 
