@@ -218,7 +218,7 @@ http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.o
 
 h3. Return Total Parameter
 
-Appending the @returnTotal@ parameter to the request will force iteration of all results to get a count of the total values to be returned as a @count@ in the resulting JSON.  If an offset is specified, then serialization will only occur on those results within the offset, but the iteration will not break early when the end offset is reached.
+Appending the @returnTotal@ parameter to the request will force iteration of all results to get a count of the total values to be returned as a @count@ in the resulting JSON.  If an offset is specified, then serialization will only occur on those results within the offset, but the iteration will not break early when the end offset is reached.  If this parameter is not supplied, it is defaulted to @false@.
 
 The following request returns the first vertex in `g.V` and the addition of @returnTotal@ includes the @count@ of @6@ in the results:
 
