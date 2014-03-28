@@ -131,10 +131,11 @@ The returned JSON is provided below.
       "rexster.returnKeys": "an array of element property keys to return (default is to return all element properties)",
       "rexster.showTypes": "displays the properties of the elements with their native data type (default is false)",
       "load": "a list of 'stored procedures' to execute prior to the 'script' (if 'script' is not specified then the last script in this argument will return the values",
+      "returnTotal": "when set to true, the full result set will be iterated and the results returned (default is false)"
       "rexster.offset.end": "end index for a paged set of data to be returned",
       "rexster.offset.start": "start index for a paged set of data to be returned",
       "params": "a map of parameters to bind to the script engine",
-      "language": "the gremlin language flavor to use (default to groovy)",
+      "language": "the gremlin language flavor to use (default is groovy)",
       "script": "the Gremlin script to be evaluated"
     }
   },
@@ -214,6 +215,28 @@ http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.v(1).outE&rexster.o
   "queryTime":6.423103
 }
 ```
+
+h3. Return Total Parameter
+
+Appending the @returnTotal@ parameter to the request will force iteration of all results to get a count of the total values to be returned as a @count@ in the resulting JSON.  If an offset is specified, then serialization will only occur on those results within the offset, but the iteration will not break early when the end offset is reached.
+
+The following request returns the first vertex in `g.V` and the addition of @returnTotal@ includes the @count@ of @6@ in the results:
+
+```text
+http://localhost:8182/graphs/tinkergraph/tp/gremlin?script=g.V&returnTotal=true&rexster.offset.end=1
+```
+
+```js
+{
+   "count":6,
+   "results":[{"name":"lop","lang":"java","_id":"3","_type":"vertex"}],
+   "success":true,
+   "version":"*.*",
+   "queryTime":8.957588
+}
+```
+
+Having the @count@ can be useful for paging applications, where knowledge of the total result count helps drive user interface components.  Of course, it comes with the cost of having to iterate all results, so therefore would not be recommended for use on very large result sets.
 
 h2. Return Keys Parameter
 
