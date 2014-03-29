@@ -270,6 +270,27 @@ The @<graph-storage>@ element maybe one of the following:
 
 and corresponds to the different graph [[serialization types|https://github.com/tinkerpop/blueprints/wiki/TinkerGraph#configurable-storage]] that TinkerGraph has.  If the value is not present or otherwise not recognized, the graph will be configured for Java serialization.
 
+h2. IdGraph
+
+```xml
+<graph>
+  <graph-name>basegraph</graph-name>
+  <graph-type>[any KeyIndexableGraph]</graph-type>
+</graph>
+
+<graph>
+  <graph-name>basegraph-idgraph</graph-name>
+  <graph-type>idgraph</graph-type>
+  <graph-location>basegraph</graph-location>
+  <properties>
+      <supportVertexIds>true</supportVertexIds>
+      <supportEdgeIds>true</supportEdgeIds>
+  </properties>
+</graph>
+```
+
+"IdGraph":https://github.com/tinkerpop/blueprints/wiki/Id-Implementation wraps any "KeyIndexableGraph":http://www.tinkerpop.com/docs/javadocs/blueprints/2.0.0/com/tinkerpop/blueprints/KeyIndexableGraph.html implementation, adding the ability to use custom ids for vertices, edges, or both.  As with the LinkedDataSailGraph configuration, the name of the base graph is passed in with @<graph-location>@.  the wo arguments of IdGraph's overloaded constructor are provided as properties; if not specified, they will default to true (i.e. IdGraph will support index-based ids for both vertices and edges).
+
 h1. External Configurations
 
 In addition to graph configurations managed by TinkerPop, Rexster can also be configured for other Blueprints graph configurations.  
