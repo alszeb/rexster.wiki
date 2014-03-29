@@ -201,6 +201,24 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-location>@ element is location of the directory containing the Sail data which will be loaded to Rexster .  This value is a required element of configuration.
 
+h3. LinkedDataSail Graph
+
+```xml
+<graph>
+  <graph-name>basesail</graph-name>
+  <graph-type>[any other type of sail graph]</graph-type>
+</graph>
+
+<graph>
+  <graph-name>linkeddata</graph-name>
+  <graph-type>linkeddatasailgraph</graph-type>
+  <graph-location>basesail</graph-location>
+</graph>
+```
+
+"LinkedDataSail":https://github.com/tinkerpop/gremlin/wiki/LinkedData-Sail provides a dynamic view of the web of Linked Data by fetching RDF documents from the Web and storing them in another, base Sail.  In Rexster, the base SailGraph must be configured before the LinkedDataSailGraph.  The wrapper graph convention in Rexster is that the base graph's name is passed in as @<graph-location>@.
+ 
+
 h3. SPARQL Repository Sail Graph
 
 ```xml
