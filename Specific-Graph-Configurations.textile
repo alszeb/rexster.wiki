@@ -127,6 +127,7 @@ Once the build is successful then issue the following commands where @$BLUEPRINT
 ```text
 $ rm $REXSTER_HOME/lib/neo4j*.jar
 $ cp -r $BLUEPRINTS_HOME/blueprints-neo4j2-graph/target/lib $REXSTER_HOME/ext
+$ cp $BLUEPRINTS_HOME/blueprints-neo4j2-graph/target/blueprints-neo4j2-graph-2.5.0.jar $REXSTER_HOME/ext
 ```
 
 Note that the above steps will remove Neo4j 1.x files preventing the ability to host that version of Neo4j in Rexster.
