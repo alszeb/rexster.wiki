@@ -28,9 +28,9 @@ The @<graph-type>@ could also be explicitly specified as:
 
 The @<graph-location>@ element contains the path to the DEX file name.  The @<properties>@ section is optional and allows for the @<config-file>@ element which should contain a pointer to a separate properties file for Dex.
 
-h2. Neo4j
+h2. Neo4j 1.x
 
-A "Neo4j":http://neo4j.org/ graph would be configured as follows:
+Rexster comes packaged with "Neo4j":http://neo4j.org/ 1.x and would be configured as follows:
 
 ```xml
 <graph>
@@ -63,7 +63,7 @@ The @<properties>@ element contains neo4j specific configuration values.  Any en
 
 h3. Neo4j High Availability Cluster
 
-The configuration for "Neo4j HA":http://docs.neo4j.org/chunked/stable/ha.html is quite similar to setting up a standard Neo4j configuration within Rexster.  Once a cluster is established, there are just two exceptions to consider when doing the Rexster-side configuration.
+The configuration for "Neo4j HA":http://docs.neo4j.org/chunked/stable/ha.html 1.x is quite similar to setting up a standard Neo4j configuration within Rexster.  Once a cluster is established, there are just two exceptions to consider when doing the Rexster-side configuration.
 
 First, in the @<graph>@ element include the @<graph-high-availability>@ element to tell Rexster to use HA connectivity:
 
@@ -109,6 +109,32 @@ You may need to provide the following dependencies to Rexster in the classpath:
   <artifactId>neo4j-management</artifactId>
   <version>1.3</version>
 </dependency>
+```
+
+h3. Neo4j2
+
+Blueprints 2.5.0 introduces support for Neo4j 2.x.  Rexster does not package that implementation (due to conflicts with naming given continued support for Neo4j 1.x) and therefore it must be installed "manually".  At this time, @Neo4j2Graph@ and its related dependencies are most easily compiled by building Blueprints with Maven.
+
+```text
+$ git clone https://github.com/tinkerpop/blueprints.git
+$ cd blueprints
+$ git checkout tags/2.5.0
+$ mvn clean install -DskipTests
+```
+
+Once the build is successful then issue the following commands where @$BLUEPRINTS_HOME@ is the root of the directory that was cloned for Blueprints and @$REXSTER_HOME@ is the Rexster install directory.
+
+```text
+$ rm $REXSTER_HOME/lib/neo4j*.jar
+$ cp -r $BLUEPRINTS_HOME/blueprints-neo4j2-graph/target/lib $REXSTER_HOME/ext
+```
+
+Note that the above steps will remove Neo4j 1.x files preventing the ability to host that version of Neo4j in Rexster.
+
+The @rexster.xml@ settings for both @Neo4j2Graph@ and @Neo4jHA2Graph@ are identical to the previous version with the exception of the @<graph-type>@ which must be set as follows:
+
+```xml
+<graph-type>com.tinkerpop.blueprints.impls.neo4j2.rexster.Neo4j2GraphConfiguration</graph-type>
 ```
 
 h2. OrientDB
