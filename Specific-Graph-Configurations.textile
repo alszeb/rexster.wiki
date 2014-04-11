@@ -140,12 +140,12 @@ The @rexster.xml@ settings for both @Neo4j2Graph@ and @Neo4jHA2Graph@ are identi
 
 h2. OrientDB
 
-An "OrientDB":http://www.orientechnologies.com/ graph would be configured as follows:
+As of Rexster 2.5.0, OrientDB is no longer packaged with Rexster and must be installed manually by copying OrientDB jars to Rexster prior to Rexster start-up.  An "OrientDB":http://www.orientechnologies.com/ graph would be configured as follows:
 
 ```xml
 <graph>
   <graph-name>orientdbsample</graph-name>
-  <graph-type>orientgraph</graph-type>
+  <graph-type>com.tinkerpop.blueprints.impls.orient.OrientGraphRexsterConfiguration</graph-type>
   <graph-location>local:C:/data/graph/graph</graph-location>
   <extensions>...</extensions>
   <properties>
@@ -153,12 +153,6 @@ An "OrientDB":http://www.orientechnologies.com/ graph would be configured as fol
     <password>admin</password>
   </properties>
 </graph>
-```
-
-The @<graph-type>@ could also be explicitly specified as:
-
-```text
-<graph-type>com.tinkerpop.rexster.config.OrientGraphConfiguration</graph-type>
 ```
 
 The @<graph-location>@ element is the URI to the OrientDB database Rexster is expected to connect to.  The @<properties>@ element requires two elements @<username>@ and @<password>@ to access the OrientDB graph instance.  
