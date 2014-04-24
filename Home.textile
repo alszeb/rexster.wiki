@@ -73,7 +73,7 @@ Rexster WikiDoc: "2.5.0":http://tinkerpop.com/docs/wikidocs/rexster/2.5.0/Home.h
 * Third-Party Related Projects
   ** HTTP/REST Clients
     *** "Bulbs":http://bulbflow.com (python)
-    *** "ThunderDome":https://github.com/StartTheShift/thunderdome (python)
+    *** "Mogwai":https://pypi.python.org/pypi/mogwai (python)
     *** "GraphAlchemy":https://github.com/chefjerome/graphalchemy (python)
     *** "rexster-ruby":http://github.com/mavenik/rexster-ruby (ruby)
     *** "grex":https://github.com/gulthor/grex (javascript)
