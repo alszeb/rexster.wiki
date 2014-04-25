@@ -145,7 +145,7 @@ As of Rexster 2.5.0, OrientDB is no longer packaged with Rexster and must be ins
 ```xml
 <graph>
   <graph-name>orientdbsample</graph-name>
-  <graph-type>com.tinkerpop.blueprints.impls.orient.OrientGraphRexsterConfiguration</graph-type>
+  <graph-type>com.tinkerpop.rexster.OrientGraphConfiguration</graph-type>
   <graph-location>local:C:/data/graph/graph</graph-location>
   <extensions>...</extensions>
   <properties>
