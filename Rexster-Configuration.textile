@@ -45,8 +45,8 @@ The XML configuration file has a basic structure as follows:
   <rexpro>
     <server-port>8184</server-port>
     <server-host>0.0.0.0</server-host>
-    <session-max-idle>1790000</session-max-idle>
-    <session-check-interval>3000000</session-check-interval>
+    <connection-max-idle>1790000</session-max-idle>
+    <connection-check-interval>3000000</session-check-interval>
     <enable-jmx>false</enable-jmx>
     <read-buffer>65536</read-buffer>
     <thread-pool>
@@ -140,7 +140,7 @@ h2. rexpro Section
 
 The @<server-port>@ and @<server-host>@ represents the port and host on which the [[Rexster Console]] communicates to the Rexster server.  This port utilizes RexPro, short for Rexster Protocol, which is a binary protocol.  
 
-The @<session-max-idle>@ specifies the number of milliseconds that a RexPro session can stay idle before the session is destroyed.  If this value is not specified, the default value of thirty minutes is used.  The @<session-check-interval>@ specifies the number of milliseconds between session idle checks.  If this value is not specified, the default value of 50 minutes is used.  In both cases, neither value can be set to anything less than one second.  Increasing the @<read-buffer>@ will allow larger request sizes.
+The @<connection-max-idle>@ specifies the number of milliseconds that a RexPro session can stay idle before the session is destroyed.  If this value is not specified, the default value of thirty minutes is used.  The @<connection-check-interval>@ specifies the number of milliseconds between session idle checks.  If this value is not specified, the default value of 50 minutes is used.  In both cases, neither value can be set to anything less than one second.  Increasing the @<read-buffer>@ will allow larger request sizes.
 
 h2. Common Sections
 
