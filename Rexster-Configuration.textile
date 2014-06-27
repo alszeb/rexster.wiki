@@ -45,8 +45,10 @@ The XML configuration file has a basic structure as follows:
   <rexpro>
     <server-port>8184</server-port>
     <server-host>0.0.0.0</server-host>
-    <connection-max-idle>1790000</session-max-idle>
-    <connection-check-interval>3000000</session-check-interval>
+    <session-max-idle>1790000</session-max-idle>
+    <session-check-interval>3000000</session-check-interval>
+    <connection-max-idle>180000</connection-max-idle>
+    <connection-check-interval>3000000</connection-check-interval>
     <enable-jmx>false</enable-jmx>
     <read-buffer>65536</read-buffer>
     <thread-pool>
