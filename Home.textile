@@ -82,6 +82,7 @@ Rexster WikiDoc: "2.5.0":http://tinkerpop.com/docs/wikidocs/rexster/2.5.0/Home.h
     *** "rexpro-client":https://github.com/dkuppitz/rexpro-client (.NET/C#)
     *** "rexpro-fsharp":https://github.com/casono/rexpro (.NET/F#)
     *** "rexpro-php":https://github.com/PommeVerte/rexpro-php (PHP)
+    *** "dolittle":https://github.com/ConvergeSystems/Dolittle (PHP)
     *** "rexpro-ruby":https://github.com/lann/rexpro-ruby (ruby)
     *** "RexConnect":https://github.com/inthefabric/RexConnect (TCP)
     *** "gprexpro":https://github.com/philipsoutham/gorexpro (Go)
