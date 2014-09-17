@@ -3,6 +3,9 @@
 ==<hr/>==
 
 * *Rexster 2.x*
+** Rexster 2.6.0
+*** "Rexster 2.6.0 Server":http://tinkerpop.com/downloads/rexster/rexster-server-2.6.0.zip
+*** "Rexster 2.6.0 Console":http://tinkerpop.com/downloads/rexster/rexster-console-2.6.0.zip
 ** Rexster 2.5.0
 *** "Rexster 2.5.0 Server":http://tinkerpop.com/downloads/rexster/rexster-server-2.5.0.zip
 *** "Rexster 2.5.0 Console":http://tinkerpop.com/downloads/rexster/rexster-console-2.5.0.zip
