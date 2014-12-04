@@ -222,6 +222,8 @@ When configured in this fashion, Rexster accepts all incoming requests.  The oth
 
 The @<users>@ element allows specification of one or more @<user>@ child elements which each must contain a @<username>@ and @<password>@ combination.  These @<user>@ elements represent the list of users that will have access to Rexster.
 
+The @<ssl>@ section can be used to configure SSL. See the [[Rexster SSL]] page for more information on enabling SSL.
+
 The @<metrics>@ section configured the various realt-time monitoring options for Rexster.  See the [[Monitoring]] page for more information.
 
 h2. graphs Section
