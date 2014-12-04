@@ -1,0 +1,48 @@
+Rexster communication can be secured with SSL by [[configuration|Rexster Configuration]] through @rexster.xml@.  Server and client authentication are currently supported on [[REST|Basic REST API]] and [[Dog House|the Dog House]].
+
+A typical Rexster-SSL configuration might be as follows:
+
+```xml
+<rexster>
+  ...
+    <ssl>
+        <trust-store-provider>JKS</trust-store-provider>
+        <key-store-provider>JKS</key-store-provider>
+        <trust-store>config/serverTrustStore.jks</trust-store>
+        <key-store>config/serverKeyStore.jks</key-store>
+        <trust-store-password>password</trust-store-password>
+        <key-store-password>password</key-store-password>
+        <trust-store-type>jks</trust-store-type>
+        <key-store-type>jks</key-store-type>
+        <key-manager-factory>
+            <algorithm>SunX509</algorithm>
+        </key-manager-factory>
+        <trust-manager-factory>
+            <algorithm>SunX509</algorithm>
+        </trust-manager-factory>
+        <need-client-auth>false</need-client-auth>
+        <want-client-auth>false</want-client-auth>
+    </ssl>
+  ...
+</rexster>
+```
+
+Once SSL has been enabled for a protocol (currently only HTTP supported) no further action is necessary for communications to be SSL-secured.
+
+h1. Enabling SSL for HTTP Communication
+
+Once SSL has been configured in the @<ssl>@ section of @rexster.xml@, enable it for HTTP calls by setting @http.enable-ssl@ to true and changing @http@ to @https@ in the @http.base-uri@ property.
+
+```xml
+<rexster>
+    <http>
+    ...
+        <base-uri>https://your-hostname</base-uri>
+    ...
+        <enable-ssl>true</enable-ssl>
+    ...
+    </http>
+  ...
+</rexster>
+```
+
