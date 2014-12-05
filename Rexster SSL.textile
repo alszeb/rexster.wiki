@@ -1,4 +1,4 @@
-Rexster communication can be secured with SSL by [[configuration|Rexster Configuration]] through @rexster.xml@.  Server and client authentication are currently supported on [[REST|Basic REST API]] and [[Dog House|the Dog House]].
+Rexster communication can be secured with SSL by [[configuration|Rexster Configuration]] through @rexster.xml@.  Server and client authentication are supported on [[REST|Basic REST API]], [[Dog House|the Dog House]] and and [[Rexster Console]]/[[RexPro]].
 
 A typical Rexster-SSL configuration might be as follows:
 
@@ -45,3 +45,49 @@ Once SSL has been configured in the @<ssl>@ section of @rexster.xml@, enable it 
 </rexster>
 ```
 
+h1. Enabling SSL for RexPro
+Like configuring SSL for HTTP, the @<ssl>@ section of @rexster.xml@ must be set up. After that, simply set @rexpro.enable-ssl@ to true as below:
+
+```xml
+<rexster>
+  <rexpro>
+    ...
+    <enable-ssl>true</enable-ssl>
+    ...
+  </rexpro>
+  ...
+</rexster>
+```
+
+h1. Configuring Rexster Console to use SSL
+Rexster Console must be set up to use SSL if the RexPro server it is communicating with is configured to be SSL-secured. To configure Rexster Console SSL create an XML document similar to @rexster.xml@ but containing only the SSL section as follows and modify as appropriate:
+
+```xml
+<rexster>
+  <ssl>
+    <protocol>TLS</protocol>
+    <trust-store-provider>JKS</trust-store-provider>
+    <key-store-provider>JKS</key-store-provider>
+    <trust-store>config/ssl/clientTrustStore.jks</trust-store>
+    <key-store>config/ssl/clientKeyStore.jks</key-store>
+    <trust-store-password>trustStorePassword</trust-store-password>
+    <key-store-password>keyStorePassword</key-store-password>
+    <key-manager-factory>
+      <algorithm>SunX509</algorithm>
+    </key-manager-factory>
+    <trust-manager-factory>
+      <algorithm>SunX509</algorithm>
+    </trust-manager-factory>
+    <need-client-auth>false</need-client-auth>
+    <want-client-auth>false</want-client-auth>
+  </ssl>
+</rexster>
+```
+Once configured, run the Rexster Console as you normally would with the addition of the -sc argument like so:
+
+```
+./bin/rexster-console.sh -sc path/to/client-ssl-config.xml
+```
+
+h1. Configuring RexPro Java to use SSL
+[[RexPro Java]] ... To be continued.
