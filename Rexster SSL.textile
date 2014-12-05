@@ -34,6 +34,7 @@ Once SSL has been configured in the @<ssl>@ section of @rexster.xml@, enable it 
 
 ```xml
 <rexster>
+  ...
   <http>
     ...
     <base-uri>https://your-hostname</base-uri>
