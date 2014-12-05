@@ -46,6 +46,7 @@ Once SSL has been configured in the @<ssl>@ section of @rexster.xml@, enable it 
 ```
 
 h1. Enabling SSL for RexPro
+
 Like configuring SSL for HTTP, the @<ssl>@ section of @rexster.xml@ must be set up. After that, simply set @rexpro.enable-ssl@ to true as below:
 
 ```xml
@@ -60,6 +61,7 @@ Like configuring SSL for HTTP, the @<ssl>@ section of @rexster.xml@ must be set 
 ```
 
 h1. Configuring Rexster Console to use SSL
+
 Rexster Console must be set up to use SSL if the RexPro server it is communicating with is configured to be SSL-secured. To configure Rexster Console SSL create an XML document similar to @rexster.xml@ but containing only the SSL section as follows and modify as appropriate:
 
 ```xml
@@ -90,4 +92,5 @@ Once configured, run the Rexster Console as you normally would with the addition
 ```
 
 h1. Configuring RexPro Java to use SSL
+
 [[RexPro Java]] ... To be continued.
