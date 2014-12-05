@@ -82,6 +82,7 @@ The Rexster Console accepts several parameters for its initialization.
 | -u | Username (only required if default authentication is turned on) |
 | -p | Password (only required if default authentication is turned on) |
 | -h | Displays the help message. |
+| -sc | Enables SSL for client and uses argument as path to SSL Config file |
 
 Common usage:
 
