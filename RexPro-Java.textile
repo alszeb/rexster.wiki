@@ -89,6 +89,18 @@ RexsterClient client = RexsterClientFactory.open(conf);
 
 In this above example, @RexsterClient@ is configured to send requests to three different RexPro Servers.  If a request fails, the client does not wait between failed requests, it simply tries to send the request to the next available RexPro Server in the list.  Note that the default setting of @16@ retries is established by @RexsterClientFactory@ since it was not otherwise specified.
 
+h3. SSL
+
+An SSL enabled RexsterClient can be constructed by the RexsterClientFactory as follows:
+
+```java
+RexsterClient client = RexsterClientFactory.openSecure("localhost", 8184);
+RexsterClient client = RexsterClientFactory.openSecure("localhost", 8184,"path/to/sslConfig.xml");
+```
+
+Without specifying a path to an SSL configuration file, the default path @config/rexsterClientSsl.xml@ is checked for an SSL configuration.  
+If SSL is desired with advanced configuration, the property @use-ssl@ can be set to true and the SSL configuration path can be specified by setting @ssl-config-path@.
+
 h3. Settings
 
 The following settings are available when configuring a @RexsterClient@ instance.  These settings can be passed to the @RexsterClientFactory.open()@ method as a @Map<String,Object>@ or "Apache Configuration":http://commons.apache.org/configuration/ object.
@@ -106,3 +118,5 @@ The following settings are available when configuring a @RexsterClient@ instance
 | @graph-name@ | | The name of the graph configured in Rexster to use as the subject of the script.  Typically, the graph must be retrieved in the script via @rexster.getGraph()@.  This setting in conjunction with @graph-obj-name@ help to simplify a script by putting the graph specified here in the Script Engine bindings so that it is ready for the script. |
 | @graph-obj-name@ | @g@ | If @graph-name@ is specified then the graph instance is assigned to the value of this setting in the bindings so that it can be instantly referenced in the script. |
 | @channel@ | @2@ | The serialization channel for RexPro. By default this value is set to MsgPack. Values are defined as constants in "RexProChannel":https://github.com/tinkerpop/rexster/blob/master/rexster-protocol/src/main/java/com/tinkerpop/rexster/protocol/msg/RexProChannel.java |
+| @use-ssl@ | @false@ | Whether SSL security should be configured for this client. |
+| @ssl-config-path@ | @config/rexsterClientSsl.xml@ | Path to SSL Configuration file for client. |
