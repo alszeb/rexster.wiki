@@ -28,7 +28,7 @@ A typical Rexster-SSL configuration might be as follows:
 
 Once SSL has been enabled for a server (see how below), no further action is necessary for its' communications to be secured by SSL. Clients communicating with SSL secured servers will also require appropriately configured SSL and valid certificates (if client authorization is turned on).
 
-h1. Enabling SSL for HTTP Communication
+h1. Enable SSL for HTTP Web Service
 
 Once SSL has been configured in the @<ssl>@ section of @rexster.xml@, enable it for HTTP calls by setting @http.enable-ssl@ to true and changing @http@ to @https@ in the @http.base-uri@ property.
 
