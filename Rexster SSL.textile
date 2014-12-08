@@ -46,7 +46,7 @@ Once SSL has been configured in the @<ssl>@ section of @rexster.xml@, enable it 
 </rexster>
 ```
 
-h1. Enabling SSL for RexPro
+h1. Enabling SSL for RexPro Server
 
 Like configuring SSL for HTTP, the @<ssl>@ section of @rexster.xml@ must be set up. After that, simply set @rexpro.enable-ssl@ to true as below:
 
@@ -86,13 +86,13 @@ Rexster Console must be set up to use SSL if the RexPro server it is communicati
   </ssl>
 </rexster>
 ```
-Once configured, run the Rexster Console with the -sc argument in addition to any other arguments you normally pass like so:
+Once configured, run the Rexster Console with the @-sc@ argument in addition to any other arguments you normally pass like so:
 
 ```
 ./bin/rexster-console.sh -sc path/to/client-ssl-config.xml
 ```
 
-h1. Configuring RexPro Java to use SSL
+h1. Configuring RexPro Java (Client) to use SSL
 
 SSL can be configured via [[RexPro Java]].
 
@@ -104,6 +104,6 @@ RexsterClient client = RexsterClientFactory
                             .openSecure("localhost", 8184,"path/to/sslConfig.xml");
 ```
 
-Without specifying a path to an SSL configuration file, the default path @config/rexsterClientSsl.xml@ is checked for an SSL configuration.  
+Without specifying a path to an SSL configuration file, the default path @config/rexsterClientSsl.xml@ is checked for an SSL configuration.
 
 If SSL is desired with advanced configuration, the property @use-ssl@ can be set to true and the SSL configuration path can be specified by setting @ssl-config-path@.
