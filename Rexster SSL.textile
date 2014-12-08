@@ -26,7 +26,7 @@ A typical Rexster-SSL configuration might be as follows:
 </rexster>
 ```
 
-Once SSL has been enabled for a server (see how below), no further action is necessary for its' communications to be secured by SSL. Client communicating with SSL secured servers will also require appropriately configured SSL and valid certificates.
+Once SSL has been enabled for a server (see how below), no further action is necessary for its' communications to be secured by SSL. Clients communicating with SSL secured servers will also require appropriately configured SSL and valid certificates (if client authorization is turned on).
 
 h1. Enabling SSL for HTTP Communication
 
