@@ -63,7 +63,7 @@ Like configuring SSL for HTTP, the @<ssl>@ section of @rexster.xml@ must be set 
 
 h1. Configuring Rexster Console to use SSL
 
-Rexster Console must be set up to use SSL if the RexPro server it is communicating with is configured to be SSL-secured. To configure Rexster Console SSL create an XML document similar to @rexster.xml@ but containing only the SSL section as follows and modify as appropriate:
+Rexster Console must be set up to use SSL if the RexPro server it is communicating with is configured to be SSL-secured. To configure Rexster Console to use SSL, create an XML document similar to @rexster.xml@ but containing only the SSL section as follows and modify as appropriate:
 
 ```xml
 <rexster>
@@ -86,7 +86,7 @@ Rexster Console must be set up to use SSL if the RexPro server it is communicati
   </ssl>
 </rexster>
 ```
-Once configured, run the Rexster Console with the @-sc@ argument in addition to any other arguments you normally pass:
+Once configured, run the Rexster Console with the @-sc <path-to-config>@ argument in addition to any other arguments you normally pass:
 
 ```
 ./bin/rexster-console.sh -sc path/to/client-ssl-config.xml
