@@ -95,7 +95,8 @@ An SSL enabled RexsterClient can be constructed by the RexsterClientFactory as f
 
 ```java
 RexsterClient client = RexsterClientFactory.openSecure("localhost", 8184);
-RexsterClient client = RexsterClientFactory.openSecure("localhost", 8184,"path/to/sslConfig.xml");
+RexsterClient client = RexsterClientFactory
+                              .openSecure("localhost", 8184,"path/to/sslConfig.xml");
 ```
 
 Without specifying a path to an SSL configuration file, the default path @config/rexsterClientSsl.xml@ is checked for an SSL configuration.  
