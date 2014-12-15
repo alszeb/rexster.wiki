@@ -65,7 +65,13 @@ h1. Configuring Rexster Console SSL
 
 Rexster Console must be set up to use SSL if the RexPro server it is communicating with is configured to be SSL-secured. 
 
-It is possible to use a 'default' configuration
+Run the Rexster Console with the @-s true@ (to enable ssl) and optionally (to use a non-default SSL configuration) @-sc <path-to-config>@ arguments in addition to any other arguments you normally pass:
+
+```
+./bin/rexster-console.sh -s true -sc path/to/client-ssl-config.xml
+```
+
+It is possible to use a 'default' configuration by simply passing the @-sc true@ argument.  The default configuration relies on the default JVM truststore for determining the validity/trustability of a certificate.  Note that the default SSL configuration may not work if you have changed the password of the JVM truststore.
 
 To customize the SSL configuration for Rexster Console, create an XML document similar to @rexster.xml@ but containing only the SSL section as follows (modify as appropriate):
 
@@ -89,11 +95,6 @@ To customize the SSL configuration for Rexster Console, create an XML document s
     <want-client-auth>false</want-client-auth>
   </ssl>
 </rexster>
-```
-Run the Rexster Console with the @-s true@ and optionally (to use a non-default SSL configuration) @-sc <path-to-config>@ arguments in addition to any other arguments you normally pass:
-
-```
-./bin/rexster-console.sh -s true -sc path/to/client-ssl-config.xml
 ```
 
 h1. Configuring RexPro Java (Client) SSL
