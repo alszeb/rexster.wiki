@@ -9,9 +9,9 @@ A typical Rexster-SSL configuration might be as follows:
     <protocol>TLS</protocol>
     <trust-store-provider>JKS</trust-store-provider>
     <key-store-provider>JKS</key-store-provider>
-    <trust-store>config/ssl/serverTrustStore.jks</trust-store>
+    <trust-store></trust-store>
     <key-store>config/ssl/serverKeyStore.jks</key-store>
-    <trust-store-password>trustStorePassword</trust-store-password>
+    <trust-store-password></trust-store-password>
     <key-store-password>keyStorePassword</key-store-password>
     <key-manager-factory>
       <algorithm>SunX509</algorithm>
@@ -63,7 +63,11 @@ Like configuring SSL for HTTP, the @<ssl>@ section of @rexster.xml@ must be set 
 
 h1. Configuring Rexster Console SSL
 
-Rexster Console must be set up to use SSL if the RexPro server it is communicating with is configured to be SSL-secured. To configure Rexster Console to use SSL, create an XML document similar to @rexster.xml@ but containing only the SSL section as follows and modify as appropriate:
+Rexster Console must be set up to use SSL if the RexPro server it is communicating with is configured to be SSL-secured. 
+
+It is possible to use a 'default' configuration
+
+To customize the SSL configuration for Rexster Console, create an XML document similar to @rexster.xml@ but containing only the SSL section as follows (modify as appropriate):
 
 ```xml
 <rexster>
@@ -71,9 +75,9 @@ Rexster Console must be set up to use SSL if the RexPro server it is communicati
     <protocol>TLS</protocol>
     <trust-store-provider>JKS</trust-store-provider>
     <key-store-provider>JKS</key-store-provider>
-    <trust-store>config/ssl/clientTrustStore.jks</trust-store>
+    <trust-store></trust-store>
     <key-store>config/ssl/clientKeyStore.jks</key-store>
-    <trust-store-password>trustStorePassword</trust-store-password>
+    <trust-store-password></trust-store-password>
     <key-store-password>keyStorePassword</key-store-password>
     <key-manager-factory>
       <algorithm>SunX509</algorithm>
@@ -86,10 +90,10 @@ Rexster Console must be set up to use SSL if the RexPro server it is communicati
   </ssl>
 </rexster>
 ```
-Once configured, run the Rexster Console with the @-sc <path-to-config>@ argument in addition to any other arguments you normally pass:
+Run the Rexster Console with the @-s true@ and optionally (to use a non-default SSL configuration) @-sc <path-to-config>@ arguments in addition to any other arguments you normally pass:
 
 ```
-./bin/rexster-console.sh -sc path/to/client-ssl-config.xml
+./bin/rexster-console.sh -s true -sc path/to/client-ssl-config.xml
 ```
 
 h1. Configuring RexPro Java (Client) SSL
