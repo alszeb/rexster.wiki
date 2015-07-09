@@ -26,7 +26,21 @@ A typical Rexster-SSL configuration might be as follows:
 </rexster>
 ```
 
-Once SSL has been enabled for a server (see how below), no further action is necessary for its' communications to be secured by SSL. Clients communicating with SSL secured servers will also require appropriately configured SSL and valid certificates (if client authorization is turned on).
+Once SSL has been enabled for a server (see how below), no further action is necessary for its communications to be secured by SSL. Clients communicating with SSL secured servers will also require appropriately configured SSL including a trust-store which identifies the server cert as trusted and certs trusted by the server (if client authorization is turned on). A small section to help get started quickly with SSL in general is below.
+
+h1. Getting Started with SSL
+
+To quickly get started using SSL Java's @keytool@ can be run from the command line to build a self signed cert for use by Rexster Server:
+
+```
+keytool -genkey -v -alias serverName -keypass password -keystore serverKeyStore.jks -storepass password -storetype jks -dname "CN=serverName, O=serverName, C=AQ" -keyalg "RSA"
+```
+
+Note that @keytool@ is located in @$JAVA_HOME/bin@ and the above command will only work if this directory has been added to the @$PATH@ environment variable. 
+
+The path to this newly created keystore should be assigned to the value of the @key-store@ element in Rexster's SSL configuration section. Follow the next section "Enable SSL for HTTP Web Service".  Once complete, after starting Rexster Server, connecting to Rexster server in your web browser should display a warning page saying something like "connection is not trusted." This means SSL is working. 
+
+Resources on configuring SSL for a production environment are readily available on the web and can easily be found via search.
 
 h1. Enable SSL for HTTP Web Service
 
