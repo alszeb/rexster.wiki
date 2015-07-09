@@ -125,4 +125,4 @@ RexsterClient client = RexsterClientFactory
 
 Without specifying a path to an SSL configuration file, the default path @config/rexsterClientSsl.xml@ is checked for an SSL configuration.
 
-If SSL is desired with advanced configuration, the property @use-ssl@ can be set to true and the SSL configuration path can be specified by setting @ssl-config-path@.
+If SSL is desired with custom configuration of @RexsterClient@'s other properties, @RexsterClientFactory@'s overloaded @open(final Configuration specificConfiguration)@ can be used by setting the property @use-ssl@ to true and specifying the SSL configuration path by setting @ssl-config-path@.
